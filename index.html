@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <meta name="google-site-verification" content="ZqetTpds8SMyXx8Hh6XVk1HknGiU8U_I9lq7Py14KJk" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phòng Luyện Thi THPT — Lớp 10 · 11 · 12 </title>
@@ -3601,6 +3602,96 @@
       background: var(--primary-soft);
       flex-shrink: 0;
     }
+
+    /* ==================== CHẾ ĐỘ KHÁCH (G1-G5) ==================== */
+    .v4-guest-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card-muted);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .v4-guest-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+    .v4-guest-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: -6px;
+    }
+    .v4-auth-desc {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.52;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      width: 100%;
+    }
+    .v4-privacy-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .v4-privacy-link:hover { text-decoration: underline; }
+    .v4-app-footer {
+      margin-top: 22px;
+      padding: 14px 12px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .v4-app-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .v4-app-footer a:hover { text-decoration: underline; }
+    .v4-cloud-pill.guest {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(217, 119, 6, 0.45);
+      color: var(--warn);
+    }
+    .v4-upgrade-btn {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9) !important;
+      color: #fff !important;
+      border: none !important;
+      font-weight: 700 !important;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+    body.v4-guest-mode .v4-guest-lockable::after {
+      content: " 🔒";
+      font-size: 0.9em;
+      opacity: 0.85;
+    }
+    body.v4-guest-mode .v4-drive-only {
+      display: none !important;
+    }
+    body:not(.v4-guest-mode) .v4-guest-only {
+      display: none !important;
+    }
+    /* ==================== /CHẾ ĐỘ KHÁCH ==================== */
     /* ==================== /LƯỢT 3/4 ==================== */
 
     /* === FIX Z-INDEX LAYERING (TOAST & AI TUTOR ALWAYS ABOVE LY THUYET) === */
@@ -3652,8 +3743,9 @@
         📱 Học lướt
       </button>
       <div class="v4-hero-subactions">
-        <button type="button" class="v4-cloud-pill" id="v4-cloud-status" onclick="v4SyncNow()" title="Bấm để đồng bộ ngay với Google Drive">☁️ Chưa đồng bộ</button>
-        <button type="button" class="btn btn-sm" onclick="v4SyncNow()" title="Đẩy/kéo dữ liệu với Google Drive cá nhân">☁️ Đồng bộ ngay</button>
+        <button type="button" class="v4-cloud-pill" id="v4-cloud-status" onclick="v4CloudBadgeClick()" title="Trạng thái lưu trữ & đồng bộ Google Drive">☁️ Chưa đồng bộ</button>
+        <button type="button" class="btn btn-sm v4-drive-only" id="btn-v4-sync-now" onclick="v4SyncNow()" title="Đẩy/kéo dữ liệu với Google Drive cá nhân">☁️ Đồng bộ ngay</button>
+        <button type="button" class="btn btn-sm v4-guest-only v4-upgrade-btn" id="btn-v4-guest-upgrade" onclick="v4UpgradeFromGuest()" title="Đăng nhập Google để lưu kho đề và tiến trình lên Google Drive">🔑 Đăng nhập lưu Drive</button>
         <button type="button" class="btn btn-sm" onclick="exportCurrentExamJSON()" title="Xuất đề đang mở ra file .json">⬇️ Xuất đề này</button>
         <button type="button" class="btn btn-sm btn-reset-strong" onclick="openResetMenu()" title="Làm lại / Reset tiến trình">↺ Reset tiến trình</button>
       </div>
@@ -3668,13 +3760,13 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           <input type="file" id="file-input" accept=".json,application/json" multiple hidden onchange="handleFileSelect(event)">
-          <button class="btn btn-primary btn-sm" onclick="document.getElementById('file-input').click()">➕ Thêm tài liệu (.json)</button>
+          <button class="btn btn-primary btn-sm v4-guest-lockable" onclick="if(!v4CheckGuestLock('Thêm tài liệu (.json)'))return;document.getElementById('file-input').click()">➕ Thêm tài liệu (.json)</button>
           <input type="file" id="append-file-input" accept=".json,application/json" multiple hidden onchange="handleAppendFileSelect(event)">
-          <button class="btn btn-sm btn-append-exam" onclick="document.getElementById('append-file-input').click()" title="Chèn thêm câu hỏi từ file .json vào đề đang mở (tự đồng bộ ID, trộn câu và thi thử)">📥 Chèn thêm câu (.json)</button>
-          <button class="btn btn-sm" onclick="togglePaste()">📝 Dán JSON</button>
-          <button class="btn btn-sm" onclick="openCreateExamModal()" title="Tạo một đề thi trống mới để tự thêm câu hỏi">📄+ Tạo đề mới</button>
-          <button class="btn btn-sm" onclick="createFolderPrompt()">📁+ Môn học mới</button>
-          <button class="btn btn-sm btn-ai-mini" onclick="openJsonGenModal()" title="Dùng AI chuyển đề thô hoặc tạo đề mới ra file .json">✨ Tạo file .json</button>
+          <button class="btn btn-sm btn-append-exam v4-guest-lockable" onclick="if(!v4CheckGuestLock('Chèn thêm câu (.json)'))return;document.getElementById('append-file-input').click()" title="Chèn thêm câu hỏi từ file .json vào đề đang mở (tự đồng bộ ID, trộn câu và thi thử)">📥 Chèn thêm câu (.json)</button>
+          <button class="btn btn-sm v4-guest-lockable" onclick="togglePaste()">📝 Dán JSON</button>
+          <button class="btn btn-sm v4-guest-lockable" onclick="openCreateExamModal()" title="Tạo một đề thi trống mới để tự thêm câu hỏi">📄+ Tạo đề mới</button>
+          <button class="btn btn-sm v4-guest-lockable" onclick="createFolderPrompt()">📁+ Môn học mới</button>
+          <button class="btn btn-sm btn-ai-mini v4-guest-lockable" onclick="openJsonGenModal()" title="Dùng AI chuyển đề thô hoặc tạo đề mới ra file .json">✨ Tạo file .json</button>
           <button class="btn btn-sm" onclick="downloadSampleJSON()">Tải mẫu .json</button>
           <button class="btn btn-sm" id="btn-toggle-lib" onclick="toggleLibraryBody()">Thu gọn</button>
         </div>
@@ -3701,7 +3793,7 @@
 
         <div id="lib-panel-my">
           <div class="wrong-bank-bar" id="wrong-bank-bar">
-            <button type="button" class="wrong-bank-btn" id="btn-open-wrong-bank" onclick="openWrongBankModal()">🎯 Ôn lại câu sai toàn kho (0 câu)</button>
+            <button type="button" class="wrong-bank-btn v4-guest-lockable" id="btn-open-wrong-bank" onclick="openWrongBankModal()">🎯 Ôn lại câu sai toàn kho (0 câu)</button>
             <select id="wrong-bank-subject" onchange="updateWrongBankBadge()" style="padding:6px 9px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12.5px;">
               <option value="">Tất cả môn</option>
             </select>
@@ -3712,7 +3804,7 @@
             <div style="font-size:13px;color:var(--text-muted);">Hãy chọn đề từ Kho đề chuẩn hoặc tự tạo đề bằng AI để bắt đầu luyện tập!</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
               <button type="button" class="btn btn-primary btn-sm" onclick="switchLibMainTab('catalog')">🌐 Chọn đề từ Kho chuẩn</button>
-              <button type="button" class="btn btn-sm" onclick="openJsonGenModal()">✨ Tự tạo đề AI</button>
+              <button type="button" class="btn btn-sm v4-guest-lockable" onclick="openJsonGenModal()">✨ Tự tạo đề AI</button>
             </div>
           </div>
           <div class="grade-bar" id="grade-bar"></div>
@@ -3831,7 +3923,7 @@
             <option value="VD">Vận dụng</option>
             <option value="VDC">Vận dụng cao</option>
           </select>
-          <button class="btn btn-sm" id="btn-add-q-inline" onclick="openAddQuestionModal(db.activeExamId)" title="Thêm câu hỏi mới vào đề đang mở">➕ Câu</button>
+          <button class="btn btn-sm v4-guest-lockable" id="btn-add-q-inline" onclick="openAddQuestionModal(db.activeExamId)" title="Thêm câu hỏi mới vào đề đang mở">➕ Câu</button>
           <button class="btn btn-sm" id="btn-reset-wrong" onclick="resetWrongOnly()" style="display:none;">↺ Làm lại câu sai</button>
         </div>
         <div class="exam-result-summary" id="exam-result-summary" aria-live="polite"></div>
@@ -3858,6 +3950,11 @@
         </div>
       </aside>
     </div>
+    <footer class="v4-app-footer" aria-label="Thông tin ứng dụng">
+      <span><strong>Phòng Luyện Thi THPT</strong> — Lớp 10 · 11 · 12</span>
+      <span>•</span>
+      <a href="./privacy.html" target="_blank" rel="noopener">📄 Chính sách bảo mật</a>
+    </footer>
   </div>
 
   <!-- Edit Question Modal -->
@@ -5129,7 +5226,7 @@
           </div>
           <div class="progress-mini"><span style="width:${pct}%"></span></div>
           <div class="exam-item-actions" onclick="event.stopPropagation()">
-            <button class="btn btn-xs" onclick="openExamMetaModal('${e.id}')" title="Đổi tên / Chuyển lớp hoặc môn">✏️ Đổi tên / Môn</button>
+            <button class="btn btn-xs v4-guest-lockable" onclick="openExamMetaModal('${e.id}')" title="Đổi tên / Chuyển lớp hoặc môn">✏️ Đổi tên / Môn</button>
             <button class="btn btn-xs btn-reset-strong" onclick="resetExamById('${e.id}')" title="Làm lại đề này">↺</button>
             <button class="btn btn-xs btn-danger" onclick="deleteExam('${e.id}')" title="Xóa đề">🗑</button>
           </div>
@@ -10596,7 +10693,7 @@ YÊU CẦU:
           ${tagParts.length ? `<div class="exam-tag-row">${tagParts.join("")}</div>` : ""}
           <div class="progress-mini"><span style="width:${pct}%"></span></div>
           <div class="exam-item-actions" onclick="event.stopPropagation()">
-            <button class="btn btn-xs" onclick="openExamMetaModal('${e.id}')" title="Chỉnh sửa tên, lớp, môn, chuyên đề, mức độ">✏️ Sửa đề</button>
+            <button class="btn btn-xs v4-guest-lockable" onclick="openExamMetaModal('${e.id}')" title="Chỉnh sửa tên, lớp, môn, chuyên đề, mức độ">✏️ Sửa đề</button>
             <button class="btn btn-xs btn-dup" onclick="duplicateExam('${e.id}')" title="Nhân bản đề này">📋 Nhân bản</button>
             <button class="btn btn-xs btn-reset-strong" onclick="resetExamById('${e.id}')" title="Làm lại đề này">↺</button>
             <button class="btn btn-xs btn-danger" onclick="deleteExam('${e.id}')" title="Xóa đề">🗑</button>
@@ -15997,17 +16094,57 @@ renderQuestion(curIdx);
     <button type="button" class="v4-google-btn" id="v4-btn-google-login" onclick="v4GoogleSignIn()">
       🔑 Đăng nhập bằng Google
     </button>
+    <button type="button" class="v4-guest-btn" id="v4-btn-guest-login" onclick="v4EnterGuestMode()">
+      👤 Dùng thử không cần đăng nhập (Khách)
+    </button>
+    <div class="v4-guest-hint">Làm đề từ Kho đề chuẩn • Lưu tạm trên trình duyệt này</div>
     <button type="button" class="btn btn-sm" id="v4-btn-retry-gsi" style="display:none;" onclick="v4RetryLoadGSI()">🔄 Thử tải lại dịch vụ Google</button>
     <div class="v4-auth-msg" id="v4-auth-msg"></div>
-    <div style="font-size:11.5px;color:var(--text-muted);">
-      Origin chính thức: <code>https://hitexmoi.github.io/stuperson/</code>
+    <p class="v4-auth-desc">
+      Ứng dụng luyện thi THPT lớp 10–11–12 miễn phí với 3 dạng câu hỏi chuẩn Bộ GD&amp;ĐT (Trắc nghiệm, Đúng/Sai, Trả lời ngắn), chế độ Học lướt, Bảng nháp tương tác, Gia sư AI và đồng bộ kho đề, tiến trình lên Google Drive cá nhân.
+    </p>
+    <div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--text-muted);">
+      <a class="v4-privacy-link" href="./privacy.html" target="_blank" rel="noopener">📄 Chính sách bảo mật</a>
+      <span>•</span>
+      <span><code>https://hitexmoi.github.io/stuperson/</code></span>
+    </div>
+  </div>
+</div>
+
+<!-- Hộp thoại giới hạn Chế độ Khách (G3b) -->
+<div class="modal-backdrop" id="v4-guest-lock-modal" role="dialog" aria-modal="true" aria-label="Yêu cầu đăng nhập Google" style="z-index:26000;">
+  <div class="modal" style="max-width:430px;text-align:center;">
+    <div style="font-size:34px;margin-bottom:6px;">🔒</div>
+    <h3 style="margin:0 0 8px;">Tính năng nâng cao</h3>
+    <p id="v4-guest-lock-text" style="margin:0 0 16px;font-size:14px;color:var(--text-muted);line-height:1.55;">
+      🔒 Tính năng tạo đề &amp; lưu trữ dữ liệu nâng cao yêu cầu Đăng nhập Google để lưu an toàn vào Google Drive của bạn.
+    </p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeGuestLockModal();v4UpgradeFromGuest()">🔑 Đăng nhập Google ngay</button>
+      <button type="button" class="btn btn-sm" onclick="closeGuestLockModal()">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hộp thoại gộp dữ liệu Khách -> Google Drive (G4) -->
+<div class="modal-backdrop" id="v4-guest-merge-modal" role="dialog" aria-modal="true" aria-label="Gộp dữ liệu Chế độ Khách" style="z-index:26500;">
+  <div class="modal" style="max-width:460px;text-align:center;">
+    <div style="font-size:34px;margin-bottom:6px;">☁️</div>
+    <h3 style="margin:0 0 8px;">Phát hiện dữ liệu Chế độ Khách</h3>
+    <p style="margin:0 0 12px;font-size:14px;color:var(--text-muted);line-height:1.55;">
+      Bạn vừa có tiến trình/đề thi ở Chế độ Khách. Bạn có muốn gộp dữ liệu Khách này vào tài khoản Google vừa đăng nhập không?
+    </p>
+    <div id="v4-guest-merge-summary" style="font-size:12.5px;color:var(--text);background:var(--card-muted);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:14px;"></div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="v4ConfirmGuestMerge(true)">✅ Gộp &amp; Lưu lên Drive</button>
+      <button type="button" class="btn btn-sm" onclick="v4ConfirmGuestMerge(false)">Chỉ dùng dữ liệu tài khoản Google</button>
     </div>
   </div>
 </div>
 
 <script id="v4-cloud-auth-script">
 // === CẤU HÌNH GOOGLE OAUTH CLIENT ID ===
-const GOOGLE_CLIENT_ID = '911908299393-ugrts5vpvamk5t5gogf87lr86d6116fh.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = 'DAN_GOOGLE_CLIENT_ID_CUA_BAN_VAO_DAY';
 const GOOGLE_SCOPES = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email';
 const DRIVE_EXAMS_FILE = 'plt_user_exams_v1.json';
 const DRIVE_STATE_FILE = 'plt_user_state_v1.json';
@@ -16022,6 +16159,10 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   let syncTimer = null;
   let isSyncing = false;
   let tokenExpired = false;
+  let isGuestMode = false;
+  let pendingGuestMerge = null; // { examsData, stateData }
+  const GUEST_EXAMS_KEY = 'plt_local_guest_exams';
+  const GUEST_STATE_KEY = 'plt_local_guest_state';
 
   // Băm nhẹ email để cô lập localStorage theo từng tài khoản
   function hashEmail(email) {
@@ -16057,15 +16198,16 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     const el = document.getElementById('v4-cloud-status');
     if (!el) return;
     el.textContent = text;
-    el.classList.remove('ok', 'warn');
+    el.classList.remove('ok', 'warn', 'guest');
     if (level === 'ok') el.classList.add('ok');
     if (level === 'warn') el.classList.add('warn');
+    if (level === 'guest') el.classList.add('guest');
   }
 
   function updateAccountUI() {
-    const name = currentUser ? (currentUser.name || currentUser.email) : 'Chưa đăng nhập';
-    const email = currentUser ? (currentUser.email || '') : '—';
-    const pic = currentUser && currentUser.picture ? currentUser.picture : '';
+    const name = isGuestMode ? 'Chế độ Khách' : (currentUser ? (currentUser.name || currentUser.email) : 'Chưa đăng nhập');
+    const email = isGuestMode ? 'Lưu tạm trên trình duyệt này' : (currentUser ? (currentUser.email || '') : '—');
+    const pic = (!isGuestMode && currentUser && currentUser.picture) ? currentUser.picture : '';
     [['v4-set-gname', 'v4-set-gemail', 'v4-set-avatar'], ['v4-prof-gname', 'v4-prof-gemail', 'v4-prof-avatar']].forEach(([nid, eid, aid]) => {
       const nEl = document.getElementById(nid);
       const eEl = document.getElementById(eid);
@@ -16313,6 +16455,10 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   }
 
   async function pushToDriveNow() {
+    if (isGuestMode) {
+      saveGuestCacheNow();
+      return;
+    }
     if (!currentEmailHash || isSyncing) return;
     if (!accessToken || tokenExpired) {
       requestTokenSilentOrPopup();
@@ -16340,6 +16486,10 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   }
 
   function scheduleDriveSync() {
+    if (isGuestMode) {
+      saveGuestCacheNow();
+      return;
+    }
     if (!currentEmailHash) return;
     // Lưu đệm cục bộ ngay lập tức với cờ dirty = true
     try {
@@ -16403,11 +16553,19 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
             name: info.name || info.email || 'Học sinh',
             picture: info.picture || ''
           };
+          const wasGuest = isGuestMode;
+          const guestSnapshot = readGuestSnapshotIfMeaningful();
+          isGuestMode = false;
+          document.body.classList.remove('v4-guest-mode');
           currentEmailHash = hashEmail(currentUser.email);
           updateAccountUI();
           document.getElementById('v4-auth-gate')?.classList.add('hidden');
           await initialSyncAfterLogin();
-          if (typeof showToast === 'function') showToast(`✓ Xin chào ${currentUser.name}! Đã kết nối Google Drive.`);
+          if (guestSnapshot && (wasGuest || guestSnapshot.examCount > 0 || guestSnapshot.answeredCount > 0)) {
+            promptGuestMerge(guestSnapshot);
+          } else if (typeof showToast === 'function') {
+            showToast(`✓ Xin chào ${currentUser.name}! Đã kết nối Google Drive.`);
+          }
         } catch (err) {
           showAuthMsg(`Lỗi xác thực thông tin tài khoản: ${escapeHtml(err.message || String(err))}`, true);
         }
@@ -16455,6 +16613,8 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     tokenExpired = false;
     currentUser = null;
     currentEmailHash = '';
+    isGuestMode = false;
+    document.body.classList.remove('v4-guest-mode');
     driveFileIds = { exams: null, state: null };
     updateAccountUI();
     setCloudStatus('☁️ Chưa đăng nhập', '');
@@ -16473,6 +16633,224 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       return r;
     };
   }
+
+  // ==================== CHẾ ĐỘ KHÁCH: LƯU TẠM, KHÓA TÍNH NĂNG, GỘP DRIVE (G2-G5) ====================
+  function saveGuestCacheNow() {
+    if (!isGuestMode) return;
+    try {
+      const examsCopy = (typeof db !== 'undefined' && Array.isArray(db.exams))
+        ? db.exams.map(e => {
+            const copy = JSON.parse(JSON.stringify(e));
+            delete copy.progress;
+            return copy;
+          })
+        : [];
+      const examsObj = { version: '1.0', updatedAt: Date.now(), exams: examsCopy };
+      const stateObj = buildStatePayload();
+      localStorage.setItem(GUEST_EXAMS_KEY, JSON.stringify(examsObj));
+      localStorage.setItem(GUEST_STATE_KEY, JSON.stringify(stateObj));
+    } catch (_) {}
+  }
+
+  function loadGuestCacheIntoApp() {
+    let gExams = null, gState = null;
+    try { gExams = JSON.parse(localStorage.getItem(GUEST_EXAMS_KEY) || 'null'); } catch (_) {}
+    try { gState = JSON.parse(localStorage.getItem(GUEST_STATE_KEY) || 'null'); } catch (_) {}
+
+    if (typeof db !== 'undefined') {
+      db.exams = (gExams && Array.isArray(gExams.exams)) ? gExams.exams : [];
+      db.activeExamId = db.exams.length ? db.exams[0].id : null;
+      if (gState && gState.progress && Array.isArray(db.exams)) {
+        db.exams.forEach(e => {
+          if (gState.progress[e.id]) e.progress = gState.progress[e.id];
+        });
+      }
+    }
+    if (gState && typeof gState === 'object') {
+      if (gState.streakState) { try { localStorage.setItem('json_exam_streak_state_v1', JSON.stringify(gState.streakState)); } catch (_) {} }
+      if (gState.profile) { try { localStorage.setItem('json_exam_profile_v1', JSON.stringify(gState.profile)); } catch (_) {} }
+      if (Array.isArray(gState.examHistory)) { try { localStorage.setItem('json_exam_history_v1', JSON.stringify(gState.examHistory)); } catch (_) {} }
+    }
+    if (typeof render === 'function') render();
+    if (window.HLStreak && typeof window.HLStreak.syncUI === 'function') window.HLStreak.syncUI();
+  }
+
+  function countAnsweredInProgressMap(progMap) {
+    let total = 0;
+    if (!progMap || typeof progMap !== 'object') return 0;
+    Object.values(progMap).forEach(p => {
+      if (p && p.answers && typeof p.answers === 'object') {
+        total += Object.keys(p.answers).length;
+      }
+    });
+    return total;
+  }
+
+  function readGuestSnapshotIfMeaningful() {
+    let gExams = null, gState = null;
+    try { gExams = JSON.parse(localStorage.getItem(GUEST_EXAMS_KEY) || 'null'); } catch (_) {}
+    try { gState = JSON.parse(localStorage.getItem(GUEST_STATE_KEY) || 'null'); } catch (_) {}
+    const examsArr = (gExams && Array.isArray(gExams.exams)) ? gExams.exams : [];
+    const answeredCount = countAnsweredInProgressMap(gState && gState.progress);
+    if (!examsArr.length && answeredCount === 0) return null;
+    return { examsData: gExams, stateData: gState, examCount: examsArr.length, answeredCount };
+  }
+
+  function clearGuestCache() {
+    try {
+      localStorage.removeItem(GUEST_EXAMS_KEY);
+      localStorage.removeItem(GUEST_STATE_KEY);
+    } catch (_) {}
+  }
+
+  function v4EnterGuestMode() {
+    clearAuthMsg();
+    isGuestMode = true;
+    accessToken = '';
+    tokenExpired = false;
+    currentUser = null;
+    currentEmailHash = '';
+    document.body.classList.add('v4-guest-mode');
+    document.getElementById('v4-auth-gate')?.classList.add('hidden');
+    loadGuestCacheIntoApp();
+    updateAccountUI();
+    setCloudStatus('👤 Chế độ Khách (Lưu tạm trên máy)', 'guest');
+    // Mặc định mở sẵn tab Kho đề chuẩn để Khách tải/mở đề làm ngay
+    if (typeof window.switchLibMainTab === 'function') window.switchLibMainTab('catalog');
+    if (typeof showToast === 'function') showToast('👤 Đã vào Chế độ Khách. Dữ liệu chỉ lưu tạm trên trình duyệt này.');
+  }
+
+  function v4UpgradeFromGuest() {
+    if (isGuestMode) saveGuestCacheNow();
+    v4GoogleSignIn();
+  }
+
+  function v4CloudBadgeClick() {
+    if (isGuestMode) {
+      v4UpgradeFromGuest();
+      return;
+    }
+    pushToDriveNow();
+  }
+
+  function v4CheckGuestLock(featureLabel) {
+    if (!isGuestMode) return true;
+    const msgEl = document.getElementById('v4-guest-lock-text');
+    if (msgEl) {
+      msgEl.innerHTML = '🔒 Tính năng tạo đề &amp; lưu trữ dữ liệu nâng cao' +
+        (featureLabel ? ' (<strong>' + escapeHtml(featureLabel) + '</strong>)' : '') +
+        ' yêu cầu Đăng nhập Google để lưu an toàn vào Google Drive của bạn.';
+    }
+    document.getElementById('v4-guest-lock-modal')?.classList.add('open');
+    return false;
+  }
+
+  function closeGuestLockModal() {
+    document.getElementById('v4-guest-lock-modal')?.classList.remove('open');
+  }
+
+  function promptGuestMerge(snapshot) {
+    pendingGuestMerge = snapshot;
+    const sumEl = document.getElementById('v4-guest-merge-summary');
+    if (sumEl) {
+      sumEl.textContent = `Dữ liệu Khách hiện có: ${snapshot.examCount} đề thi • ${snapshot.answeredCount} câu đã trả lời.`;
+    }
+    document.getElementById('v4-guest-merge-modal')?.classList.add('open');
+  }
+
+  async function v4ConfirmGuestMerge(shouldMerge) {
+    document.getElementById('v4-guest-merge-modal')?.classList.remove('open');
+    const snap = pendingGuestMerge;
+    pendingGuestMerge = null;
+    if (!shouldMerge || !snap) {
+      clearGuestCache();
+      if (typeof showToast === 'function') showToast('✓ Đã giữ nguyên dữ liệu từ tài khoản Google của bạn.');
+      return;
+    }
+    try {
+      // 1. Trộn đề chưa trùng theo id
+      if (typeof db !== 'undefined' && Array.isArray(db.exams) && snap.examsData && Array.isArray(snap.examsData.exams)) {
+        const existingIds = new Set(db.exams.map(e => e && e.id).filter(Boolean));
+        snap.examsData.exams.forEach(ge => {
+          if (ge && ge.id && !existingIds.has(ge.id)) {
+            db.exams.push(JSON.parse(JSON.stringify(ge)));
+            existingIds.add(ge.id);
+          }
+        });
+      }
+      // 2. Cộng dồn tiến trình chưa có trên Drive
+      const gProg = (snap.stateData && snap.stateData.progress) ? snap.stateData.progress : {};
+      if (typeof db !== 'undefined' && Array.isArray(db.exams)) {
+        db.exams.forEach(e => {
+          const gp = gProg[e.id];
+          if (!gp) return;
+          if (!e.progress) e.progress = JSON.parse(JSON.stringify(gp));
+          else {
+            if (!e.progress.answers || typeof e.progress.answers !== 'object') e.progress.answers = {};
+            const gAns = gp.answers || {};
+            Object.keys(gAns).forEach(qId => {
+              if (e.progress.answers[qId] === undefined) {
+                e.progress.answers[qId] = gAns[qId];
+              }
+            });
+          }
+        });
+      }
+      // 3. Giữ bestStreak lớn nhất
+      try {
+        const curStreak = JSON.parse(localStorage.getItem('json_exam_streak_state_v1') || '{}') || {};
+        const gStreak = (snap.stateData && snap.stateData.streakState) ? snap.stateData.streakState : {};
+        curStreak.bestStreak = Math.max(Number(curStreak.bestStreak) || 0, Number(gStreak.bestStreak) || 0);
+        if ((Number(gStreak.streak) || 0) > (Number(curStreak.streak) || 0)) curStreak.streak = Number(gStreak.streak) || 0;
+        localStorage.setItem('json_exam_streak_state_v1', JSON.stringify(curStreak));
+      } catch (_) {}
+
+      // 4. Dọn cache Khách & đẩy bản gộp lên Google Drive ngay
+      clearGuestCache();
+      if (typeof render === 'function') render();
+      if (window.HLStreak && typeof window.HLStreak.syncUI === 'function') window.HLStreak.syncUI();
+      await pushToDriveNow();
+      if (typeof showToast === 'function') showToast('✅ Đã gộp dữ liệu Khách và lưu lên Google Drive!');
+    } catch (_) {
+      if (typeof showToast === 'function') showToast('⚠ Có lỗi khi gộp dữ liệu Khách. Dữ liệu cục bộ vẫn được giữ.');
+    }
+  }
+
+  // Đóng modal khi click ra ngoài backdrop
+  document.getElementById('v4-guest-lock-modal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'v4-guest-lock-modal') closeGuestLockModal();
+  });
+
+  // Bọc các hàm tạo/sửa đề nâng cao để chặn nhẹ ở Chế độ Khách (G3b)
+  function wrapGuestRestricted(fnName, label) {
+    const orig = window[fnName];
+    if (typeof orig !== 'function') return;
+    window[fnName] = function () {
+      if (!v4CheckGuestLock(label)) return;
+      return orig.apply(this, arguments);
+    };
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    wrapGuestRestricted('togglePaste', 'Dán JSON');
+    wrapGuestRestricted('openPasteForActive', 'Dán JSON');
+    wrapGuestRestricted('openCreateExamModal', 'Tạo đề mới');
+    wrapGuestRestricted('createFolderPrompt', 'Môn học mới');
+    wrapGuestRestricted('openJsonGenModal', 'Tạo file .json (AI)');
+    wrapGuestRestricted('openAddQuestionModal', 'Thêm câu hỏi');
+    wrapGuestRestricted('openEditModal', 'Sửa câu hỏi');
+    wrapGuestRestricted('openExamMetaModal', 'Sửa đề');
+    wrapGuestRestricted('openWrongBankModal', 'Ôn lại câu sai toàn kho');
+    wrapGuestRestricted('handleFileSelect', 'Thêm tài liệu (.json)');
+    wrapGuestRestricted('handleAppendFileSelect', 'Chèn thêm câu (.json)');
+  });
+
+  window.v4IsGuestMode = () => isGuestMode;
+  window.v4EnterGuestMode = v4EnterGuestMode;
+  window.v4UpgradeFromGuest = v4UpgradeFromGuest;
+  window.v4CloudBadgeClick = v4CloudBadgeClick;
+  window.v4CheckGuestLock = v4CheckGuestLock;
+  window.closeGuestLockModal = closeGuestLockModal;
+  window.v4ConfirmGuestMerge = v4ConfirmGuestMerge;
 
   window.v4GoogleSignIn = v4GoogleSignIn;
   window.v4GoogleSignOut = v4GoogleSignOut;
@@ -16967,7 +17345,8 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
           <div id="v4-set-gname" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Chưa đăng nhập</div>
           <div id="v4-set-gemail" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div>
         </div>
-        <button type="button" class="btn btn-xs" style="border-color:var(--danger);color:var(--danger);" onclick="v4GoogleSignOut()">🚪 Đăng xuất</button>
+        <button type="button" class="btn btn-xs v4-drive-only" style="border-color:var(--danger);color:var(--danger);" onclick="v4GoogleSignOut()">🚪 Đăng xuất</button>
+        <button type="button" class="btn btn-xs v4-guest-only v4-upgrade-btn" onclick="closeSettingsModal();closeProfileModal();v4UpgradeFromGuest()">🔑 Đăng nhập Google</button>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
         <span id="v4-set-prof-summary" style="font-size:13px;font-weight:600;color:var(--text);">Học sinh • Lớp 12</span>
@@ -16989,7 +17368,8 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
         <div id="v4-prof-gname" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tài khoản Google</div>
         <div id="v4-prof-gemail" style="font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div>
       </div>
-      <button type="button" class="btn btn-xs" style="border-color:var(--danger);color:var(--danger);" onclick="v4GoogleSignOut()">🚪 Đăng xuất</button>
+      <button type="button" class="btn btn-xs v4-drive-only" style="border-color:var(--danger);color:var(--danger);" onclick="v4GoogleSignOut()">🚪 Đăng xuất</button>
+        <button type="button" class="btn btn-xs v4-guest-only v4-upgrade-btn" onclick="closeSettingsModal();closeProfileModal();v4UpgradeFromGuest()">🔑 Đăng nhập Google</button>
     </div>
     <div class="field">
       <label for="v4-prof-name-inp">Tên hiển thị của bạn</label>
