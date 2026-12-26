@@ -4638,6 +4638,247 @@
       ]
     };
 
+
+    // ==================== ACCOUNT ISOLATION CORE (6 CHỐT CHẶN) ====================
+    window._pltIso = window._pltIso || (function () {
+      const GUEST_EXAMS_KEY = 'plt_local_guest_exams';
+      const GUEST_STATE_KEY = 'plt_local_guest_state';
+      const LEGACY_GLOBAL_KEYS = [
+        'json_exam_library_v2',
+        'json_exam_edits_v1',
+        'json_exam_progress_v1',
+        'json_exam_studio_v1',
+        'json_exam_appended_v1',
+        'json_exam_mastery_v1',
+        'json_exam_streak_state_v1',
+        'json_exam_profile_v1',
+        'json_exam_history_v1',
+        'json_exam_theory_blocks_v1',
+        'json_exam_theory_progress_v1',
+        'gd5_ar_passages_v1',
+        'json_exam_pomo_v1',
+        'json_exam_goal_v1',
+        'json_exam_notes_v1',
+        'json_exam_sp_text_v1'
+      ];
+
+      const session = {
+        isGuestMode: false,
+        currentUser: null,
+        currentEmailHash: '',
+        ownerEmail: '',
+        isCloudHydrated: false,
+        accessToken: '',
+        tokenExpired: false,
+        guestSessionCreatedData: false
+      };
+
+      function normalizeEmail(email) {
+        return String(email || '').trim().toLowerCase();
+      }
+
+      function hashEmail(email) {
+        const s = normalizeEmail(email);
+        if (!s) return '';
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36);
+      }
+
+      function examsKey() {
+        if (session.isGuestMode) return GUEST_EXAMS_KEY;
+        if (session.currentEmailHash) return `plt_local_${session.currentEmailHash}_exams`;
+        return null;
+      }
+
+      function stateKey() {
+        if (session.isGuestMode) return GUEST_STATE_KEY;
+        if (session.currentEmailHash) return `plt_local_${session.currentEmailHash}_state`;
+        return null;
+      }
+
+      function canWrite(requireHydrated) {
+        if (session.isGuestMode) return true;
+        const curEmail = normalizeEmail(session.currentUser && session.currentUser.email);
+        if (!session.currentEmailHash || !curEmail) {
+          return false;
+        }
+        if (requireHydrated && !session.isCloudHydrated) {
+          return false;
+        }
+        const own = normalizeEmail(session.ownerEmail);
+        if (own && own !== curEmail) {
+          console.error('[ANTI-LEAK] Chặn ghi dữ liệu lệch chủ sở hữu:', own, '!=', curEmail);
+          if (typeof showToast === 'function') {
+            showToast('⚠ Phát hiện lệch tài khoản — đã hủy ghi để bảo vệ dữ liệu.');
+          }
+          return false;
+        }
+        return true;
+      }
+
+      function assertOwnershipBeforeWrite(payloadOwnerEmail) {
+        if (session.isGuestMode) return true;
+        const curEmail = normalizeEmail(session.currentUser && session.currentUser.email);
+        if (!session.currentEmailHash || !curEmail) {
+          console.error('[ANTI-LEAK] Từ chối ghi vì thiếu currentUser/emailHash.');
+          return false;
+        }
+        const ramOwner = normalizeEmail(session.ownerEmail);
+        if (!ramOwner || ramOwner !== curEmail) {
+          console.error('[ANTI-LEAK] ownerEmail trong RAM không khớp currentUser.email:', ramOwner, '!=', curEmail);
+          if (typeof showToast === 'function') {
+            showToast('⚠ Cảnh báo bảo mật: Dữ liệu đang giữ không khớp tài khoản hiện tại — đã chặn ghi.');
+          }
+          return false;
+        }
+        if (payloadOwnerEmail !== undefined && payloadOwnerEmail !== null && String(payloadOwnerEmail).trim() !== '') {
+          const pOwner = normalizeEmail(payloadOwnerEmail);
+          if (pOwner !== curEmail) {
+            console.error('[ANTI-LEAK] payload.ownerEmail không khớp currentUser.email:', pOwner, '!=', curEmail);
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function purgeLegacyGlobalKeys() {
+        LEGACY_GLOBAL_KEYS.forEach(k => {
+          try { localStorage.removeItem(k); } catch (_) {}
+        });
+      }
+
+      function readBucket(key) {
+        if (!key) return null;
+        try {
+          const obj = JSON.parse(localStorage.getItem(key) || 'null');
+          return obj && typeof obj === 'object' ? obj : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function writeBucket(key, bucket) {
+        if (!key) return false;
+        try {
+          localStorage.setItem(key, JSON.stringify(bucket));
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function getStateField(fieldName, fallback) {
+        const key = stateKey();
+        if (!key) return fallback;
+        const b = readBucket(key);
+        if (!b) return fallback;
+        const data = (b.data && typeof b.data === 'object') ? b.data : b;
+        if (data[fieldName] === undefined || data[fieldName] === null) return fallback;
+        return data[fieldName];
+      }
+
+      function setStateField(fieldName, value, markGuestCreated) {
+        if (!canWrite(false)) return false;
+        const key = stateKey();
+        if (!key) return false;
+        if (session.isGuestMode && markGuestCreated !== false) {
+          session.guestSessionCreatedData = true;
+        }
+        const now = Date.now();
+        const existing = readBucket(key);
+        const owner = session.isGuestMode ? 'guest' : normalizeEmail(session.currentUser && session.currentUser.email);
+        const bucket = (existing && typeof existing === 'object') ? existing : {
+          dirty: !session.isGuestMode,
+          updatedAt: now,
+          ownerEmail: owner,
+          createdByGuest: session.isGuestMode ? Boolean(session.guestSessionCreatedData) : false,
+          data: { version: '1.0', updatedAt: now, ownerEmail: owner }
+        };
+        if (!bucket.data || typeof bucket.data !== 'object') {
+          bucket.data = { version: '1.0', updatedAt: now, ownerEmail: owner };
+        }
+        bucket.updatedAt = now;
+        bucket.dirty = !session.isGuestMode;
+        bucket.ownerEmail = owner;
+        if (session.isGuestMode && markGuestCreated !== false) {
+          bucket.createdByGuest = true;
+        }
+        bucket.data.updatedAt = now;
+        bucket.data.ownerEmail = owner;
+        bucket.data[fieldName] = value;
+        return writeBucket(key, bucket);
+      }
+
+      function removeStateField(fieldName) {
+        if (!canWrite(false)) return false;
+        const key = stateKey();
+        if (!key) return false;
+        const b = readBucket(key);
+        if (!b) return true;
+        const data = (b.data && typeof b.data === 'object') ? b.data : b;
+        delete data[fieldName];
+        b.updatedAt = Date.now();
+        return writeBucket(key, b);
+      }
+
+      function getExamsBucketData() {
+        const key = examsKey();
+        if (!key) return null;
+        const b = readBucket(key);
+        if (!b) return null;
+        return (b.data && typeof b.data === 'object') ? b.data : b;
+      }
+
+      function setExamsBucketData(dataObj, dirty, markGuestCreated) {
+        if (!canWrite(false)) return false;
+        const key = examsKey();
+        if (!key) return false;
+        if (session.isGuestMode && markGuestCreated !== false) {
+          session.guestSessionCreatedData = true;
+        }
+        const now = Date.now();
+        const owner = session.isGuestMode ? 'guest' : normalizeEmail(session.currentUser && session.currentUser.email);
+        const payload = Object.assign({}, dataObj || {}, { updatedAt: now, ownerEmail: owner });
+        const bucket = {
+          dirty: Boolean(dirty),
+          updatedAt: now,
+          ownerEmail: owner,
+          createdByGuest: session.isGuestMode ? Boolean(session.guestSessionCreatedData) : false,
+          data: payload
+        };
+        return writeBucket(key, bucket);
+      }
+
+      // Quét dọn key legacy không gắn emailHash ngay khi khởi động để ngăn rò rỉ dữ liệu cũ
+      purgeLegacyGlobalKeys();
+
+      return {
+        GUEST_EXAMS_KEY,
+        GUEST_STATE_KEY,
+        LEGACY_GLOBAL_KEYS,
+        session,
+        normalizeEmail,
+        hashEmail,
+        examsKey,
+        stateKey,
+        canWrite,
+        assertOwnershipBeforeWrite,
+        purgeLegacyGlobalKeys,
+        readBucket,
+        writeBucket,
+        getStateField,
+        setStateField,
+        removeStateField,
+        getExamsBucketData,
+        setExamsBucketData
+      };
+    })();
+    // ==================== /ACCOUNT ISOLATION CORE ====================
+
     const STORE_KEY_V2 = "json_exam_library_v2";
     const STORE_KEY_EDITS = "json_exam_edits_v1";       // tiny! saves every edited question permanently
     const STORE_KEY_PROG = "json_exam_progress_v1";     // tiny! saves answers/bookmarks/filters safely
@@ -4725,18 +4966,14 @@
 
     function loadEditsMap() {
       try {
-        const raw = localStorage.getItem(STORE_KEY_EDITS);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") userEdits = parsed;
-        }
-      } catch (e) {}
+        const parsed = window._pltIso.getStateField('edits', null);
+        userEdits = (parsed && typeof parsed === "object") ? parsed : {};
+      } catch (e) { userEdits = {}; }
     }
 
     function saveEditsMap() {
       try {
-        localStorage.setItem(STORE_KEY_EDITS, JSON.stringify(userEdits));
-        return true;
+        return window._pltIso.setStateField('edits', userEdits, true);
       } catch (e) {
         return false;
       }
@@ -4777,8 +5014,7 @@
         db.exams.forEach(e => {
           compact.progressByExam[e.id] = e.progress;
         });
-        localStorage.setItem(STORE_KEY_PROG, JSON.stringify(compact));
-        return true;
+        return window._pltIso.setStateField('progressCompact', compact, true);
       } catch (e) {
         return false;
       }
@@ -4786,9 +5022,8 @@
 
     function loadCompactProgress() {
       try {
-        const raw = localStorage.getItem(STORE_KEY_PROG);
-        if (!raw) return null;
-        return JSON.parse(raw);
+        const val = window._pltIso.getStateField('progressCompact', null);
+        return (val && typeof val === 'object') ? val : null;
       } catch (e) { return null; }
     }
 
@@ -4832,15 +5067,35 @@
       // Layer 2: Save full DB (for user-imported exams) — skip built-in image payloads if quota tight
       let fullOk = false;
       try {
-        localStorage.setItem(STORE_KEY_V2, JSON.stringify(db));
-        fullOk = true;
+        const examsCopy = Array.isArray(db.exams) ? db.exams.map(ex => {
+          const c = Object.assign({}, ex);
+          delete c.progress;
+          return c;
+        }) : [];
+        fullOk = window._pltIso.setExamsBucketData({
+          version: '1.0',
+          exams: examsCopy,
+          activeGrade: db.activeGrade,
+          activeFolder: db.activeFolder,
+          activeExamId: db.activeExamId,
+          folders: db.folders,
+          libCollapsed: db.libCollapsed
+        }, !window._pltIso.session.isGuestMode, true);
       } catch (e) {
         try {
-          const slim = Object.assign({}, db, {
-            exams: db.exams.filter(ex => !ex.builtin)
-          });
-          localStorage.setItem(STORE_KEY_V2, JSON.stringify(slim));
-          fullOk = true;
+          const slim = Array.isArray(db.exams) ? db.exams.filter(ex => !ex.builtin).map(ex => {
+            const c = Object.assign({}, ex);
+            delete c.progress;
+            return c;
+          }) : [];
+          fullOk = window._pltIso.setExamsBucketData({
+            version: '1.0',
+            exams: slim,
+            activeGrade: db.activeGrade,
+            activeFolder: db.activeFolder,
+            activeExamId: db.activeExamId,
+            folders: db.folders
+          }, !window._pltIso.session.isGuestMode, true);
         } catch (e2) {}
       }
       const now = new Date();
@@ -4856,7 +5111,8 @@
 
     function loadDB() {
       try {
-        const raw = localStorage.getItem(STORE_KEY_V2);
+        const rawObj = window._pltIso.getExamsBucketData();
+        const raw = rawObj ? JSON.stringify(rawObj) : null;
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.exams)) {
@@ -4864,7 +5120,7 @@
           }
         } else {
           // Migrate v1 single exam if present
-          const oldRaw = localStorage.getItem(OLD_KEY_V1);
+          const oldRaw = null; // Đã vô hiệu hóa đọc key cũ dùng chung để chống rò rỉ chéo tài khoản
           if (oldRaw) {
             const old = JSON.parse(oldRaw);
             if (old && old.exam && Array.isArray(old.exam.questions)) {
@@ -4902,7 +5158,7 @@
             userEdits = JSON.parse(JSON.stringify(window.__EXPORTED_APP_DATA.userEdits));
           }
           if (window.__EXPORTED_APP_DATA.userAppended && typeof window.__EXPORTED_APP_DATA.userAppended === "object") {
-            try { localStorage.setItem("json_exam_appended_v1", JSON.stringify(window.__EXPORTED_APP_DATA.userAppended)); } catch (e) {}
+            try { window._pltIso.setStateField('appended', window.__EXPORTED_APP_DATA.userAppended, true); } catch (e) {}
             if (typeof userAppended !== "undefined") {
               userAppended = JSON.parse(JSON.stringify(window.__EXPORTED_APP_DATA.userAppended));
             }
@@ -7213,16 +7469,13 @@ Cấu trúc:
 
     function loadAppendedMap() {
       try {
-        const raw = localStorage.getItem(STORE_KEY_APPENDED);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") userAppended = parsed;
-        }
+        const parsed = window._pltIso.getStateField('appended', null);
+        userAppended = (parsed && typeof parsed === "object") ? parsed : {};
       } catch (e) {}
     }
     function saveAppendedMap() {
       try {
-        localStorage.setItem(STORE_KEY_APPENDED, JSON.stringify(userAppended));
+        window._pltIso.setStateField('appended', userAppended, true);
         return true;
       } catch (e) {
         return false;
@@ -9542,15 +9795,12 @@ ${getStrictJsonRules()}`;
 
     function loadMasteryMap() {
       try {
-        const raw = localStorage.getItem(STORE_KEY_MASTERY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          if (p && typeof p === "object") masteryMap = p;
-        }
+        const p = window._pltIso.getStateField('mastery', null);
+        masteryMap = (p && typeof p === "object") ? p : {};
       } catch (e) {}
     }
     function saveMasteryMap() {
-      try { localStorage.setItem(STORE_KEY_MASTERY, JSON.stringify(masteryMap)); } catch (e) {}
+      try { window._pltIso.setStateField('mastery', masteryMap, true); } catch (e) {}
     }
     function getMastery(qId) {
       const e = getActiveEntry();
@@ -9953,7 +10203,7 @@ ${ansInfo}
   const _saveCompactProgressVFinal = saveCompactProgress;
   saveCompactProgress = function () { return true; };
   loadCompactProgress = function () { return null; };
-  try { localStorage.removeItem(STORE_KEY_PROG); } catch (_) {}
+  try { window._pltIso.removeStateField('progressCompact'); } catch (_) {}
   if (typeof db !== 'undefined' && db && Array.isArray(db.exams)) {
     db.exams.forEach(e => { e.progress = makeDefaultProgress(e.exam && e.exam.questions || []); });
   }
@@ -10180,7 +10430,8 @@ ${ansInfo}
       if (typeof userAppended !== 'undefined' && userAppended && typeof userAppended === 'object') {
         appendedCopy = JSON.parse(JSON.stringify(userAppended));
       } else {
-        const rawApp = localStorage.getItem('json_exam_appended_v1');
+        const _appObj = window._pltIso.getStateField('appended', null);
+      const rawApp = _appObj ? JSON.stringify(_appObj) : null;
         if (rawApp) appendedCopy = JSON.parse(rawApp);
       }
     } catch (e) {}
@@ -11596,7 +11847,7 @@ ${getStrictJsonRules()}`;
     }
     function getPomoStats() {
       try {
-        const obj = JSON.parse(localStorage.getItem(STORE_POMO_KEY) || "{}");
+        const obj = window._pltIso.getStateField('pomo', {}) || {};
         if (obj.date === getTodayStr()) return obj;
       } catch (e) {}
       return { date: getTodayStr(), sessions: 0 };
@@ -11645,7 +11896,7 @@ ${getStrictJsonRules()}`;
           if (pomoMode !== "break") {
             const st = getPomoStats();
             st.sessions = (st.sessions || 0) + 1;
-            try { localStorage.setItem(STORE_POMO_KEY, JSON.stringify(st)); } catch (e) {}
+            try { window._pltIso.setStateField('pomo', st, false); } catch (e) {}
             showToast("🎉 Hoàn thành 1 phiên tập trung! Nghỉ 5 phút nhé.");
           } else {
             showToast("⏰ Hết giờ nghỉ! Sẵn sàng chiến tiếp nào.");
@@ -11665,14 +11916,14 @@ ${getStrictJsonRules()}`;
     // --- Daily Goal Tracker ---
     function getGoalTarget() {
       try {
-        const v = parseInt(localStorage.getItem(STORE_GOAL_KEY) || "30", 10);
+        const v = parseInt(String(window._pltIso.getStateField('goal', 30)), 10);
         return (!isNaN(v) && v >= 5) ? v : 30;
       } catch (e) { return 30; }
     }
     function saveDailyGoal() {
       const inp = document.getElementById("daily-goal-input");
       const v = Math.max(5, Math.min(300, parseInt((inp && inp.value) || "30", 10) || 30));
-      try { localStorage.setItem(STORE_GOAL_KEY, String(v)); } catch (e) {}
+      try { window._pltIso.setStateField('goal', v, false); } catch (e) {}
       updateDailyGoalUI();
     }
     function countTotalAnsweredAcrossExams() {
@@ -11823,14 +12074,14 @@ ${getStrictJsonRules()}`;
     function loadPersonalNotes() {
       const ta = document.getElementById("personal-notes-area");
       if (!ta) return;
-      try { ta.value = localStorage.getItem(STORE_NOTES_KEY) || ""; } catch (e) {}
+      try { ta.value = String(window._pltIso.getStateField('notes', "") || ""); } catch (e) {}
     }
     function savePersonalNotes() {
       const ta = document.getElementById("personal-notes-area");
       const h = document.getElementById("notes-save-hint");
       if (!ta) return;
       try {
-        localStorage.setItem(STORE_NOTES_KEY, ta.value);
+        window._pltIso.setStateField('notes', ta.value, false);
         if (h) h.textContent = "✓ Đã lưu tự động (" + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) + ")";
       } catch (e) {
         if (h) h.textContent = "⚠ Không lưu được (đầy bộ nhớ)";
@@ -11855,7 +12106,7 @@ ${getStrictJsonRules()}`;
       const ta = document.getElementById("sp-quick-note");
       if (!ta) return;
       try {
-        const map = JSON.parse(localStorage.getItem(STORE_SP_TEXT_KEY) || "{}");
+        const map = window._pltIso.getStateField('spText', {}) || {};
         ta.value = map[spGetNoteKey()] || "";
       } catch (e) { ta.value = ""; }
     }
@@ -11863,9 +12114,9 @@ ${getStrictJsonRules()}`;
       const ta = document.getElementById("sp-quick-note");
       if (!ta) return;
       try {
-        const map = JSON.parse(localStorage.getItem(STORE_SP_TEXT_KEY) || "{}");
+        const map = Object.assign({}, window._pltIso.getStateField('spText', {}) || {});
         map[spGetNoteKey()] = ta.value;
-        localStorage.setItem(STORE_SP_TEXT_KEY, JSON.stringify(map));
+        window._pltIso.setStateField('spText', map, false);
       } catch (e) {}
     }
     function spToggleQuickNote() {
@@ -13030,23 +13281,17 @@ Quy tắc:
 
     function loadTheoryState() {
       try {
-        const raw = localStorage.getItem(STORE_KEY_THEORY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === "object") window.theoryStore = parsed;
-        }
+        const parsed = window._pltIso.getStateField('theory', null);
+        window.theoryStore = (parsed && typeof parsed === "object") ? parsed : {};
       } catch (e) {}
       try {
-        const rawP = localStorage.getItem(STORE_KEY_THEORY_PROG);
-        if (rawP) {
-          const parsedP = JSON.parse(rawP);
-          if (parsedP && typeof parsedP === "object") window.theoryProgress = parsedP;
-        }
+        const parsedP = window._pltIso.getStateField('theoryProg', null);
+        window.theoryProgress = (parsedP && typeof parsedP === "object") ? parsedP : {};
       } catch (e) {}
     }
     function saveTheoryState() {
-      try { localStorage.setItem(STORE_KEY_THEORY, JSON.stringify(window.theoryStore)); } catch (e) {}
-      try { localStorage.setItem(STORE_KEY_THEORY_PROG, JSON.stringify(window.theoryProgress)); } catch (e) {}
+      try { window._pltIso.setStateField('theory', window.theoryStore, true); } catch (e) {}
+      try { window._pltIso.setStateField('theoryProg', window.theoryProgress, true); } catch (e) {}
     }
 
     function getExamKey() {
@@ -14349,6 +14594,17 @@ Quy tắc:
       recallDraft: "",
       jumpBanner: null       // { qLabel, reason, highlightTerm }
     };
+    window._resetActiveRecallRAM = function () {
+      arState.passages = [];
+      arState.activeId = null;
+      arState.clozeRevealed = {};
+      arState.clozeInputs = {};
+      arState.fcIdx = 0;
+      arState.fcFlipped = false;
+      arState.recallResult = null;
+      arState.recallDraft = "";
+      arState.jumpBanner = null;
+    };
 
     function arEsc(s) {
       return String(s == null ? "" : s)
@@ -14376,7 +14632,8 @@ Quy tắc:
     }
     function loadAR() {
       try {
-        const raw = localStorage.getItem(AR_STORE_KEY);
+        const _arArr = window._pltIso.getStateField('arPassages', null);
+        const raw = Array.isArray(_arArr) ? JSON.stringify(_arArr) : null;
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length) {
@@ -14392,7 +14649,7 @@ Quy tắc:
       arState.activeId = arState.passages[0].id;
     }
     function saveAR() {
-      try { localStorage.setItem(AR_STORE_KEY, JSON.stringify(arState.passages)); } catch (e) {}
+      try { window._pltIso.setStateField('arPassages', arState.passages, true); } catch (e) {}
     }
     function getActiveAR() {
       return arState.passages.find(p => p.id === arState.activeId) || arState.passages[0] || null;
@@ -16155,27 +16412,108 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   let accessToken = '';
   let currentUser = null; // { email, name, picture }
   let currentEmailHash = '';
+  let ownerEmail = ''; // Chủ sở hữu thực tế của dữ liệu đang nằm trong RAM
   let driveFileIds = { exams: null, state: null };
   let syncTimer = null;
   let isSyncing = false;
+  let isCloudHydrated = false; // Khóa chống đồng bộ ngược lên Drive khi chưa đọc xong Drive của tài khoản hiện tại
   let tokenExpired = false;
   let isGuestMode = false;
-  let pendingGuestMerge = null; // { examsData, stateData }
-  const GUEST_EXAMS_KEY = 'plt_local_guest_exams';
-  const GUEST_STATE_KEY = 'plt_local_guest_state';
+  let pendingGuestMerge = null; // { examsData, stateData, examCount, answeredCount, createdByGuest }
+  const GUEST_EXAMS_KEY = window._pltIso.GUEST_EXAMS_KEY;
+  const GUEST_STATE_KEY = window._pltIso.GUEST_STATE_KEY;
+
+  function syncIsoSession() {
+    if (!window._pltIso) return;
+    const s = window._pltIso.session;
+    s.isGuestMode = isGuestMode;
+    s.currentUser = currentUser;
+    s.currentEmailHash = currentEmailHash;
+    s.ownerEmail = ownerEmail;
+    s.isCloudHydrated = isCloudHydrated;
+    s.accessToken = accessToken;
+    s.tokenExpired = tokenExpired;
+  }
+
+  function normalizeEmail(email) {
+    return window._pltIso.normalizeEmail(email);
+  }
 
   // Băm nhẹ email để cô lập localStorage theo từng tài khoản
   function hashEmail(email) {
-    const s = String(email || '').trim().toLowerCase();
-    let h = 2166136261;
-    for (let i = 0; i < s.length; i++) {
-      h ^= s.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return (h >>> 0).toString(36);
+    return window._pltIso.hashEmail(email);
   }
-  function cacheKeyExams() { return `plt_local_${currentEmailHash}_exams`; }
-  function cacheKeyState() { return `plt_local_${currentEmailHash}_state`; }
+  function cacheKeyExams() { return currentEmailHash ? `plt_local_${currentEmailHash}_exams` : null; }
+  function cacheKeyState() { return currentEmailHash ? `plt_local_${currentEmailHash}_state` : null; }
+
+  // Chốt chặn 1: Tẩy trắng toàn bộ RAM state và hủy mọi timer đang chờ
+  function resetRuntimeSessionState(reason) {
+    if (syncTimer) {
+      clearTimeout(syncTimer);
+      syncTimer = null;
+    }
+    if (typeof timerInterval !== 'undefined' && timerInterval) {
+      try { clearInterval(timerInterval); } catch (_) {}
+      timerInterval = null;
+    }
+
+    // Hủy token & thông tin người dùng cũ
+    accessToken = '';
+    tokenExpired = false;
+    currentUser = null;
+    currentEmailHash = '';
+    ownerEmail = '';
+    isCloudHydrated = false;
+    isSyncing = false;
+    isGuestMode = false;
+    pendingGuestMerge = null;
+    driveFileIds = { exams: null, state: null };
+    syncIsoSession();
+
+    // Tẩy trắng RAM đề thi, tiến trình, câu sai, ghi chú, ảnh đệm...
+    if (typeof db !== 'undefined' && db) {
+      db.exams = [];
+      db.activeExamId = null;
+      db.activeFolder = 'ALL';
+      db.activeGrade = 'Lớp 12';
+      db.folders = (typeof DEFAULT_L12_SUBJECTS !== 'undefined' && Array.isArray(DEFAULT_L12_SUBJECTS))
+        ? DEFAULT_L12_SUBJECTS.map(s => 'Lớp 12 / ' + s)
+        : [];
+    }
+    if (typeof userEdits !== 'undefined') userEdits = {};
+    if (typeof userAppended !== 'undefined') userAppended = {};
+    if (typeof masteryMap !== 'undefined') masteryMap = {};
+    if (typeof tutorThreads !== 'undefined' && tutorThreads && typeof tutorThreads === 'object') {
+      Object.keys(tutorThreads).forEach(k => delete tutorThreads[k]);
+    }
+    if (typeof spState !== 'undefined' && spState && typeof spState === 'object') {
+      spState.savedByKey = {};
+      spState.history = [];
+      spState.redoStack = [];
+    }
+    if (typeof window.theoryStore !== 'undefined') window.theoryStore = {};
+    if (typeof window.theoryProgress !== 'undefined') window.theoryProgress = {};
+    if (typeof window._resetActiveRecallRAM === 'function') window._resetActiveRecallRAM();
+    if (typeof window._resetTTGameLocks === 'function') window._resetTTGameLocks();
+    if (window.HLStreak && typeof window.HLStreak.resetToDefault === 'function') window.HLStreak.resetToDefault();
+    if (typeof window._resetHistoryRAM === 'function') window._resetHistoryRAM();
+    if (typeof window._resetProfileRAM === 'function') window._resetProfileRAM();
+
+    const notesTa = document.getElementById('tool-notes-ta');
+    if (notesTa) notesTa.value = '';
+
+    // Đảm bảo không còn key legacy nào gây rò rỉ
+    window._pltIso.purgeLegacyGlobalKeys();
+
+    document.body.classList.remove('v4-guest-mode');
+    if (typeof render === 'function') {
+      try { render(); } catch (_) {}
+    }
+    if (window.HLStreak && typeof window.HLStreak.syncUI === 'function') {
+      try { window.HLStreak.syncUI(); } catch (_) {}
+    }
+    console.info('[ISOLATION] Đã tẩy trắng RAM phiên học:', reason || 'reset');
+  }
 
   function showAuthMsg(html, isErr) {
     const el = document.getElementById('v4-auth-msg');
@@ -16255,13 +16593,43 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     });
   }
 
+  function buildEmptyExamsPayload(forEmail) {
+    return {
+      version: '1.0',
+      updatedAt: Date.now(),
+      ownerEmail: normalizeEmail(forEmail),
+      exams: [],
+      appended: {}
+    };
+  }
+
+  function buildEmptyStatePayload(forEmail) {
+    return {
+      version: '1.0',
+      updatedAt: Date.now(),
+      ownerEmail: normalizeEmail(forEmail),
+      edits: {},
+      progress: {},
+      streakState: {},
+      profile: {},
+      examHistory: [],
+      mastery: {},
+      theory: {},
+      theoryProg: {},
+      arPassages: [],
+      pomo: {},
+      goal: 30,
+      notes: '',
+      spText: {}
+    };
+  }
+
   async function buildExamsPayload() {
     const examsCopy = (typeof db !== 'undefined' && Array.isArray(db.exams))
       ? JSON.parse(JSON.stringify(db.exams))
       : [];
-    // Nén ảnh base64 trong từng câu hỏi trước khi đưa lên Drive
     for (const entry of examsCopy) {
-      delete entry.progress; // tiến trình để riêng ở plt_user_state_v1.json
+      delete entry.progress;
       const qs = entry && entry.exam && Array.isArray(entry.exam.questions) ? entry.exam.questions : [];
       for (const q of qs) {
         if (q && q.image && /^data:image\//i.test(q.image)) {
@@ -16269,11 +16637,11 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
         }
       }
     }
-    let appended = {};
-    try { appended = JSON.parse(localStorage.getItem('json_exam_appended_v1') || '{}') || {}; } catch (_) {}
+    const appended = window._pltIso.getStateField('appended', {}) || {};
     return {
       version: '1.0',
       updatedAt: Date.now(),
+      ownerEmail: isGuestMode ? 'guest' : normalizeEmail(ownerEmail || (currentUser && currentUser.email)),
       exams: examsCopy,
       appended
     };
@@ -16286,35 +16654,68 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
         if (e && e.id && e.progress) progress[e.id] = e.progress;
       });
     }
-    let edits = {}, streakState = {}, profile = {}, examHistory = [];
-    try { edits = JSON.parse(localStorage.getItem('json_exam_edits_v1') || '{}') || {}; } catch (_) {}
-    try { streakState = JSON.parse(localStorage.getItem('json_exam_streak_state_v1') || '{}') || {}; } catch (_) {}
-    try { profile = JSON.parse(localStorage.getItem('json_exam_profile_v1') || '{}') || {}; } catch (_) {}
-    try { examHistory = JSON.parse(localStorage.getItem('json_exam_history_v1') || '[]') || []; } catch (_) {}
     return {
       version: '1.0',
       updatedAt: Date.now(),
-      edits,
+      ownerEmail: isGuestMode ? 'guest' : normalizeEmail(ownerEmail || (currentUser && currentUser.email)),
+      edits: window._pltIso.getStateField('edits', {}) || {},
       progress,
-      streakState,
-      profile,
-      examHistory
+      progressCompact: window._pltIso.getStateField('progressCompact', null),
+      streakState: window._pltIso.getStateField('streakState', {}) || {},
+      profile: window._pltIso.getStateField('profile', {}) || {},
+      examHistory: window._pltIso.getStateField('examHistory', []) || [],
+      mastery: window._pltIso.getStateField('mastery', {}) || {},
+      appended: window._pltIso.getStateField('appended', {}) || {},
+      theory: window._pltIso.getStateField('theory', {}) || {},
+      theoryProg: window._pltIso.getStateField('theoryProg', {}) || {},
+      arPassages: window._pltIso.getStateField('arPassages', []) || [],
+      pomo: window._pltIso.getStateField('pomo', {}) || {},
+      goal: window._pltIso.getStateField('goal', 30),
+      notes: window._pltIso.getStateField('notes', '') || '',
+      spText: window._pltIso.getStateField('spText', {}) || {}
     };
   }
 
-  // Ghi đệm cục bộ cô lập theo email + cờ dirty (N5)
+  // Ghi đệm cục bộ cô lập theo emailHash + kiểm tra chủ sở hữu trước khi ghi (Chốt chặn 2 & 5)
   function writeLocalCache(examsPayload, statePayload, dirty) {
-    if (!currentEmailHash) return;
+    if (!currentEmailHash || isGuestMode) return false;
+    if (!window._pltIso.assertOwnershipBeforeWrite()) return false;
+    const eKey = cacheKeyExams();
+    const sKey = cacheKeyState();
+    const curEmail = normalizeEmail(currentUser && currentUser.email);
     try {
-      if (examsPayload) localStorage.setItem(cacheKeyExams(), JSON.stringify({ dirty: Boolean(dirty), updatedAt: examsPayload.updatedAt, data: examsPayload }));
-      if (statePayload) localStorage.setItem(cacheKeyState(), JSON.stringify({ dirty: Boolean(dirty), updatedAt: statePayload.updatedAt, data: statePayload }));
-    } catch (_) {}
+      if (examsPayload && eKey) {
+        if (!window._pltIso.assertOwnershipBeforeWrite(examsPayload.ownerEmail)) return false;
+        localStorage.setItem(eKey, JSON.stringify({
+          dirty: Boolean(dirty),
+          updatedAt: examsPayload.updatedAt || Date.now(),
+          ownerEmail: curEmail,
+          data: Object.assign({}, examsPayload, { ownerEmail: curEmail })
+        }));
+      }
+      if (statePayload && sKey) {
+        if (!window._pltIso.assertOwnershipBeforeWrite(statePayload.ownerEmail)) return false;
+        localStorage.setItem(sKey, JSON.stringify({
+          dirty: Boolean(dirty),
+          updatedAt: statePayload.updatedAt || Date.now(),
+          ownerEmail: curEmail,
+          data: Object.assign({}, statePayload, { ownerEmail: curEmail })
+        }));
+      }
+      return true;
+    } catch (_) { return false; }
   }
 
-  function readLocalCache(key) {
+  function readLocalCache(key, expectedEmail) {
+    if (!key) return null;
     try {
       const obj = JSON.parse(localStorage.getItem(key) || 'null');
-      return obj && typeof obj === 'object' ? obj : null;
+      if (!obj || typeof obj !== 'object') return null;
+      if (expectedEmail && obj.ownerEmail && normalizeEmail(obj.ownerEmail) !== normalizeEmail(expectedEmail)) {
+        console.warn('[ANTI-LEAK] Bỏ qua bộ nhớ đệm cục bộ lệch chủ sở hữu:', key);
+        return null;
+      }
+      return obj;
     } catch (_) { return null; }
   }
 
@@ -16324,6 +16725,7 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     const res = await fetch(url, Object.assign({}, opts, { headers }));
     if (res.status === 401) {
       tokenExpired = true;
+      syncIsoSession();
       setCloudStatus('⚠ Phiên Google hết hạn — Bấm đồng bộ lại', 'warn');
       throw new Error('TOKEN_EXPIRED_401');
     }
@@ -16347,7 +16749,13 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   }
 
   async function driveUpsertJSON(fileName, kindKey, payload) {
-    const jsonStr = JSON.stringify(payload);
+    // Chốt chặn 5: Kiểm tra chéo ownerEmail trước khi gọi Drive API upload
+    if (!window._pltIso.assertOwnershipBeforeWrite(payload && payload.ownerEmail)) {
+      throw new Error('OWNERSHIP_MISMATCH_BLOCKED');
+    }
+    const curEmail = normalizeEmail(currentUser && currentUser.email);
+    const safePayload = Object.assign({}, payload, { ownerEmail: curEmail });
+    const jsonStr = JSON.stringify(safePayload);
     let fileId = driveFileIds[kindKey];
     if (!fileId) {
       const found = await driveFindFile(fileName);
@@ -16379,75 +16787,133 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     }
   }
 
-  function applyCloudStateToApp(examsData, stateData) {
-    if (examsData && Array.isArray(examsData.exams) && typeof db !== 'undefined') {
-      db.exams = examsData.exams;
-      if (examsData.appended) {
-        try { localStorage.setItem('json_exam_appended_v1', JSON.stringify(examsData.appended)); } catch (_) {}
+  function applyCloudStateToApp(examsData, stateData, forEmail) {
+    const cleanEmail = normalizeEmail(forEmail);
+    ownerEmail = cleanEmail;
+    syncIsoSession();
+
+    if (examsData && typeof examsData === 'object' && typeof db !== 'undefined') {
+      db.exams = Array.isArray(examsData.exams) ? examsData.exams : [];
+      db.activeExamId = (db.exams.length && db.exams.some(e => e.id === db.activeExamId))
+        ? db.activeExamId
+        : (db.exams.length ? db.exams[0].id : null);
+      if (examsData.appended && typeof examsData.appended === 'object') {
+        userAppended = examsData.appended;
+      } else {
+        userAppended = {};
       }
-      if (db.exams.length && !db.exams.some(e => e.id === db.activeExamId)) {
-        db.activeExamId = db.exams[0].id;
-      }
+    } else if (typeof db !== 'undefined') {
+      db.exams = [];
+      db.activeExamId = null;
+      userAppended = {};
     }
+
     if (stateData && typeof stateData === 'object') {
-      if (stateData.edits) { try { localStorage.setItem('json_exam_edits_v1', JSON.stringify(stateData.edits)); } catch (_) {} }
-      if (stateData.streakState) { try { localStorage.setItem('json_exam_streak_state_v1', JSON.stringify(stateData.streakState)); } catch (_) {} }
-      if (stateData.profile) { try { localStorage.setItem('json_exam_profile_v1', JSON.stringify(stateData.profile)); } catch (_) {} }
-      if (Array.isArray(stateData.examHistory)) { try { localStorage.setItem('json_exam_history_v1', JSON.stringify(stateData.examHistory)); } catch (_) {} }
       if (stateData.progress && typeof db !== 'undefined' && Array.isArray(db.exams)) {
         db.exams.forEach(e => {
           if (stateData.progress[e.id]) e.progress = stateData.progress[e.id];
         });
       }
+      if (stateData.edits && typeof stateData.edits === 'object') userEdits = stateData.edits;
+      else userEdits = {};
+      if (stateData.appended && typeof stateData.appended === 'object' && Object.keys(stateData.appended).length) {
+        userAppended = stateData.appended;
+      }
+      if (stateData.mastery && typeof stateData.mastery === 'object') masteryMap = stateData.mastery;
+      else masteryMap = {};
+      if (stateData.theory && typeof stateData.theory === 'object') window.theoryStore = stateData.theory;
+      else window.theoryStore = {};
+      if (stateData.theoryProg && typeof stateData.theoryProg === 'object') window.theoryProgress = stateData.theoryProg;
+      else window.theoryProgress = {};
     }
+
+    // Ghi dữ liệu sạch đã xác minh vào đúng bucket plt_local_${emailHash}_* của tài khoản hiện tại
+    if (currentEmailHash && cleanEmail) {
+      writeLocalCache(
+        examsData || buildEmptyExamsPayload(cleanEmail),
+        stateData || buildEmptyStatePayload(cleanEmail),
+        false
+      );
+    }
+
+    if (window.HLStreak && typeof window.HLStreak.reloadFromStorage === 'function') window.HLStreak.reloadFromStorage();
+    if (typeof window._reloadProfileFromStorage === 'function') window._reloadProfileFromStorage();
     if (typeof render === 'function') render();
     if (window.HLStreak && typeof window.HLStreak.syncUI === 'function') window.HLStreak.syncUI();
   }
 
-  // So sánh updatedAt giữa Drive và bộ nhớ đệm theo email (N5)
+  // Chốt chặn 3: Chống đồng bộ ngược khi tài khoản mới chưa có file trên Drive
   async function initialSyncAfterLogin() {
-    if (!accessToken || !currentEmailHash) return;
+    if (!accessToken || !currentEmailHash || !currentUser || !currentUser.email) return;
+    const expectedEmail = normalizeEmail(currentUser.email);
+    const expectedHash = currentEmailHash;
+    isCloudHydrated = false;
     isSyncing = true;
+    syncIsoSession();
     setCloudStatus('☁️ Đang đồng bộ...', 'warn');
     try {
       const [eMeta, sMeta] = await Promise.all([
         driveFindFile(DRIVE_EXAMS_FILE),
         driveFindFile(DRIVE_STATE_FILE)
       ]);
+      // Chặn race condition nếu người dùng đã đổi tài khoản/đăng xuất giữa chừng
+      if (currentEmailHash !== expectedHash || normalizeEmail(currentUser && currentUser.email) !== expectedEmail) {
+        return;
+      }
+
       driveFileIds.exams = eMeta ? eMeta.id : null;
       driveFileIds.state = sMeta ? sMeta.id : null;
 
       const remoteExams = eMeta ? await driveDownloadJSON(eMeta.id) : null;
       const remoteState = sMeta ? await driveDownloadJSON(sMeta.id) : null;
 
-      const localExams = readLocalCache(cacheKeyExams());
-      const localState = readLocalCache(cacheKeyState());
-
-      const useLocalExams = localExams && localExams.dirty && (!remoteExams || (localExams.updatedAt || 0) >= (remoteExams.updatedAt || 0));
-      const useLocalState = localState && localState.dirty && (!remoteState || (localState.updatedAt || 0) >= (remoteState.updatedAt || 0));
-
-      const finalExams = useLocalExams ? localExams.data : remoteExams;
-      const finalState = useLocalState ? localState.data : remoteState;
-
-      if (finalExams || finalState) {
-        applyCloudStateToApp(finalExams, finalState);
+      if (currentEmailHash !== expectedHash || normalizeEmail(currentUser && currentUser.email) !== expectedEmail) {
+        return;
       }
+
+      const localExams = readLocalCache(cacheKeyExams(), expectedEmail);
+      const localState = readLocalCache(cacheKeyState(), expectedEmail);
+
+      const useLocalExams = Boolean(
+        localExams && localExams.dirty && (!remoteExams || (localExams.updatedAt || 0) >= (remoteExams.updatedAt || 0))
+      );
+      const useLocalState = Boolean(
+        localState && localState.dirty && (!remoteState || (localState.updatedAt || 0) >= (remoteState.updatedAt || 0))
+      );
+
+      // Nếu Drive KHÔNG có file cho tài khoản B: chỉ lấy cache riêng của B (nếu có), còn lại khởi tạo RỖNG SẠCH
+      const finalExams = useLocalExams
+        ? localExams.data
+        : (remoteExams || (localExams && localExams.data) || buildEmptyExamsPayload(expectedEmail));
+      const finalState = useLocalState
+        ? localState.data
+        : (remoteState || (localState && localState.data) || buildEmptyStatePayload(expectedEmail));
+
+      applyCloudStateToApp(finalExams, finalState, expectedEmail);
+
+      // Chỉ bật isCloudHydrated = true sau khi đã đọc/khởi tạo xong cho tài khoản hiện tại
+      ownerEmail = expectedEmail;
+      isCloudHydrated = true;
+      syncIsoSession();
 
       if (useLocalExams || !remoteExams) {
-        const upE = useLocalExams ? localExams.data : await buildExamsPayload();
-        await driveUpsertJSON(DRIVE_EXAMS_FILE, 'exams', upE);
-        writeLocalCache(upE, null, false);
+        await driveUpsertJSON(DRIVE_EXAMS_FILE, 'exams', finalExams);
+        writeLocalCache(finalExams, null, false);
       }
       if (useLocalState || !remoteState) {
-        const upS = useLocalState ? localState.data : buildStatePayload();
-        await driveUpsertJSON(DRIVE_STATE_FILE, 'state', upS);
-        writeLocalCache(null, upS, false);
+        await driveUpsertJSON(DRIVE_STATE_FILE, 'state', finalState);
+        writeLocalCache(null, finalState, false);
       }
 
       tokenExpired = false;
+      syncIsoSession();
       setCloudStatus(`☁️ Đã đồng bộ ${formatHHMM()}`, 'ok');
     } catch (err) {
       if (String(err.message || '').includes('TOKEN_EXPIRED_401')) return;
+      if (String(err.message || '').includes('OWNERSHIP_MISMATCH_BLOCKED')) {
+        setCloudStatus('⚠ Đã chặn ghi do lệch tài khoản', 'warn');
+        return;
+      }
       setCloudStatus('⚠ Lỗi đồng bộ — đang giữ bản đệm cục bộ', 'warn');
     } finally {
       isSyncing = false;
@@ -16460,6 +16926,14 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       return;
     }
     if (!currentEmailHash || isSyncing) return;
+    if (!isCloudHydrated) {
+      console.info('[ISOLATION] Hoãn đẩy Drive vì chưa hoàn tất tải/khởi tạo Cloud cho tài khoản này.');
+      return;
+    }
+    if (!window._pltIso.assertOwnershipBeforeWrite()) {
+      setCloudStatus('⚠ Đã chặn ghi do lệch tài khoản', 'warn');
+      return;
+    }
     if (!accessToken || tokenExpired) {
       requestTokenSilentOrPopup();
       return;
@@ -16469,13 +16943,17 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     try {
       const ePayload = await buildExamsPayload();
       const sPayload = buildStatePayload();
-      writeLocalCache(ePayload, sPayload, true);
+      if (!writeLocalCache(ePayload, sPayload, true)) {
+        setCloudStatus('⚠ Đã chặn ghi do lệch tài khoản', 'warn');
+        return;
+      }
       await Promise.all([
         driveUpsertJSON(DRIVE_EXAMS_FILE, 'exams', ePayload),
         driveUpsertJSON(DRIVE_STATE_FILE, 'state', sPayload)
       ]);
       writeLocalCache(ePayload, sPayload, false);
       tokenExpired = false;
+      syncIsoSession();
       setCloudStatus(`☁️ Đã đồng bộ ${formatHHMM()}`, 'ok');
     } catch (err) {
       if (String(err.message || '').includes('TOKEN_EXPIRED_401')) return;
@@ -16490,14 +16968,14 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       saveGuestCacheNow();
       return;
     }
-    if (!currentEmailHash) return;
-    // Lưu đệm cục bộ ngay lập tức với cờ dirty = true
+    if (!currentEmailHash || !isCloudHydrated) return;
+    if (!window._pltIso.assertOwnershipBeforeWrite()) return;
     try {
       const sPayload = buildStatePayload();
       writeLocalCache(null, sPayload, true);
     } catch (_) {}
     if (syncTimer) clearTimeout(syncTimer);
-    syncTimer = setTimeout(() => { pushToDriveNow(); }, 2500); // debounce 2.5 giây
+    syncTimer = setTimeout(() => { pushToDriveNow(); }, 2500);
   }
 
   // ==================== GOOGLE SIGN-IN / TOKEN / SIGN-OUT (N2b) ====================
@@ -16539,32 +17017,51 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
           showAuthMsg(`Đăng nhập chưa hoàn tất: ${escapeHtml((resp && resp.error) || 'Không nhận được token.')}`, true);
           return;
         }
-        accessToken = resp.access_token;
-        tokenExpired = false;
+        const newAccessToken = resp.access_token;
         clearAuthMsg();
         try {
           const uRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-            headers: { Authorization: `Bearer ${accessToken}` }
+            headers: { Authorization: `Bearer ${newAccessToken}` }
           });
           if (!uRes.ok) throw new Error('Không lấy được thông tin tài khoản.');
           const info = await uRes.json();
+          const newEmail = normalizeEmail(info.email || '');
+          const prevEmail = currentUser ? normalizeEmail(currentUser.email) : '';
+          const wasGuest = isGuestMode;
+          const guestSnapshot = wasGuest ? readGuestSnapshotIfMeaningful() : null;
+
+          // Chốt chặn 1: Nếu chuyển từ Khách sang Google hoặc đổi sang email khác -> tẩy trắng RAM trước
+          if (wasGuest || !prevEmail || prevEmail !== newEmail) {
+            resetRuntimeSessionState(wasGuest ? 'guest_to_google' : (prevEmail ? 'switch_account' : 'fresh_login'));
+          }
+
+          accessToken = newAccessToken;
+          tokenExpired = false;
           currentUser = {
             email: info.email || '',
             name: info.name || info.email || 'Học sinh',
             picture: info.picture || ''
           };
-          const wasGuest = isGuestMode;
-          const guestSnapshot = readGuestSnapshotIfMeaningful();
+          currentEmailHash = hashEmail(newEmail);
+          ownerEmail = '';
+          isCloudHydrated = false;
           isGuestMode = false;
           document.body.classList.remove('v4-guest-mode');
-          currentEmailHash = hashEmail(currentUser.email);
+          syncIsoSession();
+
           updateAccountUI();
           document.getElementById('v4-auth-gate')?.classList.add('hidden');
           await initialSyncAfterLogin();
-          if (guestSnapshot && (wasGuest || guestSnapshot.examCount > 0 || guestSnapshot.answeredCount > 0)) {
+
+          // Chốt chặn 4: Chỉ hỏi gộp dữ liệu Khách khi thực sự đi từ chế độ Khách sang Google trong phiên này
+          if (wasGuest && guestSnapshot && guestSnapshot.createdByGuest) {
             promptGuestMerge(guestSnapshot);
-          } else if (typeof showToast === 'function') {
-            showToast(`✓ Xin chào ${currentUser.name}! Đã kết nối Google Drive.`);
+          } else {
+            // Dọn sạch dấu vết Guest cũ (nếu có) khi đăng nhập bình thường
+            clearGuestCache();
+            if (typeof showToast === 'function') {
+              showToast(`✓ Xin chào ${currentUser.name}! Đã kết nối Google Drive.`);
+            }
           }
         } catch (err) {
           showAuthMsg(`Lỗi xác thực thông tin tài khoản: ${escapeHtml(err.message || String(err))}`, true);
@@ -16604,18 +17101,14 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   }
 
   function v4GoogleSignOut() {
-    if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
     if (accessToken && typeof google !== 'undefined' && google.accounts && google.accounts.oauth2) {
       try { google.accounts.oauth2.revoke(accessToken, () => {}); } catch (_) {}
     }
-    // Xóa cache phiên hiện tại trên RAM để tài khoản khác đăng nhập không bị lẫn dữ liệu
-    accessToken = '';
-    tokenExpired = false;
-    currentUser = null;
-    currentEmailHash = '';
-    isGuestMode = false;
-    document.body.classList.remove('v4-guest-mode');
-    driveFileIds = { exams: null, state: null };
+    // Chốt chặn 5: Tắt auto-select của GIS One Tap để lần đăng nhập sau người dùng chủ động chọn tài khoản
+    if (typeof google !== 'undefined' && google.accounts && google.accounts.id && typeof google.accounts.id.disableAutoSelect === 'function') {
+      try { google.accounts.id.disableAutoSelect(); } catch (_) {}
+    }
+    resetRuntimeSessionState('logout');
     updateAccountUI();
     setCloudStatus('☁️ Chưa đăng nhập', '');
     document.getElementById('v4-settings-modal')?.classList.remove('open');
@@ -16645,8 +17138,18 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
             return copy;
           })
         : [];
-      const examsObj = { version: '1.0', updatedAt: Date.now(), exams: examsCopy };
-      const stateObj = buildStatePayload();
+      const createdFlag = Boolean(window._pltIso.session.guestSessionCreatedData);
+      const examsObj = {
+        version: '1.0',
+        updatedAt: Date.now(),
+        ownerEmail: 'guest',
+        createdByGuest: createdFlag,
+        exams: examsCopy
+      };
+      const stateObj = Object.assign(buildStatePayload(), {
+        ownerEmail: 'guest',
+        createdByGuest: createdFlag
+      });
       localStorage.setItem(GUEST_EXAMS_KEY, JSON.stringify(examsObj));
       localStorage.setItem(GUEST_STATE_KEY, JSON.stringify(stateObj));
     } catch (_) {}
@@ -16657,20 +17160,20 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     try { gExams = JSON.parse(localStorage.getItem(GUEST_EXAMS_KEY) || 'null'); } catch (_) {}
     try { gState = JSON.parse(localStorage.getItem(GUEST_STATE_KEY) || 'null'); } catch (_) {}
 
+    const gExamsData = (gExams && gExams.data && typeof gExams.data === 'object') ? gExams.data : gExams;
+    const gStateData = (gState && gState.data && typeof gState.data === 'object') ? gState.data : gState;
+
     if (typeof db !== 'undefined') {
-      db.exams = (gExams && Array.isArray(gExams.exams)) ? gExams.exams : [];
+      db.exams = (gExamsData && Array.isArray(gExamsData.exams)) ? gExamsData.exams : [];
       db.activeExamId = db.exams.length ? db.exams[0].id : null;
-      if (gState && gState.progress && Array.isArray(db.exams)) {
+      if (gStateData && gStateData.progress && Array.isArray(db.exams)) {
         db.exams.forEach(e => {
-          if (gState.progress[e.id]) e.progress = gState.progress[e.id];
+          if (gStateData.progress[e.id]) e.progress = gStateData.progress[e.id];
         });
       }
     }
-    if (gState && typeof gState === 'object') {
-      if (gState.streakState) { try { localStorage.setItem('json_exam_streak_state_v1', JSON.stringify(gState.streakState)); } catch (_) {} }
-      if (gState.profile) { try { localStorage.setItem('json_exam_profile_v1', JSON.stringify(gState.profile)); } catch (_) {} }
-      if (Array.isArray(gState.examHistory)) { try { localStorage.setItem('json_exam_history_v1', JSON.stringify(gState.examHistory)); } catch (_) {} }
-    }
+    if (window.HLStreak && typeof window.HLStreak.reloadFromStorage === 'function') window.HLStreak.reloadFromStorage();
+    if (typeof window._reloadProfileFromStorage === 'function') window._reloadProfileFromStorage();
     if (typeof render === 'function') render();
     if (window.HLStreak && typeof window.HLStreak.syncUI === 'function') window.HLStreak.syncUI();
   }
@@ -16690,13 +17193,27 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     let gExams = null, gState = null;
     try { gExams = JSON.parse(localStorage.getItem(GUEST_EXAMS_KEY) || 'null'); } catch (_) {}
     try { gState = JSON.parse(localStorage.getItem(GUEST_STATE_KEY) || 'null'); } catch (_) {}
-    const examsArr = (gExams && Array.isArray(gExams.exams)) ? gExams.exams : [];
-    const answeredCount = countAnsweredInProgressMap(gState && gState.progress);
-    if (!examsArr.length && answeredCount === 0) return null;
-    return { examsData: gExams, stateData: gState, examCount: examsArr.length, answeredCount };
+    const createdByGuest = Boolean(
+      window._pltIso.session.guestSessionCreatedData ||
+      (gExams && gExams.createdByGuest) ||
+      (gState && gState.createdByGuest)
+    );
+    const gExamsData = (gExams && gExams.data && typeof gExams.data === 'object') ? gExams.data : gExams;
+    const gStateData = (gState && gState.data && typeof gState.data === 'object') ? gState.data : gState;
+    const examsArr = (gExamsData && Array.isArray(gExamsData.exams)) ? gExamsData.exams : [];
+    const answeredCount = countAnsweredInProgressMap(gStateData && gStateData.progress);
+    if (!createdByGuest || (!examsArr.length && answeredCount === 0)) return null;
+    return {
+      examsData: gExamsData,
+      stateData: gStateData,
+      examCount: examsArr.length,
+      answeredCount,
+      createdByGuest: true
+    };
   }
 
   function clearGuestCache() {
+    window._pltIso.session.guestSessionCreatedData = false;
     try {
       localStorage.removeItem(GUEST_EXAMS_KEY);
       localStorage.removeItem(GUEST_STATE_KEY);
@@ -16705,23 +17222,24 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
 
   function v4EnterGuestMode() {
     clearAuthMsg();
+    // Chốt chặn 1: Tẩy trắng RAM khi chuyển sang chế độ Khách
+    resetRuntimeSessionState('enter_guest');
     isGuestMode = true;
-    accessToken = '';
-    tokenExpired = false;
-    currentUser = null;
-    currentEmailHash = '';
+    ownerEmail = 'guest';
+    isCloudHydrated = false;
+    window._pltIso.session.guestSessionCreatedData = false;
+    syncIsoSession();
     document.body.classList.add('v4-guest-mode');
     document.getElementById('v4-auth-gate')?.classList.add('hidden');
     loadGuestCacheIntoApp();
     updateAccountUI();
     setCloudStatus('👤 Chế độ Khách (Lưu tạm trên máy)', 'guest');
-    // Mặc định mở sẵn tab Kho đề chuẩn để Khách tải/mở đề làm ngay
     if (typeof window.switchLibMainTab === 'function') window.switchLibMainTab('catalog');
     if (typeof showToast === 'function') showToast('👤 Đã vào Chế độ Khách. Dữ liệu chỉ lưu tạm trên trình duyệt này.');
   }
 
   function v4UpgradeFromGuest() {
-    if (isGuestMode) saveGuestCacheNow();
+    if (isGuestMode && window._pltIso.session.guestSessionCreatedData) saveGuestCacheNow();
     v4GoogleSignIn();
   }
 
@@ -16768,7 +17286,6 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       return;
     }
     try {
-      // 1. Trộn đề chưa trùng theo id
       if (typeof db !== 'undefined' && Array.isArray(db.exams) && snap.examsData && Array.isArray(snap.examsData.exams)) {
         const existingIds = new Set(db.exams.map(e => e && e.id).filter(Boolean));
         snap.examsData.exams.forEach(ge => {
@@ -16778,7 +17295,6 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
           }
         });
       }
-      // 2. Cộng dồn tiến trình chưa có trên Drive
       const gProg = (snap.stateData && snap.stateData.progress) ? snap.stateData.progress : {};
       if (typeof db !== 'undefined' && Array.isArray(db.exams)) {
         db.exams.forEach(e => {
@@ -16796,16 +17312,15 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
           }
         });
       }
-      // 3. Giữ bestStreak lớn nhất
       try {
-        const curStreak = JSON.parse(localStorage.getItem('json_exam_streak_state_v1') || '{}') || {};
+        const curStreak = Object.assign({}, window._pltIso.getStateField('streakState', {}) || {});
         const gStreak = (snap.stateData && snap.stateData.streakState) ? snap.stateData.streakState : {};
         curStreak.bestStreak = Math.max(Number(curStreak.bestStreak) || 0, Number(gStreak.bestStreak) || 0);
         if ((Number(gStreak.streak) || 0) > (Number(curStreak.streak) || 0)) curStreak.streak = Number(gStreak.streak) || 0;
-        localStorage.setItem('json_exam_streak_state_v1', JSON.stringify(curStreak));
+        window._pltIso.setStateField('streakState', curStreak, false);
+        if (window.HLStreak && typeof window.HLStreak.reloadFromStorage === 'function') window.HLStreak.reloadFromStorage();
       } catch (_) {}
 
-      // 4. Dọn cache Khách & đẩy bản gộp lên Google Drive ngay
       clearGuestCache();
       if (typeof render === 'function') render();
       if (window.HLStreak && typeof window.HLStreak.syncUI === 'function') window.HLStreak.syncUI();
@@ -16816,12 +17331,10 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     }
   }
 
-  // Đóng modal khi click ra ngoài backdrop
   document.getElementById('v4-guest-lock-modal')?.addEventListener('click', (e) => {
     if (e.target.id === 'v4-guest-lock-modal') closeGuestLockModal();
   });
 
-  // Bọc các hàm tạo/sửa đề nâng cao để chặn nhẹ ở Chế độ Khách (G3b)
   function wrapGuestRestricted(fnName, label) {
     const orig = window[fnName];
     if (typeof orig !== 'function') return;
@@ -16844,6 +17357,7 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     wrapGuestRestricted('handleAppendFileSelect', 'Chèn thêm câu (.json)');
   });
 
+  window.resetRuntimeSessionState = resetRuntimeSessionState;
   window.v4IsGuestMode = () => isGuestMode;
   window.v4EnterGuestMode = v4EnterGuestMode;
   window.v4UpgradeFromGuest = v4UpgradeFromGuest;
@@ -16884,13 +17398,17 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   // ---------- B4: Lịch sử 10 lần Thi thử gần nhất ----------
   function loadHistory() {
     try {
-      const arr = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      const arr = window._pltIso.getStateField('examHistory', []);
       return Array.isArray(arr) ? arr : [];
     } catch (_) { return []; }
   }
   function saveHistory(arr) {
-    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(0, 10))); } catch (_) {}
+    try { window._pltIso.setStateField('examHistory', (Array.isArray(arr) ? arr : []).slice(0, 10), true); } catch (_) {}
   }
+  window._resetHistoryRAM = function () {
+    const el = document.getElementById('v4-exam-history-list');
+    if (el) el.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">Chưa có lượt thi thử nào.</div>';
+  };
   function fmtDuration(sec) {
     const s = Math.max(0, Math.round(sec || 0));
     const m = Math.floor(s / 60);
@@ -17413,7 +17931,10 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       if (s && FONT_MAP[s.fontSize]) settings.fontSize = s.fontSize;
     } catch (_) {}
     try {
-      const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+      const p = window._pltIso.getStateField('profile', null);
+      profile.name = "";
+      profile.defaultGrade = "Lớp 12";
+      profile.configured = false;
       if (p && typeof p === "object") {
         profile.name = String(p.name || "").trim();
         if (["Lớp 10", "Lớp 11", "Lớp 12"].includes(p.defaultGrade)) profile.defaultGrade = p.defaultGrade;
@@ -17580,7 +18101,7 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     profile.name = inp ? inp.value.trim() : "";
     profile.defaultGrade = tempGrade;
     profile.configured = true;
-    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (_) {}
+    try { window._pltIso.setStateField('profile', profile, false); } catch (_) {}
     closeProfileModal();
     if (typeof selectGrade === "function") selectGrade(profile.defaultGrade);
     updateProfileStrip();
@@ -17605,6 +18126,14 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     };
   }
 
+  window._resetProfileRAM = function () {
+    profile = { name: "", defaultGrade: "Lớp 12", configured: false };
+    updateProfileStrip();
+  };
+  window._reloadProfileFromStorage = function () {
+    loadAll();
+    updateProfileStrip();
+  };
   // Initialize on load
   loadAll();
   applyFontSize();
@@ -17744,37 +18273,49 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     playTone(160, 110, 0.12, "sine", 0.16, 0);
   }
 
+  function resetToDefault() {
+    state.streak = 0;
+    state.bestStreak = 0;
+    state.shields = 0;
+    state.hintCredits = DEFAULT_HINT_CREDITS;
+    state.streakSkippedCount = 0;
+    if (typeof syncUI === "function") syncUI();
+  }
+
+  function reloadFromStorage() {
+    resetToDefault();
+    load();
+    if (typeof syncUI === "function") syncUI();
+  }
+
   function load() {
     try {
-      const raw = localStorage.getItem(STREAK_STORE_KEY);
-      if (raw) {
-        const obj = JSON.parse(raw);
-        if (obj && typeof obj === "object") {
-          state.streak = Math.max(0, parseInt(obj.streak, 10) || 0);
-          state.bestStreak = Math.max(state.streak, parseInt(obj.bestStreak, 10) || 0);
-          state.shields = Math.max(0, Math.min(MAX_SHIELDS, parseInt(obj.shields, 10) || 0));
-          if (typeof obj.hintCredits === "number" && !isNaN(obj.hintCredits)) {
-            state.hintCredits = Math.max(0, Math.floor(obj.hintCredits));
-          } else {
-            state.hintCredits = DEFAULT_HINT_CREDITS;
-          }
-          state.soundOn = obj.soundOn !== false;
-          state.streakSkippedCount = Math.max(0, Math.min(2, parseInt(obj.streakSkippedCount, 10) || 0));
+      const obj = window._pltIso.getStateField('streakState', null);
+      if (obj && typeof obj === "object") {
+        state.streak = Math.max(0, parseInt(obj.streak, 10) || 0);
+        state.bestStreak = Math.max(state.streak, parseInt(obj.bestStreak, 10) || 0);
+        state.shields = Math.max(0, Math.min(MAX_SHIELDS, parseInt(obj.shields, 10) || 0));
+        if (typeof obj.hintCredits === "number" && !isNaN(obj.hintCredits)) {
+          state.hintCredits = Math.max(0, Math.floor(obj.hintCredits));
+        } else {
+          state.hintCredits = DEFAULT_HINT_CREDITS;
         }
+        state.soundOn = obj.soundOn !== false;
+        state.streakSkippedCount = Math.max(0, Math.min(2, parseInt(obj.streakSkippedCount, 10) || 0));
       }
     } catch (_) {}
   }
 
   function save() {
     try {
-      localStorage.setItem(STREAK_STORE_KEY, JSON.stringify({
+      window._pltIso.setStateField('streakState', {
         streak: state.streak,
         bestStreak: state.bestStreak,
         shields: state.shields,
         hintCredits: state.hintCredits,
         soundOn: state.soundOn,
         streakSkippedCount: state.streakSkippedCount
-      }));
+      }, true);
     } catch (_) {}
   }
 
@@ -18010,7 +18551,9 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     playWrongSound,
     clearSkippedSession,
     syncUI,
-    save
+    save,
+    resetToDefault,
+    reloadFromStorage
   };
 })();
 </script>
@@ -19366,6 +19909,9 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   // ==================== TRẠNG THÁI PHIÊN & KHÓA ANTI-FARM CHO MINI-GAME ====================
   // Lưu hoàn toàn trong RAM theo ID thẻ (mg_7, mg_14, ...), không ghi vào localStorage tiến trình.
   const ttGameLocks = Object.create(null); // mgId -> { status: "idle"|"playing"|"locked", reason, gameType, score, total, perfectCount }
+  window._resetTTGameLocks = function () {
+    Object.keys(ttGameLocks).forEach(k => delete ttGameLocks[k]);
+  };
   let ttActiveGame = null;                 // { mgId, type, timerId, rafId, timeoutId, cleanupFn }
   let ttMgObserver = null;                 // IntersectionObserver tối ưu hiệu năng
 
