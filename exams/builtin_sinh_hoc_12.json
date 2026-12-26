@@ -1,0 +1,811 @@
+{
+  "id": "builtin_sinh_hoc_12",
+  "grade": "Lớp 12",
+  "subject": "Sinh học",
+  "folder": "Lớp 12 / Sinh học",
+  "exam": {
+    "title": "Ôn thi Sinh học — Di truyền học quần thể (Câu 41–87)",
+    "subject": "Sinh học",
+    "questions": [
+      {
+        "id": 1,
+        "origId": 41,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 41)",
+        "question": "Cấu trúc di truyền của quần thể ban đầu: 0,2AA + 0,6Aa + 0,2aa = 1. Sau 2 thế hệ tự phối thì cấu trúc di truyền của quần thể sẽ là:",
+        "options": {
+          "A": "0,35AA + 0,30Aa + 0,35aa = 1",
+          "B": "0,425AA + 0,15Aa + 0,425aa = 1",
+          "C": "0,25AA + 0,50Aa + 0,25aa = 1",
+          "D": "0,4625AA + 0,075Aa + 0,4625aa = 1"
+        },
+        "answer": "B",
+        "hint": "Xác định số thế hệ tự phối n = 2. Tỉ lệ kiểu gen dị hợp Aa giảm đi 2<sup>n</sup> lần; phần giảm đi chia đều cho AA và aa.",
+        "clue": "Cụm từ \"Sau 2 thế hệ tự phối\" cho biết đây là bài toán tự phối qua n = 2 thế hệ. Dùng ngay công thức phân li tự phối: Aa<sub>n</sub> = y / 2<sup>n</sup>.",
+        "explain": "Ở thế hệ ban đầu: x = 0,2; y = 0,6; z = 0,2. Sau n = 2 thế hệ tự phối:<br>• Tỉ lệ Aa = 0,6 / 2<sup>2</sup> = 0,6 / 4 = 0,15.<br>• Lượng Aa giảm đi là 0,6 − 0,15 = 0,45, chia đều cho 2 đồng hợp mỗi bên tăng 0,45 / 2 = 0,225.<br>• Tỉ lệ AA = 0,2 + 0,225 = 0,425; Tỉ lệ aa = 0,2 + 0,225 = 0,425.<br>Vậy cấu trúc di truyền là: <strong>0,425AA + 0,15Aa + 0,425aa = 1</strong>.<br>[Mở rộng] Khi quần thể ban đầu có tỉ lệ AA = aa (như 0,2 = 0,2), thì sau bất kỳ số thế hệ tự phối nào tỉ lệ AA và aa vẫn luôn bằng nhau. Ta chỉ cần tính nhanh Aa = 0,6/4 = 0,15 là chọn ngay đáp án B."
+      },
+      {
+        "id": 2,
+        "origId": 42,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 42)",
+        "question": "Một quần thể có thành phần kiểu gen: 0,6AA + 0,4Aa = 1. Tỉ lệ cơ thể có kiểu gen aa của quần thể ở thế hệ sau khi tự phối là:",
+        "options": {
+          "A": "0,7AA : 0,2Aa : 0,1aa",
+          "B": "0,25AA : 0,5Aa : 0,25aa",
+          "C": "0,64AA : 0,32Aa : 0,04aa",
+          "D": "0,6AA : 0,4Aa"
+        },
+        "answer": "C",
+        "hint": "Tính tần số alen p(A) và q(a) từ 0,6AA + 0,4Aa = 1, sau đó đối chiếu với các phương án cấu trúc kiểu gen (lưu ý kiểm tra lại đáp án chuẩn của nguồn tài liệu).",
+        "clue": "Dữ kiện \"0,6AA + 0,4Aa = 1\" kết hợp 4 phương án đều ghi đầy đủ cấu trúc 3 kiểu gen. Từ thành phần kiểu gen ban đầu ta tính được p(A) = 0,8 và q(a) = 0,2.",
+        "explain": "Theo đáp án được đánh dấu trong tài liệu nguồn, phương án đúng là <strong>C. 0,64AA : 0,32Aa : 0,04aa</strong> (ứng với p(A) = 0,6 + 0,4/2 = 0,8; q(a) = 0,2 khi ngẫu phối: 0,8<sup>2</sup>AA : 2·0,8·0,2Aa : 0,2<sup>2</sup>aa).<br>[Mở rộng] Lưu ý đề gốc: Đáp án C (0,64AA : 0,32Aa : 0,04aa) là cấu trúc di truyền sau 1 thế hệ <em>ngẫu phối</em> (p = 0,8; q = 0,2). Nếu giải đúng theo chữ \"tự phối\" 1 thế hệ thì kết quả phải là 0,7AA : 0,2Aa : 0,1aa (phương án A, với aa = 10% như Câu 43). Hệ thống giữ nguyên đáp án C theo đề gốc để bạn không bị lệch điểm khi đối chiếu tài liệu."
+      },
+      {
+        "id": 3,
+        "origId": 43,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 43)",
+        "question": "Một quần thể có thành phần kiểu gen: 0,6AA + 0,4Aa = 1. Tỉ lệ cơ thể có kiểu gen aa của quần thể ở thế hệ sau khi cho tự phối là:",
+        "options": {
+          "A": "50%",
+          "B": "20%",
+          "C": "10%",
+          "D": "70%"
+        },
+        "answer": "C",
+        "hint": "Chỉ kiểu gen Aa khi tự phối mới tạo ra aa với tỉ lệ 1/4 ở thế hệ kế tiếp (n = 1).",
+        "clue": "Cụm \"0,4Aa\" và \"thế hệ sau khi cho tự phối\" (n = 1 thế hệ) là chìa khóa: ban đầu aa = 0, chỉ có 0,4Aa tự phối sinh ra 1/4 aa.",
+        "explain": "Ban đầu quần thể có z = 0 aa và y = 0,4 Aa. Sau n = 1 thế hệ tự phối:<br>Tỉ lệ aa = 0 + 0,4 × (1 − 1/2<sup>1</sup>) / 2 = 0,4 × 1/4 = 0,1 = <strong>10%</strong>.<br>[Mở rộng] Công thức tính nhanh cho n = 1 thế hệ tự phối: kiểu gen aa tăng thêm đúng bằng 1/4 tỉ lệ Aa ban đầu (0,4 / 4 = 0,1 = 10%)."
+      },
+      {
+        "id": 4,
+        "origId": 44,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 44)",
+        "question": "Một quần thể ở thế hệ F<sub>1</sub> có cấu trúc di truyền 0,36AA : 0,48Aa : 0,16aa. Khi cho tự phối bắt buộc, cấu trúc di truyền của quần thể ở thế hệ F<sub>3</sub> được dự đoán là:",
+        "options": {
+          "A": "0,57AA : 0,06Aa : 0,37aa",
+          "B": "0,36AA : 0,48Aa : 0,16aa",
+          "C": "0,48AA : 0,24Aa : 0,28aa",
+          "D": "0,54AA : 0,12Aa : 0,34aa"
+        },
+        "answer": "D",
+        "hint": "Chú ý khoảng cách thế hệ từ F<sub>1</sub> đến F<sub>3</sub> là bao nhiêu thế hệ tự phối (n = 3 − 1 = 2)!",
+        "clue": "\"ở thế hệ F<sub>1</sub>\" → \"ở thế hệ F<sub>3</sub>\" kết hợp \"tự phối bắt buộc\" xác định số thế hệ tự phối là n = 3 − 1 = 2 (chứ không phải n = 3).",
+        "explain": "Từ F<sub>1</sub> đến F<sub>3</sub> trải qua n = 2 thế hệ tự phối:<br>• Aa(F<sub>3</sub>) = 0,48 / 2<sup>2</sup> = 0,48 / 4 = 0,12.<br>• Lượng Aa giảm đi = 0,48 − 0,12 = 0,36 → mỗi kiểu gen đồng hợp tăng thêm 0,36 / 2 = 0,18.<br>• AA(F<sub>3</sub>) = 0,36 + 0,18 = 0,54.<br>• aa(F<sub>3</sub>) = 0,16 + 0,18 = 0,34.<br>Cấu trúc di truyền ở F<sub>3</sub> là <strong>0,54AA : 0,12Aa : 0,34aa</strong>.<br>[Mở rộng] Bẫy kinh điển của dạng bài này là thấy chữ F<sub>3</sub> liền lấy n = 3 (ra đáp án A: Aa = 0,06). Luôn lấy chỉ số thế hệ sau trừ chỉ số thế hệ xuất phát: n = 3 − 1 = 2."
+      },
+      {
+        "id": 5,
+        "origId": 45,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 45)",
+        "question": "Một quần thể có cấu trúc di truyền 0,04AA + 0,32Aa + 0,64aa = 1. Tần số tương đối của alen A, a lần lượt là:",
+        "options": {
+          "A": "0,3 ; 0,7",
+          "B": "0,8 ; 0,2",
+          "C": "0,7 ; 0,3",
+          "D": "0,2 ; 0,8"
+        },
+        "answer": "D",
+        "hint": "Áp dụng công thức: p(A) = d + h/2 và q(a) = r + h/2 (hoặc kiểm tra nhanh p = √0,04 nếu cân bằng).",
+        "clue": "Đề cho sẵn tỉ lệ 3 kiểu gen có tổng bằng 1 (\"0,04AA + 0,32Aa + 0,64aa = 1\") và hỏi \"Tần số tương đối của alen A, a\".",
+        "explain": "Áp dụng công thức tính tần số alen:<br>• p(A) = 0,04 + 0,32 / 2 = 0,04 + 0,16 = <strong>0,2</strong>.<br>• q(a) = 1 − 0,2 = <strong>0,8</strong> (kiểm tra lại: 0,64 + 0,16 = 0,8).<br>[Mở rộng] Lưu ý thứ tự hỏi \"A, a lần lượt\": p(A) = 0,2 trước, q(a) = 0,8 sau để tránh chọn nhầm phương án B (0,8 ; 0,2)."
+      },
+      {
+        "id": 6,
+        "origId": 46,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 46)",
+        "question": "Một quần thể thực vật tự thụ phấn có tỉ lệ kiểu gen ở thế hệ P là: 0,45AA : 0,30Aa : 0,25aa. Cho biết trong quá trình chọn lọc người ta đã đào thải các cá thể có kiểu hình lặn. Tính theo lý thuyết, tỉ lệ các loại kiểu gen thu được ở F<sub>1</sub> là:",
+        "options": {
+          "A": "0,525AA : 0,150Aa : 0,325aa",
+          "B": "0,36AA : 0,24Aa : 0,40aa",
+          "C": "0,36AA : 0,48Aa : 0,16aa",
+          "D": "0,7AA : 0,2Aa : 0,1aa"
+        },
+        "answer": "D",
+        "hint": "Bước 1: Loại bỏ aa (0,25), tính lại tỉ lệ của AA và Aa để tổng bằng 1. Bước 2: Cho quần thể còn lại tự thụ phấn 1 thế hệ.",
+        "clue": "Dấu hiệu kép gồm \"đã đào thải các cá thể có kiểu hình lặn\" (bắt buộc phải chuẩn hóa lại tỉ lệ P về tổng 1) và \"tự thụ phấn\" (tính F<sub>1</sub> theo công thức tự phối n = 1).",
+        "explain": "• Bước 1 (Đào thải kiểu hình lặn aa): Các cây tham gia sinh sản còn 0,45AA : 0,30Aa (tổng = 0,75).<br>Chia lại tỉ lệ về tổng bằng 1:<br>AA = 0,45 / 0,75 = 0,6; &nbsp; Aa = 0,30 / 0,75 = 0,4.<br>• Bước 2 (Cho 0,6AA : 0,4Aa tự thụ phấn 1 thế hệ):<br>Aa(F<sub>1</sub>) = 0,4 / 2 = 0,2;<br>AA(F<sub>1</sub>) = 0,6 + (0,4 − 0,2)/2 = 0,7;<br>aa(F<sub>1</sub>) = 0 + (0,4 − 0,2)/2 = 0,1.<br>Kết quả ở F<sub>1</sub>: <strong>0,7AA : 0,2Aa : 0,1aa</strong>.<br>[Mở rộng] Nếu quên bước chuẩn hóa về tổng 1 mà tự phối trực tiếp từ 0,45AA : 0,30Aa : 0,25aa sẽ rơi ngay vào bẫy đáp án A (0,525 : 0,150 : 0,325)."
+      },
+      {
+        "id": 7,
+        "origId": 47,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 47)",
+        "question": "Xét một quần thể có 2 alen (A, a). Quần thể khởi đầu có số cá thể tương ứng với từng loại kiểu gen là: 65AA : 26Aa : 169aa. Tần số tương đối của mỗi alen trong quần thể này là:",
+        "options": {
+          "A": "A = 0,30 ; a = 0,70",
+          "B": "A = 0,50 ; a = 0,50",
+          "C": "A = 0,25 ; a = 0,75",
+          "D": "A = 0,35 ; a = 0,65"
+        },
+        "answer": "A",
+        "hint": "Tính tổng số cá thể N = 65 + 26 + 169, sau đó lấy (số AA + số Aa / 2) chia cho N.",
+        "clue": "Dữ kiện cho \"số cá thể\" (65 : 26 : 169) chứ chưa phải tỉ lệ phần trăm/thập phân. Cần tính tổng cá thể N trước khi tính tần số alen.",
+        "explain": "Tổng số cá thể của quần thể: N = 65 + 26 + 169 = 260.<br>• Tần số alen A: p(A) = (65 + 26/2) / 260 = (65 + 13) / 260 = 78 / 260 = <strong>0,30</strong>.<br>• Tần số alen a: q(a) = 1 − 0,30 = <strong>0,70</strong>.<br>[Mở rộng] Với số nguyên, bạn cũng có thể dùng công thức đếm alen: tổng alen = 2N = 520; số alen A = 2×65 + 26 = 156 → p(A) = 156 / 520 = 0,30."
+      },
+      {
+        "id": 8,
+        "origId": 48,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 48)",
+        "question": "Khi thống kê số lượng cá thể của một quần thể sóc, người ta thu được số liệu: 105AA : 15Aa : 30aa. Tần số tương đối của mỗi alen trong quần thể là:",
+        "options": {
+          "A": "A = 0,70 ; a = 0,30",
+          "B": "A = 0,80 ; a = 0,20",
+          "C": "A = 0,25 ; a = 0,75",
+          "D": "A = 0,75 ; a = 0,25"
+        },
+        "answer": "D",
+        "hint": "Tính tổng cá thể N = 105 + 15 + 30 = 150, rồi áp dụng công thức tính tần số alen.",
+        "clue": "Dữ kiện \"số lượng cá thể\" (105 : 15 : 30) cho phép cộng tổng N = 150 để chuyển về tần số kiểu gen rồi suy ra tần số alen.",
+        "explain": "Tổng số cá thể N = 105 + 15 + 30 = 150.<br>• p(A) = (105 + 15/2) / 150 = 112,5 / 150 = <strong>0,75</strong>.<br>• q(a) = 1 − 0,75 = <strong>0,25</strong>.<br>[Mở rộng] Tính theo số alen để tránh số lẻ 7,5: số alen A = 2×105 + 15 = 225 trên tổng số 2×150 = 300 alen → 225 / 300 = 3/4 = 0,75."
+      },
+      {
+        "id": 9,
+        "origId": 49,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 49)",
+        "question": "Một quần thể có tỉ lệ của 3 loại kiểu gen tương ứng là AA : Aa : aa = 1 : 6 : 9. Tần số tương đối của mỗi alen trong quần thể là bao nhiêu?",
+        "options": {
+          "A": "A = 0,25 ; a = 0,75",
+          "B": "A = 0,75 ; a = 0,25",
+          "C": "A = 0,4375 ; a = 0,5625",
+          "D": "A = 0,5625 ; a = 0,4375"
+        },
+        "answer": "A",
+        "hint": "Tổng số phần là 1 + 6 + 9 = 16. Tính tỉ lệ từng kiểu gen rồi tính tần số A và a.",
+        "clue": "Tỉ lệ nguyên \"AA : Aa : aa = 1 : 6 : 9\" có tổng các phần là 16. Chia mỗi số cho 16 ta có thành phần kiểu gen chuẩn.",
+        "explain": "Tổng số phần = 1 + 6 + 9 = 16.<br>• Tỉ lệ kiểu gen: 1/16 AA : 6/16 Aa : 9/16 aa.<br>• p(A) = 1/16 + (6/16)/2 = 4/16 = 1/4 = <strong>0,25</strong>.<br>• q(a) = 1 − 0,25 = <strong>0,75</strong>.<br>[Mở rộng] Nhận xét nhanh: 1 : 6 : 9 chính là (1/4)<sup>2</sup> : 2·(1/4)·(3/4) : (3/4)<sup>2</sup> nên quần thể này đang cân bằng với A = 0,25 và a = 0,75."
+      },
+      {
+        "id": 10,
+        "origId": 50,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 50)",
+        "question": "Ở người, bệnh bạch tạng do gen d nằm trên nhiễm sắc thể thường gây ra. Những người bạch tạng trong quần thể cân bằng được gặp với tần số 0,04%. Cấu trúc di truyền của quần thể người nói trên sẽ là:",
+        "options": {
+          "A": "0,9604DD + 0,0392Dd + 0,0004dd = 1",
+          "B": "0,0392DD + 0,9604Dd + 0,0004dd = 1",
+          "C": "0,0004DD + 0,0392Dd + 0,9604dd = 1",
+          "D": "0,64DD + 0,34Dd + 0,02dd = 1"
+        },
+        "answer": "A",
+        "hint": "Đổi 0,04% ra số thập phân (0,0004), đó là q<sup>2</sup>(dd). Khai căn để tìm tần số alen d.",
+        "clue": "\"quần thể cân bằng\" + người bệnh \"bạch tạng\" (kiểu gen dd) có \"tần số 0,04% = 0,0004\" cho phép tính ngay q(d) = √0,0004.",
+        "explain": "Trong quần thể cân bằng Hardy–Weinberg:<br>• Tỉ lệ người bạch tạng: q<sup>2</sup>(dd) = 0,04% = 0,0004.<br>• Tần số alen lặn d: q(d) = √0,0004 = 0,02.<br>• Tần số alen trội D: p(D) = 1 − 0,02 = 0,98.<br>• Tỉ lệ DD = 0,98<sup>2</sup> = 0,9604; Tỉ lệ Dd = 2 × 0,98 × 0,02 = 0,0392.<br>Vậy cấu trúc di truyền là: <strong>0,9604DD + 0,0392Dd + 0,0004dd = 1</strong>.<br>[Mở rộng] Cẩn thận khi đổi đơn vị phần trăm: 0,04% = 0,04 / 100 = 0,0004 (không phải 0,04!). Nếu nhầm thành 0,04 sẽ ra q = 0,2 như bẫy ở đáp án D."
+      },
+      {
+        "id": 11,
+        "origId": 51,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 51)",
+        "question": "Một quần thể có cấu trúc di truyền 0,4Aa : 0,6aa. Nếu biết alen A là trội không hoàn toàn so với alen a thì tỉ lệ cá thể mang kiểu hình trội của quần thể nói trên khi đạt trạng thái cân bằng là:",
+        "options": {
+          "A": "40%",
+          "B": "36%",
+          "C": "4%",
+          "D": "16%"
+        },
+        "answer": "C",
+        "hint": "Vì A trội không hoàn toàn so với a nên chỉ kiểu gen đồng hợp trội AA mới biểu hiện kiểu hình trội hoàn toàn (Aa cho kiểu hình trung gian).",
+        "clue": "Cụm \"trội không hoàn toàn\" là dấu hiệu cực quan trọng: kiểu hình trội chỉ ứng với AA (không cộng Aa), khi \"đạt trạng thái cân bằng\" thì AA = p<sup>2</sup>.",
+        "explain": "• Từ cấu trúc ban đầu 0,4Aa : 0,6aa, tính tần số alen:<br>p(A) = 0,4 / 2 = 0,2; &nbsp; q(a) = 0,6 + 0,4 / 2 = 0,8.<br>• Khi đạt trạng thái cân bằng Hardy–Weinberg: 0,04AA : 0,32Aa : 0,64aa.<br>• Vì A trội không hoàn toàn nên chỉ AA mang kiểu hình trội (Aa là trung gian, aa là lặn).<br>Vậy tỉ lệ kiểu hình trội là AA = 0,04 = <strong>4%</strong>.<br>[Mở rộng] Nếu đề nói \"trội hoàn toàn\", kiểu hình trội sẽ là AA + Aa = 0,04 + 0,32 = 36% (bẫy ở đáp án B!). Hãy luôn gạch chân cụm \"trội hoàn toàn\" hay \"trội không hoàn toàn\"."
+      },
+      {
+        "id": 12,
+        "origId": 52,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 52)",
+        "question": "Một quần thể có 60 cá thể AA ; 40 cá thể Aa ; 100 cá thể aa. Cấu trúc di truyền của quần thể sau một lần ngẫu phối là:",
+        "options": {
+          "A": "0,36AA : 0,48Aa : 0,16aa",
+          "B": "0,16AA : 0,36Aa : 0,48aa",
+          "C": "0,16AA : 0,48Aa : 0,36aa",
+          "D": "0,48AA : 0,16Aa : 0,36aa"
+        },
+        "answer": "C",
+        "hint": "Tính tần số alen p(A) và q(a) từ 200 cá thể, rồi viết cấu trúc cân bằng p<sup>2</sup>AA : 2pqAa : q<sup>2</sup>aa.",
+        "clue": "\"sau một lần ngẫu phối\" báo hiệu quần thể sẽ đạt cân bằng Hardy–Weinberg ngay ở thế hệ tiếp theo với p(A), q(a) giữ nguyên.",
+        "explain": "Tổng số cá thể N = 60 + 40 + 100 = 200 → tỉ lệ ban đầu: 0,3AA : 0,2Aa : 0,5aa.<br>• Tần số alen: p(A) = 0,3 + 0,2/2 = 0,4; &nbsp; q(a) = 0,6.<br>• Sau 1 lần ngẫu phối, cấu trúc cân bằng là:<br>0,4<sup>2</sup> AA : (2 × 0,4 × 0,6) Aa : 0,6<sup>2</sup> aa = <strong>0,16AA : 0,48Aa : 0,36aa</strong>.<br>[Mở rộng] Trong một quần thể cân bằng, hệ số của Aa (2pq) luôn chẵn nếu p, q có 1 chữ số thập phân và giá trị tối đa là 0,5; kiểm tra nhanh p = 0,4 < q = 0,6 nên AA < aa."
+      },
+      {
+        "id": 13,
+        "origId": 53,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 53)",
+        "question": "Một quần thể thực vật ban đầu có thành phần kiểu gen là 7AA : 2Aa : 1aa. Khi quần thể xảy ra quá trình giao phối ngẫu nhiên (không có đột biến, biến động di truyền, chọn lọc tự nhiên), thì thành phần kiểu gen ở F<sub>3</sub> sẽ là:",
+        "options": {
+          "A": "0,7AA : 0,2Aa : 0,1aa",
+          "B": "0,8AA : 0,2Aa : 0,1aa",
+          "C": "0,25AA : 0,5Aa : 0,25aa",
+          "D": "0,64AA : 0,32Aa : 0,04aa"
+        },
+        "answer": "D",
+        "hint": "Giao phối ngẫu nhiên không có nhân tố tiến hóa giúp quần thể đạt cân bằng ngay từ F<sub>1</sub> và giữ nguyên ở F<sub>2</sub>, F<sub>3</sub>...",
+        "clue": "\"giao phối ngẫu nhiên (không có đột biến, biến động di truyền, chọn lọc tự nhiên)\" nghĩa là quần thể cân bằng từ F<sub>1</sub> đến mãi về sau (F<sub>3</sub> vẫn giữ cấu trúc p<sup>2</sup> : 2pq : q<sup>2</sup>).",
+        "explain": "Tổng số phần = 7 + 2 + 1 = 10 → P: 0,7AA : 0,2Aa : 0,1aa.<br>• Tần số alen: p(A) = 0,7 + 0,2/2 = 0,8; &nbsp; q(a) = 0,2.<br>• Quần thể ngẫu phối đạt cân bằng từ F<sub>1</sub> và giữ nguyên đến F<sub>3</sub>:<br>0,8<sup>2</sup> AA : (2 × 0,8 × 0,2) Aa : 0,2<sup>2</sup> aa = <strong>0,64AA : 0,32Aa : 0,04aa</strong>.<br>[Mở rộng] Đừng để con số \"ở F<sub>3</sub>\" đánh lừa bạn tính lặp 3 lần; trong ngẫu phối lý tưởng, F<sub>1</sub> = F<sub>2</sub> = F<sub>3</sub> = ... = F<sub>n</sub>."
+      },
+      {
+        "id": 14,
+        "origId": 54,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 54)",
+        "question": "Một quần thể có 1050 cá thể AA, 150 cá thể Aa và 300 cá thể aa. Nếu lúc cân bằng, quần thể có 6000 cá thể thì số cá thể dị hợp trong đó là:",
+        "options": {
+          "A": "3375 cá thể",
+          "B": "2880 cá thể",
+          "C": "2160 cá thể",
+          "D": "2250 cá thể"
+        },
+        "answer": "D",
+        "hint": "Tìm p(A) và q(a) từ 1500 cá thể ban đầu, sau đó nhân tỉ lệ 2pq với 6000.",
+        "clue": "Đề cho số lượng cá thể ban đầu để tính p, q; rồi hỏi \"số cá thể dị hợp\" (2pq × N<sub>mới</sub>) ở \"lúc cân bằng\" với quy mô \"6000 cá thể\".",
+        "explain": "• Tổng cá thể ban đầu = 1050 + 150 + 300 = 1500.<br>• p(A) = (1050 + 150/2) / 1500 = 1125 / 1500 = 0,75; &nbsp; q(a) = 0,25.<br>• Khi cân bằng, tỉ lệ kiểu gen dị hợp Aa = 2pq = 2 × 0,75 × 0,25 = 0,375.<br>• Số cá thể dị hợp trong 6000 cá thể: 0,375 × 6000 = <strong>2250 cá thể</strong>.<br>[Mở rộng] Khi quy mô quần thể thay đổi nhưng không có nhân tố tiến hóa tác động, tần số alen p, q không đổi nên ta dùng p, q của 1500 cá thể nhân trực tiếp cho 6000 cá thể."
+      },
+      {
+        "id": 15,
+        "origId": 55,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 55)",
+        "question": "Một quần thể có cấu trúc di truyền 0,5AA : 0,5Aa. Nếu biết alen A là trội không hoàn toàn so với alen a thì tỉ lệ cá thể mang kiểu hình lặn của quần thể khi đạt trạng thái cân bằng là:",
+        "options": {
+          "A": "56,25%",
+          "B": "6,25%",
+          "C": "37,5%",
+          "D": "0%"
+        },
+        "answer": "B",
+        "hint": "Kiểu hình lặn luôn là kiểu gen aa. Tính q(a) từ 0,5AA : 0,5Aa rồi tính q<sup>2</sup>.",
+        "clue": "Ban đầu không có aa nhưng có 0,5Aa nên có alen a. Khi đạt \"trạng thái cân bằng\", tỉ lệ \"kiểu hình lặn\" (aa) bằng q<sup>2</sup>.",
+        "explain": "• Tần số alen từ cấu trúc ban đầu: p(A) = 0,5 + 0,5/2 = 0,75; &nbsp; q(a) = 0,5/2 = 0,25.<br>• Khi đạt trạng thái cân bằng, tỉ lệ cá thể kiểu hình lặn (aa) là:<br>q<sup>2</sup> = 0,25<sup>2</sup> = 0,0625 = <strong>6,25%</strong>.<br>[Mở rộng] Kiểu hình lặn (aa) luôn có công thức giống nhau dù trội hoàn toàn hay trội không hoàn toàn, chỉ khác nhau ở cách xác định kiểu hình trội (AA + Aa hay chỉ AA)."
+      },
+      {
+        "id": 16,
+        "origId": 56,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 56)",
+        "question": "Một quần thể ở trạng thái cân bằng Hacđi-Vanbec có 2 alen D, d; trong đó số cá thể dd chiếm tỉ lệ 16%. Tần số tương đối của mỗi alen trong quần thể là bao nhiêu?",
+        "options": {
+          "A": "D = 0,16 ; d = 0,84",
+          "B": "D = 0,4 ; d = 0,6",
+          "C": "D = 0,84 ; d = 0,16",
+          "D": "D = 0,6 ; d = 0,4"
+        },
+        "answer": "D",
+        "hint": "Trong quần thể cân bằng Hardy–Weinberg, tỉ lệ dd = q(d)<sup>2</sup> = 0,16.",
+        "clue": "\"cân bằng Hacđi-Vanbec\" + \"dd chiếm tỉ lệ 16%\" (= 0,16) cho phép khai căn trực tiếp q(d) = √0,16.",
+        "explain": "Vì quần thể đang cân bằng Hardy–Weinberg:<br>• q<sup>2</sup>(dd) = 16% = 0,16 → q(d) = √0,16 = <strong>0,4</strong>.<br>• p(D) = 1 − 0,4 = <strong>0,6</strong>.<br>Chú ý thứ tự đáp án: D = 0,6 ; d = 0,4.<br>[Mở rộng] Luôn kiểm tra lại thứ tự cặp alen trong phương án (D trước, d sau) để không chọn nhầm B (D = 0,4 ; d = 0,6)."
+      },
+      {
+        "id": 17,
+        "origId": 57,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 57)",
+        "question": "Ở ngô (bắp), A quy định bắp trái dài, a quy định bắp trái ngắn. Quần thể ban đầu có thành phần kiểu gen 0,18AA : 0,72Aa : 0,10aa. Vì nhu cầu kinh tế, những cây có bắp trái ngắn không được chọn làm giống. Tính theo lý thuyết, thành phần kiểu gen của quần thể bắp trồng ở thế hệ sau là:",
+        "options": {
+          "A": "0,2916AA : 0,4968Aa : 0,2116aa",
+          "B": "0,40AA : 0,40Aa : 0,20aa",
+          "C": "0,36AA : 0,48Aa : 0,16aa",
+          "D": "0,36AA : 0,36Aa : 0,28aa"
+        },
+        "answer": "C",
+        "hint": "Loại bỏ aa (0,10), chuẩn hóa lại AA và Aa về tổng 1. Ngô là cây giao phấn (ngẫu phối), tính p, q mới rồi bình phương lên.",
+        "clue": "\"bắp trái ngắn không được chọn làm giống\" = loại bỏ aa (0,10) và chia lại tỉ lệ sống sót. Cây ngô giao phấn tự do (ngẫu phối) ở thế hệ sau.",
+        "explain": "• Loại bỏ cây aa (0,10), các cây làm giống còn: 0,18AA : 0,72Aa (tổng = 0,90).<br>• Chuẩn hóa về tổng bằng 1: AA = 0,18 / 0,90 = 0,2; &nbsp; Aa = 0,72 / 0,90 = 0,8.<br>• Tần số alen của nhóm làm giống: p(A) = 0,2 + 0,8/2 = 0,6; &nbsp; q(a) = 0,4.<br>• Ngô giao phấn ngẫu nhiên ở thế hệ sau:<br>0,6<sup>2</sup> AA : (2 × 0,6 × 0,4) Aa : 0,4<sup>2</sup> aa = <strong>0,36AA : 0,48Aa : 0,16aa</strong>.<br>[Mở rộng] Nếu quên loại bỏ 0,10aa mà tính p, q trực tiếp từ 0,18 : 0,72 : 0,10 sẽ ra p = 0,54; q = 0,46 → đáp án bẫy A (0,2916 : 0,4968 : 0,2116)."
+      },
+      {
+        "id": 18,
+        "origId": 58,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 58)",
+        "question": "Một quần thể cân bằng có 2 alen: B trội không hoàn toàn quy định hoa đỏ, b quy định hoa trắng, hoa hồng là tính trạng trung gian, trong đó hoa trắng chiếm tỉ lệ 49%. Tỉ lệ kiểu hình hoa hồng trong quần thể là:",
+        "options": {
+          "A": "70%",
+          "B": "91%",
+          "C": "42%",
+          "D": "21%"
+        },
+        "answer": "C",
+        "hint": "Hoa trắng là kiểu gen bb = 0,49 → q(b) = 0,7. Hoa hồng là dị hợp Bb = 2pq.",
+        "clue": "\"quần thể cân bằng\" + \"hoa trắng chiếm tỉ lệ 49%\" (bb = 0,49) cho ngay q(b) = 0,7; \"hoa hồng\" là kiểu gen dị hợp Bb = 2pq.",
+        "explain": "• Trong quần thể cân bằng, tỉ lệ hoa trắng (bb) = q<sup>2</sup> = 0,49 → q(b) = 0,7.<br>• Suy ra p(B) = 1 − 0,7 = 0,3.<br>• Tỉ lệ hoa hồng (Bb) = 2pq = 2 × 0,3 × 0,7 = 0,42 = <strong>42%</strong>.<br>[Mở rộng] Đáp án D (21%) là kết quả khi quên nhân hệ số 2 trong 2pq! Trong quần thể cân bằng, tỉ lệ dị hợp luôn là 2pq."
+      },
+      {
+        "id": 19,
+        "origId": 59,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 59)",
+        "question": "Một quần thể cân bằng Hacđi-Vanbec có 300 cá thể, biết tần số tương đối của alen A = 0,3; a = 0,7. Số lượng cá thể có kiểu gen Aa là:",
+        "options": {
+          "A": "63 cá thể.",
+          "B": "126 cá thể.",
+          "C": "147 cá thể.",
+          "D": "90 cá thể."
+        },
+        "answer": "B",
+        "hint": "Tỉ lệ kiểu gen Aa trong quần thể cân bằng là 2pq, sau đó nhân với 300 cá thể.",
+        "clue": "\"cân bằng Hacđi-Vanbec\" + \"A = 0,3; a = 0,7\" cho tỉ lệ Aa = 2×0,3×0,7 = 0,42; nhân \"300 cá thể\" ra số lượng.",
+        "explain": "• Tỉ lệ kiểu gen dị hợp Aa = 2pq = 2 × 0,3 × 0,7 = 0,42.<br>• Số lượng cá thể có kiểu gen Aa = 0,42 × 300 = <strong>126 cá thể</strong>.<br>[Mở rộng] Đáp án A (63 cá thể) tương ứng với 0,21×300 (quên nhân 2); C (147 cá thể) là số cá thể aa (0,49×300)."
+      },
+      {
+        "id": 20,
+        "origId": 60,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 60)",
+        "question": "Quần thể nào sau đây có thành phần kiểu gen đạt trạng thái cân bằng?",
+        "options": {
+          "A": "2,25%AA : 25,5%Aa : 72,25%aa",
+          "B": "16%AA : 20%Aa : 64%aa",
+          "C": "36%AA : 28%Aa : 36%aa",
+          "D": "25%AA : 11%Aa : 64%aa"
+        },
+        "answer": "A",
+        "hint": "Thử công thức kiểm tra cân bằng nhanh: 2 · √(AA · aa) = Aa (đổi % ra thập phân hoặc lấy căn từng số).",
+        "clue": "Câu hỏi nhận diện \"đạt trạng thái cân bằng\": chỉ cần kiểm tra điều kiện 2·√(AA · aa) = Aa (tương ứng p<sup>2</sup> : 2pq : q<sup>2</sup>).",
+        "explain": "Kiểm tra phương án A (0,0225AA : 0,255Aa : 0,7225aa):<br>• p = √0,0225 = 0,15; &nbsp; q = √0,7225 = 0,85 (p + q = 1).<br>• 2pq = 2 × 0,15 × 0,85 = 0,255 = 25,5% (khớp đúng tỉ lệ Aa của A!).<br>Các phương án B (2×0,4×0,8 = 64% ≠ 20%), C (2×0,6×0,6 = 72% ≠ 28%), D (2×0,5×0,8 = 80% ≠ 11%) đều sai.<br>[Mở rộng] Mẹo nhẩm căn số kết thúc bằng 25: 0,0225 = (0,15)<sup>2</sup> vì 1×2 = 2; 0,7225 = (0,85)<sup>2</sup> vì 8×9 = 72. Quá nhanh!"
+      },
+      {
+        "id": 21,
+        "origId": 61,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 61)",
+        "question": "Trong một quần thể cây trồng đạt trạng thái cân bằng di truyền có số cây hoa vàng chiếm 36%. Biết rằng, tính trạng màu sắc hoa do 1 gen quy định, trong đó A quy định hoa đỏ trội hoàn toàn so với a quy định hoa vàng. Tần số tương đối của mỗi alen trong quần thể là:",
+        "options": {
+          "A": "A = 0,6 ; a = 0,4",
+          "B": "A = 0,4 ; a = 0,6",
+          "C": "A = 0,8 ; a = 0,2",
+          "D": "A = 0,2 ; a = 0,8"
+        },
+        "answer": "B",
+        "hint": "Hoa vàng là tính trạng lặn (aa) = 0,36. Lấy căn bậc hai để tìm tần số alen a.",
+        "clue": "\"cân bằng di truyền\" + \"a quy định hoa vàng\" và \"hoa vàng chiếm 36%\" cho phép đặt q<sup>2</sup>(aa) = 0,36.",
+        "explain": "• Vì hoa vàng là kiểu hình lặn (aa) và quần thể cân bằng:<br>q<sup>2</sup>(aa) = 36% = 0,36 → q(a) = √0,36 = <strong>0,6</strong>.<br>• Tần số alen trội A: p(A) = 1 − 0,6 = <strong>0,4</strong>.<br>[Mở rộng] Cẩn thận thứ tự: phương án A đảo ngược thành A = 0,6 ; a = 0,4."
+      },
+      {
+        "id": 22,
+        "origId": 62,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 62)",
+        "question": "Một quần thể ban đầu có tỉ lệ kiểu gen aa chiếm 0,1, còn lại là kiểu gen AA và Aa. Sau 5 thế hệ phối bắt buộc, tỉ lệ của thể dị hợp trong quần thể còn lại là 0,01875. Tỉ lệ các kiểu gen trong quần thể ban đầu là:",
+        "options": {
+          "A": "0,3AA : 0,6Aa : 0,1aa",
+          "B": "0,6AA : 0,3Aa : 0,1aa",
+          "C": "0,0375AA : 0,8625Aa : 0,1aa",
+          "D": "0,8625AA : 0,0375Aa : 0,1aa"
+        },
+        "answer": "A",
+        "hint": "Dùng công thức ngược: Aa<sub>5</sub> = y / 2<sup>5</sup> = 0,01875 → tìm y, rồi lấy 1 − 0,1 − y để ra tỉ lệ AA ban đầu.",
+        "clue": "\"Sau 5 thế hệ phối bắt buộc\" (tự phối n = 5) và \"thể dị hợp ... còn lại là 0,01875\" cho phép nhân ngược 0,01875 × 2<sup>5</sup> để tìm tỉ lệ Aa ban đầu.",
+        "explain": "• Gọi cấu trúc ban đầu là xAA : yAa : 0,1aa (với x + y = 0,9).<br>• Sau n = 5 thế hệ tự phối: Aa<sub>5</sub> = y / 2<sup>5</sup> = y / 32 = 0,01875.<br>• Suy ra y = 0,01875 × 32 = 0,6.<br>• Suy ra x = 0,9 − 0,6 = 0,3.<br>Vậy cấu trúc ban đầu là: <strong>0,3AA : 0,6Aa : 0,1aa</strong>.<br>[Mở rộng] Nên nhớ nhanh các lũy thừa của 2: 2<sup>3</sup> = 8; 2<sup>4</sup> = 16; 2<sup>5</sup> = 32; 2<sup>6</sup> = 64 để nhẩm ngược ngay bài toán tự phối."
+      },
+      {
+        "id": 23,
+        "origId": 63,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 63)",
+        "question": "Ở 1 loài thực vật lưỡng bội sinh sản bằng tự thụ phấn, alen A quy định quả tròn, a quy định quả bầu dục. Thế hệ xuất phát của 1 quần thể có 100% cây quả tròn. Ở thế hệ F<sub>3</sub> tỉ lệ kiểu hình là 13 tròn : 7 bầu dục. Ở thế hệ xuất phát, trong số các cây quả tròn thì cây thuần chủng chiếm tỉ lệ là:",
+        "options": {
+          "A": "20%",
+          "B": "10%",
+          "C": "25%",
+          "D": "35%"
+        },
+        "answer": "A",
+        "hint": "P có 100% quả tròn tức aa = 0 (P: xAA + yAa = 1). Ở F<sub>3</sub>, tỉ lệ bầu dục (aa) = 7 / (13 + 7) = 0,35. Áp dụng công thức tự phối n = 3.",
+        "clue": "\"100% cây quả tròn\" ở P nghĩa là ban đầu z(aa) = 0; \"tự thụ phấn\" đến \"F<sub>3</sub>\" (n = 3) cho \"7 bầu dục\" trên tổng 20 phần (aa = 0,35).",
+        "explain": "• Ở P: xAA + yAa = 1 (aa = 0).<br>• Ở F<sub>3</sub> (sau n = 3 thế hệ tự thụ): tỉ lệ quả bầu dục (aa) = 7 / (13 + 7) = 7/20 = 0,35.<br>• Theo công thức tự thụ: aa(F<sub>3</sub>) = 0 + y · (1 − 1/2<sup>3</sup>) / 2 = y · 7/16.<br>• Suy ra: y · 7/16 = 0,35 → y = 0,35 × 16 / 7 = 0,8 = 80%.<br>• Tỉ lệ cây thuần chủng AA ở thế hệ xuất phát = 1 − 0,8 = 0,2 = <strong>20%</strong>.<br>[Mở rộng] Dạng bài cho 100% kiểu hình trội ở P rất hay thi: chỉ cần lấy tỉ lệ lặn ở F<sub>n</sub> chia cho (1 − 1/2<sup>n</sup>)/2 là ra ngay tỉ lệ dị hợp Aa ở P."
+      },
+      {
+        "id": 24,
+        "origId": 64,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 64)",
+        "question": "Một quần thể có tỉ lệ của 3 loại kiểu gen tương ứng là AA : Aa : aa = 1 : 6 : 9. Tần số tương đối của mỗi alen trong quần thể là bao nhiêu?",
+        "options": {
+          "A": "A = 0,25 ; a = 0,75",
+          "B": "A = 0,75 ; a = 0,25",
+          "C": "A = 0,4375 ; a = 0,5625",
+          "D": "A = 0,5625 ; a = 0,4375"
+        },
+        "answer": "A",
+        "hint": "Chia mỗi số tỉ lệ cho tổng (1 + 6 + 9 = 16), rồi tính p(A) = d + h/2.",
+        "clue": "Tỉ lệ \"1 : 6 : 9\" có tổng 16 phần; chuyển thành 1/16 AA : 6/16 Aa : 9/16 aa để tính tần số alen.",
+        "explain": "Tổng số phần = 1 + 6 + 9 = 16.<br>• p(A) = 1/16 + (6/16)/2 = 4/16 = <strong>0,25</strong>.<br>• q(a) = 1 − 0,25 = <strong>0,75</strong>.<br>[Mở rộng] Câu này xuất hiện lặp lại từ đề nguồn (tương tự Câu 49), giúp bạn củng cố phản xạ nhận ra ngay bộ số 1 : 6 : 9 là bộ cân bằng 0,25 / 0,75."
+      },
+      {
+        "id": 25,
+        "origId": 65,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 65)",
+        "question": "Một quần thể có tỉ lệ của 3 loại kiểu gen tương ứng là AA : Aa : aa = 1 : 2 : 1. Tần số tương đối của mỗi alen trong quần thể là bao nhiêu?",
+        "options": {
+          "A": "A = 0,25 ; a = 0,75",
+          "B": "A = 0,75 ; a = 0,25",
+          "C": "A = 0,5 ; a = 0,5",
+          "D": "A = 0,5625 ; a = 0,4375"
+        },
+        "answer": "C",
+        "hint": "Tỉ lệ 1 : 2 : 1 là đối xứng hoàn toàn (0,25 : 0,50 : 0,25), tức hai alen có tần số bằng nhau.",
+        "clue": "Tỉ lệ đối xứng \"AA : Aa : aa = 1 : 2 : 1\" (tổng 4 phần) cho thấy AA = aa nên p(A) = q(a) = 0,5.",
+        "explain": "Tổng số phần = 1 + 2 + 1 = 4 → 0,25AA : 0,50Aa : 0,25aa.<br>• p(A) = 0,25 + 0,50/2 = <strong>0,5</strong>.<br>• q(a) = 1 − 0,5 = <strong>0,5</strong>.<br>[Mở rộng] Bất kỳ quần thể nào có d = r (tỉ lệ AA bằng tỉ lệ aa) thì p(A) luôn bằng q(a) = 0,5, không cần bấm máy!"
+      },
+      {
+        "id": 26,
+        "origId": 66,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 66)",
+        "question": "Một quần thể có cấu trúc di truyền 0,04AA + 0,32Aa + 0,64aa = 1. Tần số tương đối của alen A, a lần lượt là:",
+        "options": {
+          "A": "0,3 ; 0,7",
+          "B": "0,8 ; 0,2",
+          "C": "0,7 ; 0,3",
+          "D": "0,2 ; 0,8"
+        },
+        "answer": "D",
+        "hint": "p(A) = 0,04 + 0,32/2 = 0,2; q(a) = 1 − 0,2.",
+        "clue": "Tổng hệ số đã bằng 1 (\"0,04AA + 0,32Aa + 0,64aa = 1\"), áp dụng thẳng công thức p(A) = d + h/2.",
+        "explain": "• p(A) = 0,04 + 0,32/2 = <strong>0,2</strong>.<br>• q(a) = 0,64 + 0,32/2 = <strong>0,8</strong>.<br>[Mở rộng] Quần thể 0,04 : 0,32 : 0,64 đang ở trạng thái cân bằng (0,2<sup>2</sup> : 2·0,2·0,8 : 0,8<sup>2</sup>), nên chỉ cần lấy √0,04 = 0,2 là ra ngay p(A)."
+      },
+      {
+        "id": 27,
+        "origId": 67,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 67)",
+        "question": "Một quần thể có tỉ lệ của 3 loại kiểu gen tương ứng là 0,5AA : 0,2Aa : 0,3aa. Tần số tương đối của mỗi alen trong quần thể là bao nhiêu?",
+        "options": {
+          "A": "A = 0,4 ; a = 0,6",
+          "B": "A = 0,25 ; a = 0,75",
+          "C": "A = 0,75 ; a = 0,25",
+          "D": "A = 0,6 ; a = 0,4"
+        },
+        "answer": "D",
+        "hint": "Tổng đã bằng 1 (0,5 + 0,2 + 0,3 = 1). Tính p(A) = 0,5 + 0,2/2.",
+        "clue": "\"0,5AA : 0,2Aa : 0,3aa\" đã có tổng bằng 1. Chú ý quần thể này chưa cân bằng nên không được khai căn mà phải dùng công thức p = d + h/2.",
+        "explain": "• p(A) = 0,5 + 0,2/2 = 0,5 + 0,1 = <strong>0,6</strong>.<br>• q(a) = 0,3 + 0,2/2 = 0,3 + 0,1 = <strong>0,4</strong>.<br>[Mở rộng] Tuyệt đối không khai căn √0,5 hay √0,3 khi đề chưa cho quần thể cân bằng! Công thức p = d + h/2 luôn đúng cho mọi quần thể."
+      },
+      {
+        "id": 28,
+        "origId": 68,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 68)",
+        "question": "Giả sử một quần thể động vật có 200 cá thể. Trong đó 60 cá thể có kiểu gen AA; 40 cá thể có kiểu gen Aa; 100 cá thể có kiểu gen aa, tần số của alen A trong quần thể trên là:",
+        "options": {
+          "A": "0,4.",
+          "B": "0,2.",
+          "C": "0,3.",
+          "D": "0,5."
+        },
+        "answer": "A",
+        "hint": "Tính tần số A = (60 + 40/2) / 200.",
+        "clue": "Đề cho tổng \"200 cá thể\" và số lượng từng kiểu gen; áp dụng p(A) = (số AA + số Aa / 2) / N.",
+        "explain": "Tần số alen A:<br>p(A) = (60 + 40/2) / 200 = 80 / 200 = <strong>0,4</strong>.<br>[Mở rộng] Đây chính là số liệu khởi đầu của Câu 52 và Câu 79 (p = 0,4; q = 0,6)."
+      },
+      {
+        "id": 29,
+        "origId": 69,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 69)",
+        "question": "Một quần thể thực vật gồm 200 cây có kiểu gen AA, 200 cây có kiểu gen Aa và 600 cây có kiểu gen aa. Theo lý thuyết, tần số kiểu gen aa của quần thể này là:",
+        "options": {
+          "A": "0,70.",
+          "B": "0,40.",
+          "C": "0,3.",
+          "D": "0,6."
+        },
+        "answer": "D",
+        "hint": "Đọc kỹ câu hỏi: đề hỏi TẦN SỐ KIỂU GEN aa (không phải tần số alen a!).",
+        "clue": "Cụm \"tần số kiểu gen aa\" (chứ không phải tần số alen a) là điểm chốt: chỉ cần lấy số cây aa chia cho tổng số cây của quần thể.",
+        "explain": "Tổng số cây = 200 + 200 + 600 = 1000 cây.<br>Tần số kiểu gen aa = 600 / 1000 = <strong>0,6</strong>.<br>[Mở rộng] Bẫy cực hay gặp: nhiều bạn đọc lướt thành \"tần số alen a\" rồi tính 0,6 + 0,2/2 = 0,70 (đáp án A!). Luôn phân biệt rõ \"tần số kiểu gen\" và \"tần số alen\"."
+      },
+      {
+        "id": 30,
+        "origId": 70,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 70)",
+        "question": "Một quần thể gồm 2000 cá thể trong đó có 400 cá thể có kiểu gen DD, 200 cá thể có kiểu gen Dd và 1400 cá thể có kiểu gen dd. Tần số alen D trong quần thể này là:",
+        "options": {
+          "A": "0,25",
+          "B": "0,4",
+          "C": "0,5",
+          "D": "0,6"
+        },
+        "answer": "A",
+        "hint": "Tính p(D) = (400 + 200/2) / 2000.",
+        "clue": "Đề cho tổng \"2000 cá thể\" và hỏi \"Tần số alen D\": áp dụng p(D) = (số DD + số Dd / 2) / N.",
+        "explain": "Tần số alen D:<br>p(D) = (400 + 200/2) / 2000 = 500 / 2000 = 1/4 = <strong>0,25</strong>.<br>[Mở rộng] Tỉ lệ kiểu gen là 0,2DD : 0,1Dd : 0,7dd; suy ra q(d) = 0,75."
+      },
+      {
+        "id": 31,
+        "origId": 71,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 71)",
+        "question": "Giả sử một quần thể thực vật có thành phần kiểu gen ở thế hệ xuất phát là: 0,25AA : 0,50Aa : 0,25aa. Nếu cho tự thụ phấn nghiêm ngặt thì ở thế hệ F<sub>1</sub> thành phần kiểu gen của quần thể tính theo lý thuyết là:",
+        "options": {
+          "A": "0,250AA : 0,500Aa : 0,250aa",
+          "B": "0,375AA : 0,250Aa : 0,375aa",
+          "C": "0,125AA : 0,750Aa : 0,125aa",
+          "D": "0,375AA : 0,375Aa : 0,250aa"
+        },
+        "answer": "B",
+        "hint": "Tự thụ phấn 1 thế hệ (n = 1): dị hợp Aa giảm một nửa (0,50 / 2 = 0,250), phần giảm chia đôi cho AA và aa.",
+        "clue": "\"tự thụ phấn nghiêm ngặt\" từ P đến \"F<sub>1</sub>\" (n = 1): dù P đang cân bằng (0,25 : 0,50 : 0,25), khi tự phối cấu trúc vẫn thay đổi!",
+        "explain": "Sau n = 1 thế hệ tự thụ phấn:<br>• Aa(F<sub>1</sub>) = 0,50 / 2 = 0,250.<br>• AA(F<sub>1</sub>) = 0,25 + 0,25/2 = 0,375.<br>• aa(F<sub>1</sub>) = 0,25 + 0,25/2 = 0,375.<br>Cấu trúc di truyền ở F<sub>1</sub>: <strong>0,375AA : 0,250Aa : 0,375aa</strong>.<br>[Mở rộng] Lưu ý: Trạng thái cân bằng Hardy–Weinberg chỉ duy trì khi <em>ngẫu phối</em>. Nếu chuyển sang tự thụ phấn (tự phối) thì quần thể không giữ nguyên cấu trúc cũ mà giảm dần Aa."
+      },
+      {
+        "id": 32,
+        "origId": 72,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 72)",
+        "question": "Giả sử một quần thể thực vật có thành phần kiểu gen ở thế hệ xuất phát là: 0,3AA : 0,4Aa : 0,3aa. Nếu cho tự thụ phấn nghiêm ngặt thì ở thế hệ F<sub>1</sub> thành phần kiểu gen của quần thể tính theo lý thuyết là:",
+        "options": {
+          "A": "0,25AA : 0,5Aa : 0,25aa",
+          "B": "0,5AA : 0,2Aa : 0,5aa",
+          "C": "0,3AA : 0,4Aa : 0,3aa",
+          "D": "0,4AA : 0,2Aa : 0,4aa"
+        },
+        "answer": "D",
+        "hint": "Tự thụ phấn 1 thế hệ (n = 1): 0,4Aa giảm còn 0,2Aa; 0,2 giảm đi chia đều cho AA và aa (mỗi bên +0,1).",
+        "clue": "\"tự thụ phấn nghiêm ngặt\" qua 1 thế hệ (\"F<sub>1</sub>\"): lấy Aa chia 2, phần mất đi chia đôi cộng vào AA và aa.",
+        "explain": "Sau n = 1 thế hệ tự thụ phấn:<br>• Aa(F<sub>1</sub>) = 0,4 / 2 = 0,2.<br>• AA(F<sub>1</sub>) = 0,3 + (0,4 − 0,2)/2 = 0,4.<br>• aa(F<sub>1</sub>) = 0,3 + (0,4 − 0,2)/2 = 0,4.<br>Cấu trúc ở F<sub>1</sub> là: <strong>0,4AA : 0,2Aa : 0,4aa</strong>.<br>[Mở rộng] Kiểm tra nhanh tổng các hệ số phải bằng 1: phương án B (0,5 + 0,2 + 0,5 = 1,2) loại ngay lập tức."
+      },
+      {
+        "id": 33,
+        "origId": 73,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 73)",
+        "question": "Cấu trúc di truyền của quần thể ban đầu: 31AA : 11aa. Sau 5 thế hệ tự phối thì quần thể có cấu trúc di truyền như thế nào?",
+        "options": {
+          "A": "31AA : 11aa",
+          "B": "30AA : 12aa",
+          "C": "29AA : 13aa",
+          "D": "28AA : 14aa"
+        },
+        "answer": "A",
+        "hint": "Kiểm tra xem quần thể ban đầu có kiểu gen dị hợp Aa hay không!",
+        "clue": "Quần thể ban đầu \"31AA : 11aa\" có tỉ lệ dị hợp Aa = 0 (100% thuần chủng). Khi tự phối, AA chỉ sinh ra AA và aa chỉ sinh ra aa.",
+        "explain": "Vì quần thể ban đầu chỉ gồm các cá thể đồng hợp (y(Aa) = 0), nên qua tự phối 100% thế hệ con vẫn giữ nguyên kiểu gen của bố mẹ:<br>AA × AA → 100% AA; &nbsp; aa × aa → 100% aa.<br>Do đó sau 5 thế hệ tự phối, cấu trúc vẫn là <strong>31AA : 11aa</strong>.<br>[Mở rộng] Một quần thể chỉ gồm các dòng thuần (AA và aa) là trạng thái cuối cùng (trạng thái ổn định) của quá trình tự phối."
+      },
+      {
+        "id": 34,
+        "origId": 74,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 74)",
+        "question": "Ở một loài thực vật, A quy định hoa đỏ trội hoàn toàn so với alen đột biến a qui định hoa trắng. Thế hệ xuất phát của một quần thể ngẫu phối có 100% số cây hoa đỏ. Ở F<sub>2</sub>, số cá thể mang gen đột biến a chiếm tỉ lệ là 36%. Lấy ngẫu nhiên 2 cây hoa đỏ, xác suất để thu được 2 cây thuần chủng là:",
+        "options": {
+          "A": "1/16",
+          "B": "1/9",
+          "C": "4/9",
+          "D": "2/9"
+        },
+        "answer": "C",
+        "hint": "Cá thể mang gen a gồm cả Aa và aa! Vậy tỉ lệ không mang gen a (tức AA) = 1 − 36% = 64%. Quần thể ngẫu phối đã cân bằng ở F<sub>2</sub> → tìm p(A), q(a), rồi tính xác suất (AA / (AA + Aa))<sup>2</sup>.",
+        "clue": "\"số cá thể mang gen đột biến a chiếm tỉ lệ là 36%\" là tổng (Aa + aa), suy ra AA = 1 − 0,36 = 0,64! Kết hợp \"quần thể ngẫu phối\" đã cân bằng ở F<sub>2</sub> nên p(A) = √0,64 = 0,8.",
+        "explain": "• Ở F<sub>2</sub> (quần thể ngẫu phối đã cân bằng), cá thể mang gen a (Aa + aa) = 36% = 0,36.<br>→ Tỉ lệ đồng hợp trội AA = 1 − 0,36 = 0,64.<br>• Suy ra p(A) = √0,64 = 0,8; &nbsp; q(a) = 0,2.<br>• Cấu trúc F<sub>2</sub>: 0,64AA : 0,32Aa : 0,04aa.<br>• Trong số các cây hoa đỏ (0,64AA + 0,32Aa = 0,96), tỉ lệ cây thuần chủng (AA) = 0,64 / 0,96 = 2/3.<br>• Lấy ngẫu nhiên 2 cây hoa đỏ, xác suất cả 2 cây đều thuần chủng = (2/3)<sup>2</sup> = <strong>4/9</strong>.<br>[Mở rộng] Hai bẫy lớn ở câu này: (1) Nhầm \"cá thể mang gen a\" là chỉ có aa; (2) Quên chia cho tổng tỉ lệ hoa đỏ (0,96) khi lấy ngẫu nhiên \"2 cây hoa đỏ\" (xác suất có điều kiện)."
+      },
+      {
+        "id": 35,
+        "origId": 75,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 75)",
+        "question": "Một quần thể thực vật có thành phần kiểu gen là 0,2AA : 0,8Aa. Qua một số thế hệ tự thụ phấn thì tỉ lệ kiểu gen đồng hợp lặn trong quần thể là 0,35. Số thế hệ tự thụ phấn của quần thể là:",
+        "options": {
+          "A": "3",
+          "B": "4",
+          "C": "2",
+          "D": "5"
+        },
+        "answer": "A",
+        "hint": "Ban đầu aa = 0. Áp dụng công thức aa<sub>n</sub> = 0,8 · (1 − 1/2<sup>n</sup>) / 2 = 0,35 để giải tìm n.",
+        "clue": "\"0,2AA : 0,8Aa\" (aa ban đầu = 0) \"tự thụ phấn\" tạo \"đồng hợp lặn ... 0,35\" giúp giải phương trình mũ 1/2<sup>n</sup>.",
+        "explain": "Gọi n là số thế hệ tự thụ phấn. Vì ban đầu z(aa) = 0 và y(Aa) = 0,8:<br>• aa<sub>n</sub> = 0 + 0,8 · (1 − 1/2<sup>n</sup>) / 2 = 0,35.<br>• 0,4 · (1 − 1/2<sup>n</sup>) = 0,35 → 1 − 1/2<sup>n</sup> = 0,35 / 0,4 = 7/8.<br>• Suy ra 1/2<sup>n</sup> = 1/8 → 2<sup>n</sup> = 8 → <strong>n = 3</strong>.<br>[Mở rộng] Kiểm tra nhanh bằng số: qua mỗi thế hệ Aa giảm một nửa (0,8 → 0,4 → 0,2 → 0,1), tổng lượng giảm 0,7 chia đôi cho aa = 0,35 đúng sau 3 lần chia."
+      },
+      {
+        "id": 36,
+        "origId": 76,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 76)",
+        "question": "Một quần thể ban đầu có tỉ lệ kiểu gen aa bằng 10%, còn lại là 2 kiểu gen AA và Aa. Sau 6 thế hệ phối bắt buộc tỉ lệ cá thể dị hợp trong quần thể còn lại là 0,9375%. Hãy xác định cấu trúc ban đầu của quần thể nói trên?",
+        "options": {
+          "A": "0.6AA + 0.3Aa + 0.1aa = 1",
+          "B": "0.88125AA + 0.01875Aa + 0.1aa = 1",
+          "C": "0.3AA + 0.6Aa + 0.1aa = 1",
+          "D": "0.8625AA + 0.0375Aa + 0.1aa = 1"
+        },
+        "answer": "C",
+        "hint": "Đổi 0,9375% = 0,009375, sau đó nhân với 2<sup>6</sup> = 64 để tìm tỉ lệ Aa ban đầu.",
+        "clue": "\"Sau 6 thế hệ phối bắt buộc\" (n = 6) và \"dị hợp ... 0,9375%\" (= 0,009375): dùng công thức Aa<sub>6</sub> = y / 2<sup>6</sup>.",
+        "explain": "• Gọi cấu trúc ban đầu là xAA + yAa + 0,1aa = 1 (x + y = 0,9).<br>• Sau n = 6 thế hệ tự phối: y / 2<sup>6</sup> = 0,9375% = 0,009375.<br>• Suy ra y = 0,009375 × 64 = 0,6.<br>• Suy ra x = 0,9 − 0,6 = 0,3.<br>Vậy cấu trúc ban đầu là: <strong>0.3AA + 0.6Aa + 0.1aa = 1</strong>.<br>[Mở rộng] Chú ý đơn vị \"%\" ở 0,9375% = 0,009375! Nếu quên chia 100 thì phép nhân ra số lớn hơn 1, dễ nhận ra sai ngay."
+      },
+      {
+        "id": 37,
+        "origId": 77,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 77)",
+        "question": "Trong một quần thể của một loài ngẫu phối, tỷ lệ giao tử mang gen đột biến là 10%. Theo lý thuyết tỷ lệ hợp tử mang gen đột biến là:",
+        "options": {
+          "A": "19%",
+          "B": "10%",
+          "C": "1%",
+          "D": "5%"
+        },
+        "answer": "A",
+        "hint": "Hợp tử mang gen đột biến gồm dị hợp (1 gen đột biến) và đồng hợp đột biến (2 gen đột biến). Dễ nhất là lấy 100% trừ đi hợp tử bình thường (không mang gen đột biến)!",
+        "clue": "\"giao tử mang gen đột biến là 10%\" → giao tử bình thường là 90%. \"hợp tử mang gen đột biến\" = 1 − (hợp tử bình thường) = 1 − 0,9<sup>2</sup>.",
+        "explain": "• Tỉ lệ giao tử mang gen đột biến (a) = 10% = 0,1 → giao tử bình thường (A) = 0,9.<br>• Trong ngẫu phối, hợp tử bình thường (AA) = 0,9 × 0,9 = 0,81 = 81%.<br>• Tỉ lệ hợp tử mang gen đột biến (Aa + aa) = 100% − 81% = <strong>19%</strong> (hoặc tính 2×0,9×0,1 + 0,1<sup>2</sup> = 0,18 + 0,01 = 19%).<br>[Mở rộng] Mẹo phần bù \"1 − AA\" cực hữu ích khi đề hỏi số cá thể \"mang alen a\" hoặc \"mang gen đột biến\" trong quần thể ngẫu phối."
+      },
+      {
+        "id": 38,
+        "origId": 78,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 78)",
+        "question": "Một quần thể ở thế hệ xuất phát có cấu trúc di truyền 0,1AA : 0,4Aa : 0,5aa. Tỉ lệ kiểu gen dị hợp sau 3 thế hệ ngẫu phối là:",
+        "options": {
+          "A": "0,9",
+          "B": "0,125",
+          "C": "0,42",
+          "D": "0,25"
+        },
+        "answer": "C",
+        "hint": "Ngẫu phối đạt cân bằng ngay từ thế hệ 1 và giữ nguyên qua các thế hệ sau! Tính p, q ban đầu rồi tính 2pq.",
+        "clue": "\"sau 3 thế hệ ngẫu phối\" có tỉ lệ \"kiểu gen dị hợp\" giống hệt sau 1 thế hệ ngẫu phối, bằng 2pq.",
+        "explain": "• Tần số alen từ thế hệ xuất phát: p(A) = 0,1 + 0,4/2 = 0,3; &nbsp; q(a) = 0,5 + 0,4/2 = 0,7.<br>• Sau 1 (và cả 3) thế hệ ngẫu phối, quần thể cân bằng nên tỉ lệ dị hợp Aa = 2pq = 2 × 0,3 × 0,7 = <strong>0,42</strong>.<br>[Mở rộng] Đừng nhầm với tự phối mà lấy 0,4 / 2<sup>3</sup> (nếu nhầm sẽ ra 0,05). Ngẫu phối khác hoàn toàn tự phối."
+      },
+      {
+        "id": 39,
+        "origId": 79,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 79)",
+        "question": "Một quần thể có 60 cá thể AA ; 40 cá thể Aa ; 100 cá thể aa. Cấu trúc di truyền của quần thể sau một lần ngẫu phối là:",
+        "options": {
+          "A": "0,16AA : 0,36Aa : 0,48aa",
+          "B": "0,48AA : 0,16Aa : 0,36aa",
+          "C": "0,36AA : 0,48Aa : 0,16aa",
+          "D": "0,16AA : 0,48Aa : 0,36aa"
+        },
+        "answer": "D",
+        "hint": "Tính p(A) = 0,4 và q(a) = 0,6 từ 200 cá thể, rồi viết p<sup>2</sup>AA : 2pqAa : q<sup>2</sup>aa.",
+        "clue": "\"sau một lần ngẫu phối\" đưa quần thể về trạng thái cân bằng p<sup>2</sup>AA : 2pqAa : q<sup>2</sup>aa.",
+        "explain": "Tổng cá thể N = 60 + 40 + 100 = 200 → ban đầu: 0,3AA : 0,2Aa : 0,5aa.<br>• p(A) = 0,3 + 0,1 = 0,4; &nbsp; q(a) = 0,6.<br>• Cấu trúc sau ngẫu phối: 0,4<sup>2</sup>AA : (2×0,4×0,6)Aa : 0,6<sup>2</sup>aa = <strong>0,16AA : 0,48Aa : 0,36aa</strong>.<br>[Mở rộng] Câu 79 giống nội dung Câu 52 nhưng đổi vị trí các phương án (đáp án đúng ở đây là D)."
+      },
+      {
+        "id": 40,
+        "origId": 80,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 80)",
+        "question": "Trong các quần thể sau đây có bao nhiêu quần thể ở trạng thái cân bằng di truyền? QT 1: 0,5AA : 0,5Aa<br>QT 2: 0,5AA : 0,5aa<br>QT 3: 0,81AA : 0,18Aa : 0,01aa<br>QT 4: 0,25AA : 0,5Aa : 0,25aa",
+        "options": {
+          "A": "2",
+          "B": "4",
+          "C": "3",
+          "D": "1"
+        },
+        "answer": "A",
+        "hint": "Kiểm tra từng quần thể bằng điều kiện 2 · √(AA · aa) = Aa (cả 3 kiểu gen phải thỏa mãn p<sup>2</sup> : 2pq : q<sup>2</sup>).",
+        "clue": "Câu hỏi đếm số quần thể ở \"trạng thái cân bằng di truyền\": kiểm tra nhanh 2 · √(AA · aa) = Aa cho cả 4 quần thể.",
+        "explain": "Kiểm tra từng quần thể:<br>• QT 1 (0,5AA : 0,5Aa : 0aa): 2·√(0,5·0) = 0 ≠ 0,5 → Không cân bằng.<br>• QT 2 (0,5AA : 0Aa : 0,5aa): 2·√(0,5·0,5) = 1 ≠ 0 → Không cân bằng.<br>• QT 3 (0,81AA : 0,18Aa : 0,01aa): 2·√(0,81·0,01) = 2×0,9×0,1 = 0,18 (bằng Aa) → <strong>Cân bằng</strong>.<br>• QT 4 (0,25AA : 0,5Aa : 0,25aa): 2·√(0,25·0,25) = 2×0,5×0,5 = 0,5 (bằng Aa) → <strong>Cân bằng</strong>.<br>Vậy có <strong>2</strong> quần thể cân bằng (QT 3 và QT 4).<br>[Mở rộng] Một quần thể cân bằng chứa cả 2 alen (0 < p, q < 1) bắt buộc phải có đủ cả 3 loại kiểu gen AA, Aa, aa khác 0 — nên QT 1 và QT 2 bị loại ngay trong 1 giây."
+      },
+      {
+        "id": 41,
+        "origId": 81,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 81)",
+        "question": "Quần thể nào sau đây cân bằng di truyền?",
+        "options": {
+          "A": "0,16AA : 0,48Aa : 0,36aa",
+          "B": "0,1AA : 0,4Aa : 0,5aa",
+          "C": "0,5AA : 0,5aa",
+          "D": "0,16AA : 0,38Aa : 0,46aa"
+        },
+        "answer": "A",
+        "hint": "Kiểm tra 2 · √(AA · aa) = Aa.",
+        "clue": "Dấu hiệu nhận biết nhanh quần thể \"cân bằng di truyền\": kiểm tra đẳng thức 2·√(AA · aa) = Aa.",
+        "explain": "Kiểm tra phương án A: √0,16 = 0,4; √0,36 = 0,6; 2 × 0,4 × 0,6 = 0,48 (khớp đúng Aa).<br>Các phương án B, C, D đều không thỏa mãn công thức p<sup>2</sup> : 2pq : q<sup>2</sup>.<br>[Mở rộng] Bộ số kinh điển hay gặp trong đề thi là (0,4 ; 0,6) → 0,16 : 0,48 : 0,36 và (0,2 ; 0,8) → 0,04 : 0,32 : 0,64 và (0,3 ; 0,7) → 0,09 : 0,42 : 0,49."
+      },
+      {
+        "id": 42,
+        "origId": 82,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 82)",
+        "question": "Cấu trúc di truyền của quần thể ban đầu: 0,2AA + 0,6Aa + 0,2aa = 1. Sau 2 thế hệ tự phối thì cấu trúc di truyền của quần thể sẽ là:",
+        "options": {
+          "A": "0,25AA + 0,50Aa + 0,25aa = 1",
+          "B": "0,425AA + 0,15Aa + 0,425aa = 1",
+          "C": "0,35AA + 0,30Aa + 0,35aa = 1",
+          "D": "0,4625AA + 0,075Aa + 0,4625aa = 1"
+        },
+        "answer": "B",
+        "hint": "Tính tỉ lệ dị hợp sau n = 2 thế hệ tự phối: Aa = 0,6 / 2<sup>2</sup> = 0,15.",
+        "clue": "\"Sau 2 thế hệ tự phối\" với cấu trúc 0,2AA + 0,6Aa + 0,2aa = 1: Aa còn 0,6 / 4 = 0,15.",
+        "explain": "Sau n = 2 thế hệ tự phối:<br>• Aa = 0,6 / 2<sup>2</sup> = 0,15.<br>• AA = 0,2 + (0,6 − 0,15)/2 = 0,425.<br>• aa = 0,2 + (0,6 − 0,15)/2 = 0,425.<br>Cấu trúc di truyền: <strong>0,425AA + 0,15Aa + 0,425aa = 1</strong>.<br>[Mở rộng] Phương án C là kết quả sau 1 thế hệ tự phối (n = 1), phương án D là kết quả sau 3 thế hệ (n = 3)."
+      },
+      {
+        "id": 43,
+        "origId": 83,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 83)",
+        "question": "Trong một quần thể thực vật giao phấn, xét một locus có 2 alen, alen A quy định thân cao trội hoàn toàn so với alen a quy định thân thấp. Quần thể ban đầu (P) có kiểu hình thân thấp chiếm tỷ lệ 25%. Sau một số thế hệ ngẫu phối và không chịu tác động của các nhân tố tiến hóa kiểu hình thân thấp ở thế hệ con chiếm tỷ lệ 16%. Tính theo lý thuyết thành phần kiểu gen của quần thể P là:",
+        "options": {
+          "A": "0,3AA : 0,45Aa : 0,25aa",
+          "B": "0,45AA : 0,3Aa : 0,25aa",
+          "C": "0,25AA : 0,5Aa : 0,25aa",
+          "D": "0,1AA : 0,65Aa : 0,25aa"
+        },
+        "answer": "B",
+        "hint": "Ở thế hệ con (đã cân bằng), aa = 16% = 0,16 → suy ra q(a) = 0,4. Vì không có nhân tố tiến hóa nên q(a) ở P cũng bằng 0,4!",
+        "clue": "Ngẫu phối và \"không chịu tác động của các nhân tố tiến hóa\" nghĩa là tần số alen a không đổi qua các thế hệ: q(a) tìm được từ \"16%\" ở thế hệ con chính bằng q(a) ở P!",
+        "explain": "• Ở thế hệ con (đạt cân bằng Hardy–Weinberg): aa = 0,16 → q(a) = √0,16 = 0,4.<br>• Do không có nhân tố tiến hóa tác động, tần số alen a ở P cũng là q(a) = 0,4.<br>• Gọi cấu trúc P là xAA : yAa : 0,25aa (với x + y = 0,75).<br>• Ta có: q(a) = 0,25 + y/2 = 0,4 → y/2 = 0,15 → y = 0,3.<br>• Suy ra x = 0,75 − 0,3 = 0,45.<br>Vậy thành phần kiểu gen của P là: <strong>0,45AA : 0,3Aa : 0,25aa</strong>.<br>[Mở rộng] Dạng bài suy ngược cấu trúc P từ trạng thái cân bằng đời con dựa trên nguyên lý bảo toàn tần số alen trong ngẫu phối."
+      },
+      {
+        "id": 44,
+        "origId": 84,
+        "type": "tn",
+        "passage": "Dạng bài: Tần số alen & Kiểu gen (Câu gốc 84)",
+        "question": "Một quần thể thực vật tự thụ phấn gồm 80 cây có kiểu gen AA, 20 cây có kiểu gen aa, 100 cây có kiểu gen Aa. Tần số alen A và a lần lượt là:",
+        "options": {
+          "A": "0,6 và 0,4",
+          "B": "0,8 và 0,2",
+          "C": "0,6525 và 0,3475",
+          "D": "0,65 và 0,35"
+        },
+        "answer": "D",
+        "hint": "Đọc kỹ thứ tự kiểu gen trong đề: 80 AA, 20 aa, 100 Aa (cẩn thận kẻo nhầm 20 là Aa và 100 là aa!).",
+        "clue": "Bẫy thứ tự dữ kiện: đề viết \"80 AA, 20 aa, 100 Aa\" — vị trí của aa đặt trước Aa!",
+        "explain": "Tổng số cây = 80 + 20 + 100 = 200 cây.<br>• Tần số kiểu gen: AA = 80/200 = 0,40; &nbsp; Aa = 100/200 = 0,50; &nbsp; aa = 20/200 = 0,10.<br>• p(A) = 0,40 + 0,50/2 = <strong>0,65</strong>.<br>• q(a) = 1 − 0,65 = <strong>0,35</strong>.<br>[Mở rộng] Luôn đọc kèm tên kiểu gen đứng sau con số; nếu đọc theo thói quen AA → Aa → aa sẽ ra (80+10)/200 = 0,45 (hoặc nhầm sang đáp án khác)."
+      },
+      {
+        "id": 45,
+        "origId": 85,
+        "type": "tn",
+        "passage": "Dạng bài: Tự phối (Câu gốc 85)",
+        "question": "Một quần thể khởi đầu có tần số kiểu gen dị hợp tử Aa là 0,4. Sau 3 thế hệ tự thụ phấn thì tỉ lệ kiểu gen dị hợp tử trong quần thể sẽ là:",
+        "options": {
+          "A": "0,1",
+          "B": "0,05",
+          "C": "0,15",
+          "D": "0,2"
+        },
+        "answer": "B",
+        "hint": "Dùng thẳng công thức Aa<sub>n</sub> = y / 2<sup>n</sup> với y = 0,4 và n = 3.",
+        "clue": "Đề hỏi trực tiếp tỉ lệ \"dị hợp tử\" sau \"3 thế hệ tự thụ phấn\", chỉ cần lấy 0,4 chia cho 2<sup>3</sup> = 8.",
+        "explain": "Sau n = 3 thế hệ tự thụ phấn, tỉ lệ kiểu gen dị hợp tử là:<br>Aa<sub>3</sub> = 0,4 / 2<sup>3</sup> = 0,4 / 8 = <strong>0,05</strong>.<br>[Mở rộng] Tính nhanh bằng chia đôi 3 lần liên tiếp: 0,4 → 0,2 (F<sub>1</sub>) → 0,1 (F<sub>2</sub>) → 0,05 (F<sub>3</sub>)."
+      },
+      {
+        "id": 46,
+        "origId": 86,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 86)",
+        "question": "Alen A quy định quả tròn trội hoàn toàn so với alen a quy định quả dài. Một cặp bố mẹ thuần chủng quả tròn lai với quả dài, thu được F<sub>1</sub>. Cho F<sub>1</sub> tự thụ phấn được F<sub>2</sub>. Tiếp tục F<sub>2</sub> giao phấn tự do được F<sub>3</sub>. Theo lý thuyết, tỉ lệ phân li kiểu hình ở F<sub>3</sub> là:",
+        "options": {
+          "A": "3 quả tròn : 1 quả dài.",
+          "B": "8 quả tròn : 1 quả dài.",
+          "C": "2 quả tròn : 3 quả dài.",
+          "D": "5 quả tròn : 1 quả dài."
+        },
+        "answer": "A",
+        "hint": "F<sub>1</sub> là 100% Aa → F<sub>2</sub> là 0,25AA : 0,5Aa : 0,25aa (đã cân bằng!). Khi F<sub>2</sub> giao phấn tự do (ngẫu phối), cấu trúc ở F<sub>3</sub> có đổi không?",
+        "clue": "F<sub>2</sub> có tỉ lệ 1AA : 2Aa : 1aa (p = q = 0,5, đã cân bằng Hardy–Weinberg). Khi \"F<sub>2</sub> giao phấn tự do\" (ngẫu phối) thì cấu trúc di truyền ở F<sub>3</sub> không đổi.",
+        "explain": "• P: AA × aa → F<sub>1</sub>: 100% Aa.<br>• F<sub>1</sub> tự thụ phấn → F<sub>2</sub>: 0,25AA : 0,50Aa : 0,25aa (với tần số p(A) = 0,5; q(a) = 0,5).<br>• F<sub>2</sub> giao phấn tự do (ngẫu phối): 0,5<sup>2</sup>AA : 2·0,5·0,5Aa : 0,5<sup>2</sup>aa = 0,25AA : 0,50Aa : 0,25aa.<br>• Do A trội hoàn toàn, kiểu hình ở F<sub>3</sub> là (0,25 + 0,50) tròn : 0,25 dài = <strong>3 quả tròn : 1 quả dài</strong>.<br>[Mở rộng] Chú ý sự khác biệt: F<sub>1</sub> → F<sub>2</sub> là tự thụ phấn, nhưng F<sub>2</sub> → F<sub>3</sub> lại là giao phấn tự do (ngẫu phối)! Nếu nhầm F<sub>2</sub> → F<sub>3</sub> cũng tự thụ phấn thì tỉ lệ dị hợp sẽ giảm xuống còn 0,25 và tỉ lệ kiểu hình sẽ thành 5 : 3."
+      },
+      {
+        "id": 47,
+        "origId": 87,
+        "type": "tn",
+        "passage": "Dạng bài: Ngẫu phối & Cân bằng (Câu gốc 87)",
+        "question": "Ở một loài thực vật, tính trạng chiều cao cây do một gen quy định. Cho các cây thân cao (P) lai với các cây thân thấp thu được F<sub>1</sub> gồm 81,25% cây thân cao và 18,75% cây thân thấp. Trong số các cây thân cao P, cây thuần chủng chiếm tỉ lệ:",
+        "options": {
+          "A": "81,25%.",
+          "B": "50%.",
+          "C": "37,5%.",
+          "D": "62,5%."
+        },
+        "answer": "D",
+        "hint": "Lai phân tích nhóm cây thân cao (xAA : yAa) với cây thân thấp (100% aa). Cây thân thấp F<sub>1</sub> chỉ sinh ra từ phép lai Aa × aa với tỉ lệ y/2.",
+        "clue": "\"cây thân cao (P) lai với các cây thân thấp\" (aa) là phép lai phân tích quần thể: tỉ lệ thân thấp F<sub>1</sub> (\"18,75%\") luôn bằng 1/2 tỉ lệ dị hợp Aa ở nhóm cây thân cao P.",
+        "explain": "• Vì P thân cao × thân thấp cho F<sub>1</sub> có thân thấp → thân cao là trội hoàn toàn (A > a).<br>• Gọi tỉ lệ kiểu gen của các cây thân cao P là xAA : yAa (với x + y = 1).<br>• Khi lai với cây thân thấp (100% aa):<br>AA × aa → 100% Aa (cao); &nbsp; Aa × aa → 1/2 Aa (cao) : 1/2 aa (thấp).<br>• Tỉ lệ thân thấp ở F<sub>1</sub> = y / 2 = 18,75% = 0,1875 → y = 0,375 = 37,5%.<br>• Vậy trong số các cây thân cao P, cây thuần chủng AA chiếm: x = 1 − 0,375 = 0,625 = <strong>62,5%</strong>.<br>[Mở rộng] Phép lai phân tích (× aa) cho tỉ lệ kiểu hình đời con chính bằng tỉ lệ giao tử của bên đem lai: 18,75% aa nghĩa là nhóm cây thân cao P tạo 18,75% giao tử a → Aa = 2 × 18,75% = 37,5%."
+      }
+    ]
+  }
+}

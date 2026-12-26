@@ -1,0 +1,339 @@
+{
+  "id": "builtin_sinh_hoc_12_thithu_hk1",
+  "grade": "Lớp 12",
+  "subject": "Sinh học",
+  "folder": "Lớp 12 / Sinh học",
+  "exam": {
+    "title": "Đề thi thử Cuối kì I — Sinh học 12 (Theo ma trận 2026–2027, 45 phút)",
+    "subject": "Sinh học",
+    "questions": [
+      {
+        "id": 1,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.1 | Bài 8 – NB | Câu 2 ĐC]</b> Đối tượng chủ yếu được Mendel sử dụng để nghiên cứu di truyền là:",
+        "options": {
+          "A": "cà chua.",
+          "B": "bí ngô.",
+          "C": "đậu Hà Lan.",
+          "D": "ruồi giấm."
+        },
+        "answer": "C",
+        "hint": "Một loài cây họ Đậu có nhiều cặp tính trạng tương phản rõ rệt, tự thụ phấn nghiêm ngặt.",
+        "clue": "Từ khóa: \"Mendel\" + \"đối tượng nghiên cứu\".",
+        "explain": "<b>Mẹo nhớ:</b> <b>M</b>endel – <b>Đ</b>ậu Hà Lan (<b>M-Đ</b>); Morgan – ruồi giấm; Correns – hoa phấn."
+      },
+      {
+        "id": 2,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.2 | Bài 8 – TH | Câu 8 ĐC]</b> Trong trường hợp 1 gene quy định 1 tính trạng thường, trội hoàn toàn. Tỉ lệ kiểu gene và kiểu hình của phép lai P: Aa × Aa lần lượt là:",
+        "options": {
+          "A": "1:2:1 và 1:2:1",
+          "B": "3:1 và 1:2:1",
+          "C": "1:2:1 và 3:1",
+          "D": "3:1 và 3:1"
+        },
+        "answer": "C",
+        "hint": "Kiểu gene là 1 AA : 2 Aa : 1 aa; do trội hoàn toàn nên AA và Aa có cùng kiểu hình trội.",
+        "clue": "Từ khóa: \"trội hoàn toàn\" + thứ tự \"kiểu gene rồi kiểu hình\".",
+        "explain": "<b>Mẹo nhớ:</b> Trội hoàn toàn: <b>Gen 1-2-1, Hình 3-1</b> (vì AA và Aa gộp thành 3 trội)."
+      },
+      {
+        "id": 3,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.3 | Bài 10 – NB | Câu 18 ĐC]</b> Cặp NST giới tính và sự xác định giới tính ở cá, bướm, chim được xác định:",
+        "options": {
+          "A": "con cái ZW, con đực ZZ.",
+          "B": "con cái ZZ, con đực ZW.",
+          "C": "con cái XO, con đực XX.",
+          "D": "con cái XX, con đực XO."
+        },
+        "answer": "A",
+        "hint": "Ngược lại với người và động vật có vú (đực XY, cái XX).",
+        "clue": "Nhóm loài: cá, chim, bướm, ếch nhái, bò sát.",
+        "explain": "<b>Mẹo nhớ:</b> <b>Chim – Bướm – Cá</b> thì <b>Cái dị (ZW), Đực đồng (ZZ)</b> — ngược lại với người (XX/XY)."
+      },
+      {
+        "id": 4,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.4 | Bài 10 – NB | Câu 19 ĐC]</b> Bệnh mù màu, máu khó đông ở người di truyền:",
+        "options": {
+          "A": "giống các gene nằm trên NST thường",
+          "B": "thẳng (bố cho con trai)",
+          "C": "chéo (mẹ cho con trai, bố cho con gái)",
+          "D": "theo dòng mẹ."
+        },
+        "answer": "C",
+        "hint": "Hai bệnh này do gene lặn nằm trên vùng không tương đồng của NST giới tính X quy định.",
+        "clue": "Gene nằm trên X (không có allele trên Y).",
+        "explain": "<b>Mẹo nhớ:</b> Trên <b>X → di truyền CHÉO</b> (mẹ truyền X cho con trai, bố truyền X cho con gái); trên <b>Y → di truyền THẲNG</b> (bố cho con trai)."
+      },
+      {
+        "id": 5,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.5 | Bài 11 – NB | Câu 27 ĐC]</b> Phát biểu nào dưới đây về quy luật hoán vị gene là không đúng?",
+        "options": {
+          "A": "Làm xuất hiện các tổ hợp gene mới từ sự đổi chỗ giữa các allele nằm trên các NST khác nhau của cặp tương đồng.",
+          "B": "Trên cùng một NST, các gene nằm càng xa nhau thì tần số hoán vị gene càng bé và ngược lại.",
+          "C": "Do xu hướng chủ yếu của các gene là liên kết nên trong giảm phân tần số hoán vị gene không vượt quá 50%.",
+          "D": "Cơ sở tế bào học của quy luật hoán vị gene là hiện tượng trao đổi chéo giữa các chromatid của cặp NST tương đồng xảy ra trong quá trình giảm phân I."
+        },
+        "answer": "B",
+        "hint": "Hai gene nằm càng xa nhau thì càng dễ xảy ra trao đổi chéo giữa chúng.",
+        "clue": "Tìm câu ngược logic giữa \"khoảng cách\" và \"tần số hoán vị\".",
+        "explain": "<b>Mẹo nhớ:</b> <b>Xa nhau → dễ đổi chỗ → f càng LỚN</b> (≤ 50%). Câu B nói \"càng bé\" là sai."
+      },
+      {
+        "id": 6,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.6 | Bài 11 – TH | Câu 29 ĐC]</b> Khoảng cách giữa 2 gene A và B là 30 cM. Cơ thể có kiểu gene (hình bên dưới) sẽ cho những loại giao tử nào chiếm tỉ lệ 15%?",
+        "image": "data:image/png;base64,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",
+        "options": {
+          "A": "Ab và aB",
+          "B": "AB và Ab",
+          "C": "AB và ab",
+          "D": "aB và ab"
+        },
+        "answer": "C",
+        "hint": "Khoảng cách 30 cM nghĩa là tần số hoán vị f = 30%. Mỗi loại giao tử hoán vị chiếm f/2.",
+        "clue": "30% / 2 = 15% → tìm 2 giao tử hoán vị (đọc chéo).",
+        "explain": "<b>Mẹo nhớ:</b> Kiểu gene <b>Ab/aB</b>: liên kết (đọc ngang) Ab = aB = (100%−30%)/2 = 35%; hoán vị (đọc chéo) <b>AB = ab = 30%/2 = 15%</b>."
+      },
+      {
+        "id": 7,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.7 | Bài 12 – NB | Câu 32 ĐC]</b> Loại đột biến nào sau đây thường không làm thay đổi số lượng và thành phần gene trên một nhiễm sắc thể?",
+        "options": {
+          "A": "Lặp đoạn nhiễm sắc thể.",
+          "B": "Mất đoạn nhiễm sắc thể.",
+          "C": "Đảo đoạn nhiễm sắc thể.",
+          "D": "Chuyển đoạn giữa hai nhiễm sắc thể khác nhau."
+        },
+        "answer": "C",
+        "hint": "Đột biến nào chỉ quay ngược 180° vị trí các gene chứ không thêm, không bớt, không chuyển đi NST khác?",
+        "clue": "Từ khóa: \"không làm thay đổi số lượng và thành phần gene\".",
+        "explain": "<b>Mẹo nhớ:</b> <b>Đảo đoạn</b> chỉ đổi thứ tự (ABCD → ACBD), không thêm/bớt gene nên giữ nguyên số lượng &amp; thành phần."
+      },
+      {
+        "id": 8,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.8 | Bài 9 – TH | Câu 13 ĐC]</b> Trong trường hợp 1 gene quy định 1 tính trạng thường, trội không hoàn toàn. Tỉ lệ kiểu gene và kiểu hình của phép lai P: Aa × Aa lần lượt là:",
+        "options": {
+          "A": "1:2:1 và 1:2:1",
+          "B": "3:1 và 1:2:1",
+          "C": "1:2:1 và 3:1",
+          "D": "3:1 và 3:1"
+        },
+        "answer": "A",
+        "hint": "Ở trội không hoàn toàn, mỗi kiểu gene (AA, Aa, aa) cho một kiểu hình riêng biệt.",
+        "clue": "Từ khóa: \"trội không hoàn toàn\".",
+        "explain": "<b>Mẹo nhớ:</b> Trội không hoàn toàn = <b>Gen giống Hình: 1-2-1 và 1-2-1</b> (vì Aa là kiểu hình trung gian)."
+      },
+      {
+        "id": 9,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.9 | Bài 13 – NB | Câu 38 ĐC]</b> Phương pháp nghiên cứu di truyền nào dưới đây cho phép phát hiện hội chứng Klinefelter?",
+        "options": {
+          "A": "Nghiên cứu trẻ đồng sinh.",
+          "B": "Nghiên cứu tế bào.",
+          "C": "Di truyền hóa sinh.",
+          "D": "Nghiên cứu phả hệ."
+        },
+        "answer": "B",
+        "hint": "Hội chứng Klinefelter (47, XXY) là đột biến số lượng NST, muốn biết phải soi kính hiển vi đếm NST.",
+        "clue": "Từ khóa: \"phát hiện hội chứng lệch bội NST\".",
+        "explain": "<b>Mẹo nhớ:</b> Phát hiện bệnh <b>NST (Down, Turner, Klinefelter) = Nghiên cứu tế bào</b> (làm tiêu bản NST)."
+      },
+      {
+        "id": 10,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.10 | Bài 15 – NB | Câu 42 ĐC]</b> Ở sinh vật nhân thực, gene ngoài nhân chủ yếu nằm ở bào quan nào?",
+        "options": {
+          "A": "Ti thể và lục lạp",
+          "B": "Nhân tế bào và lưới nội chất",
+          "C": "Ribosome và bộ máy Golgi",
+          "D": "Trung thể và không bào"
+        },
+        "answer": "A",
+        "hint": "Hai bào quan trong tế bào chất có chứa DNA vòng kép riêng.",
+        "clue": "Từ khóa: \"gene ngoài nhân\" ở sinh vật nhân thực.",
+        "explain": "<b>Mẹo nhớ:</b> <b>Ngoài nhân = Ti thể &amp; Lục lạp</b> (động vật chỉ có ti thể, thực vật có cả hai)."
+      },
+      {
+        "id": 11,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.11 | Bài 18 – NB | Câu 51 ĐC]</b> Tập hợp sinh vật nào sau đây được gọi là một quần thể sinh vật?",
+        "options": {
+          "A": "Một đàn voi cùng sống trong 1 khu rừng.",
+          "B": "Các loài cá sống trong một hồ nước ngọt.",
+          "C": "Cây cỏ, sâu bọ và chim sống trong vườn nhà.",
+          "D": "Cá rô phi, bèo tây và rong đuôi chó trong ao."
+        },
+        "answer": "A",
+        "hint": "Chọn đáp án chỉ nêu duy nhất một loài sinh vật cụ thể.",
+        "clue": "Loại các câu có chữ \"các loài\" hoặc liệt kê nhiều tên sinh vật.",
+        "explain": "<b>Mẹo nhớ:</b> Chỉ có <b>\"một đàn voi\"</b> là 1 loài duy nhất; B, C, D đều gồm nhiều loài (quần xã)."
+      },
+      {
+        "id": 12,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – I.12 | Bài 18 – TH | Câu 48 ĐC]</b> Hình 3 thể hiện tỉ lệ các loại kiểu gene quy định màu lông của một quần thể ở một loài động vật; allele A quy định lông trắng trội hoàn toàn so với allele a quy định lông đen, gene nằm trên nhiễm sắc thể thường. Tần số allele A của quần thể là:",
+        "image": "data:image/jpeg;base64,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",
+        "options": {
+          "A": "0,48.",
+          "B": "0,70.",
+          "C": "0,30.",
+          "D": "0,52."
+        },
+        "answer": "C",
+        "hint": "Đọc biểu đồ tròn: AA = 12% (0,12); Aa = 36% (0,36); aa = 52% (0,52). Dùng công thức p(A) = AA + Aa/2.",
+        "clue": "Dùng trực tiếp công thức tính tần số allele từ thành phần kiểu gene.",
+        "explain": "<b>Mẹo nhớ:</b> <b>p(A) = d + h/2</b> = 0,12 + 0,36/2 = 0,12 + 0,18 = <b>0,30</b>."
+      },
+      {
+        "id": 13,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – II.1 | Bài 10 – NB(a,b) &amp; TH(c,d)]</b> Ở người, bệnh máu khó đông do một đột biến gene lặn (a) nằm trên vùng không tương đồng của NST giới tính X quy định (allele trội A quy định bình thường). Xét một cặp vợ chồng có kiểu gene lần lượt là bố bình thường (X<sup>A</sup>Y) và mẹ bình thường mang gene bệnh (X<sup>A</sup>X<sup>a</sup>). Hãy cho biết mỗi nhận định sau đây là Đúng hay Sai:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Bệnh máu khó đông là tính trạng di truyền liên kết với giới tính (thường biểu hiện di truyền chéo).",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Gene quy định bệnh máu khó đông nằm trên vùng không tương đồng của NST giới tính Y nên chỉ truyền từ bố sang con trai.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "text": "Theo lí thuyết, xác suất để cặp vợ chồng này sinh được một người con gái bị bệnh máu khó đông là 0%.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "Trong số những người con trai của cặp vợ chồng này, xác suất mắc bệnh máu khó đông là 25%.",
+            "answer": false
+          }
+        ],
+        "hint": "Viết sơ đồ lai X<sup>A</sup>Y × X<sup>A</sup>X<sup>a</sup> → 1 X<sup>A</sup>X<sup>A</sup> : 1 X<sup>A</sup>X<sup>a</sup> : 1 X<sup>A</sup>Y : 1 X<sup>a</sup>Y. Chú ý đọc kỹ câu d hỏi \"trong số con trai\" hay \"trong tổng số con\".",
+        "clue": "Bẫy thường gặp: 25% là trên tổng số con, còn trên tổng số con trai là 50%.",
+        "explain": "<b>Phân tích từng ý:</b><br>• <b>a) Đúng:</b> Gene lặn trên X di truyền chéo (mẹ truyền cho con trai, bố truyền cho con gái).<br>• <b>b) Sai:</b> Gene nằm trên vùng không tương đồng của <b>X</b>, không phải Y.<br>• <b>c) Đúng:</b> Mọi con gái đều nhận <b>X<sup>A</sup></b> từ bố nên 100% bình thường (0% bị bệnh).<br>• <b>d) Sai:</b> Trong số con trai (1 X<sup>A</sup>Y : 1 X<sup>a</sup>Y), xác suất bị bệnh là <b>1/2 = 50%</b> (còn 25% là tính trên tổng số con cả trai lẫn gái)."
+      },
+      {
+        "id": 14,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – II.2 | Bài 9 – NB(a,b) &amp; TH(c,d)]</b> Xét các hiện tượng mở rộng học thuyết Mendel (đa allele và tương tác gene không allele). Giả sử ở một loài thực vật, màu sắc hoa do 2 cặp gene không allele (A, a và B, b) phân li độc lập cùng quy định theo kiểu tương tác bổ sung: kiểu gene có đồng thời cả hai allele trội A và B (A_B_) quy định hoa đỏ; các kiểu gene còn lại (A_bb, aaB_, aabb) quy định hoa trắng. Hãy cho biết mỗi nhận định sau đây là Đúng hay Sai:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Hệ nhóm máu ABO ở người (do 3 allele I<sup>A</sup>, I<sup>B</sup>, I<sup>O</sup> của cùng một gene quy định) là ví dụ điển hình của hiện tượng đa allele.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Hiện tượng tương tác giữa các gene không allele là sự tác động qua lại giữa hai allele thuộc cùng một locus gene.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "text": "Khi cho hai cây dị hợp cả hai cặp gene (AaBb × AaBb) giao phấn, đời con phân li kiểu hình theo tỉ lệ 9 hoa đỏ : 7 hoa trắng.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "Trong số các cây hoa trắng thu được ở đời con của phép lai trên, tỉ lệ cây có kiểu gene đồng hợp tử là 3/7.",
+            "answer": true
+          }
+        ],
+        "hint": "AaBb × AaBb cho 16 tổ hợp: 9 A_B_ (đỏ) và 7 kiểu gene còn lại (3 A_bb + 3 aaB_ + 1 aabb) là hoa trắng.",
+        "clue": "Đếm các tổ hợp đồng hợp trong 7 phần hoa trắng: AAbb (1), aaBB (1), aabb (1).",
+        "explain": "<b>Phân tích từng ý:</b><br>• <b>a) Đúng:</b> Một gene có từ 3 allele trở lên gọi là đa allele (hệ ABO có 3 allele I<sup>A</sup>, I<sup>B</sup>, I<sup>O</sup>).<br>• <b>b) Sai:</b> Tương tác gene không allele là tác động giữa sản phẩm của các gene <b>khác locus</b> (không phải cùng locus).<br>• <b>c) Đúng:</b> 9 A_B_ (hoa đỏ) : (3 A_bb + 3 aaB_ + 1 aabb = 7 hoa trắng).<br>• <b>d) Đúng:</b> Trong 7 phần hoa trắng có đúng 3 kiểu gene đồng hợp tử (<b>1 AAbb, 1 aaBB, 1 aabb</b>) → tỉ lệ = <b>3/7</b>."
+      },
+      {
+        "id": 15,
+        "type": "tln",
+        "passage": "",
+        "question": "<b>[Phần III – III.1 | Bài 11 – NB]</b> Một cơ thể có kiểu gene AB/ab (hai cặp gene liên kết không hoàn toàn) tiến hành giảm phân bình thường, xảy ra hoán vị gene với tần số f = 20%. Theo lí thuyết, loại giao tử liên kết <b>ab</b> chiếm tỉ lệ bao nhiêu phần trăm? <i>(Chỉ ghi số, ví dụ: 25)</i>",
+        "answer": "40",
+        "hint": "Giao tử ab nằm ở mẫu số của AB/ab nên là giao tử liên kết.",
+        "clue": "Giao tử liên kết = (100% − f) / 2.",
+        "explain": "<b>Mẹo nhớ:</b> <b>ab</b> là giao tử liên kết → tỉ lệ = (100% − 20%) / 2 = <b>40</b> (%)."
+      },
+      {
+        "id": 16,
+        "type": "tln",
+        "passage": "",
+        "question": "<b>[Phần III – III.2 | Bài 13 – NB]</b> Trong tế bào sinh dưỡng của một người mắc hội chứng Turner (chỉ có 1 NST giới tính X, kí hiệu 45, XO) có tổng số nhiễm sắc thể là bao nhiêu? <i>(Chỉ ghi số)</i>",
+        "answer": "45",
+        "hint": "Người bình thường có 2n = 46 NST (22 cặp NST thường + 1 cặp NST giới tính). Hội chứng Turner mất 1 NST giới tính.",
+        "clue": "2n − 1.",
+        "explain": "<b>Mẹo nhớ:</b> <b>Turner = XO = 45</b> (44 NST thường + 1 NST X); khác Klinefelter (XXY = 47) và Down (3 chiếc số 21 = 47)."
+      },
+      {
+        "id": 17,
+        "type": "tln",
+        "passage": "",
+        "question": "<b>[Phần III – III.3 | Bài 13 – VD]</b> Cho sơ đồ phả hệ bên dưới mô tả sự di truyền của một bệnh ở người do một gene lặn (a) nằm trên NST thường quy định (allele trội A quy định không bị bệnh). Biết quá trình giảm phân bình thường và không phát sinh đột biến. Theo lí thuyết, xác suất để cặp vợ chồng II.2 × II.3 sinh người con đầu lòng III.1 là <b>một người con gái bình thường</b> bằng bao nhiêu phần trăm? <i>(Chỉ ghi số, ví dụ: 12,5)</i>",
+        "image": "data:image/png;base64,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",
+        "answer": "37,5",
+        "hint": "Bố I.1 bị bệnh (aa) truyền allele a cho con trai II.2 (bình thường) → II.2 có kiểu gene gì? Tương tự với II.3.",
+        "clue": "Cả II.2 và II.3 đều chắc chắn có kiểu gene Aa. Đừng quên nhân xác suất sinh con gái (1/2)!",
+        "explain": "<b>Giải nhanh:</b><br>• I.1 (aa) → con II.2 bình thường chắc chắn <b>Aa</b>.<br>• I.4 (aa) → con II.3 bình thường chắc chắn <b>Aa</b>.<br>• Phép lai: <b>Aa × Aa</b> → con bình thường (A_) chiếm <b>3/4</b>.<br>• Xác suất sinh <b>con gái bình thường</b> = (1/2) × (3/4) = 3/8 = <b>37,5%</b>."
+      },
+      {
+        "id": 18,
+        "type": "tln",
+        "passage": "",
+        "question": "<b>[Phần III – III.4 | Bài 11 – VD]</b> Ở một loài thực vật, hai cặp gene (A, a và B, b) cùng nằm trên một cặp NST tương đồng, trội hoàn toàn. Khi cho cơ thể dị hợp hai cặp gene (AB/ab) lai phân tích (× ab/ab), đời con thu được 400 cây gồm: 160 cây A_B_ : 160 cây aabb : 40 cây A_bb : 40 cây aaB_. Tần số hoán vị gene giữa hai gene A và B bằng bao nhiêu phần trăm? <i>(Chỉ ghi số)</i>",
+        "answer": "20",
+        "hint": "Tần số hoán vị gene (f) bằng tổng tỉ lệ % các cá thể mang kiểu hình tái tổ hợp (chiếm tỉ lệ nhỏ hơn).",
+        "clue": "f = (tổng số cá thể hoán vị / tổng số cá thể đời con) × 100%.",
+        "explain": "<b>Giải nhanh:</b><br>• Hai lớp kiểu hình nhỏ hơn là A_bb (40) và aaB_ (40) → tổng số cá thể hoán vị = 40 + 40 = 80.<br>• <b>f = (80 / 400) × 100% = 20%</b>."
+      },
+      {
+        "id": 19,
+        "type": "tln",
+        "passage": "",
+        "question": "<b>[Phần IV – IV.1 | Bài 12 – TH | Tự luận – 1,0 điểm]</b> Trình bày sự khác biệt giữa <b>đột biến lệch bội</b> và <b>đột biến đa bội</b> về: (1) số lượng NST bị biến đổi, (2) cơ chế phát sinh và (3) một ví dụ minh họa cho mỗi dạng.<br><i>(Nhập \"xong\" hoặc tóm tắt ý chính rồi bấm Xem giải thích để đối chiếu barem điểm 1,0đ.)</i>",
+        "answer": "xong",
+        "hint": "Nhớ phân biệt: lệch bội chỉ thay đổi ở 1 hoặc vài cặp NST, còn đa bội tăng theo bội số của n trên toàn bộ bộ NST.",
+        "clue": "Chìa khóa 3 ý: Số lượng NST – Cơ chế (rối loạn phân li vài cặp vs toàn bộ) – Ví dụ (Down/Turner vs dưa hấu 3n).",
+        "explain": "<b>ĐÁP ÁN MẪU &amp; BAREM ĐIỂM (1,0 điểm):</b><br>• <b>1. Số lượng NST (0,4đ):</b><br>– <i>Lệch bội:</i> Thay đổi số lượng ở <b>một hoặc một số cặp NST</b> (2n+1, 2n−1, 2n+2, 2n−2…).<br>– <i>Đa bội:</i> Tăng số lượng theo <b>bội số nguyên của bộ đơn bội n</b> ở tất cả các cặp NST (từ 3n trở lên: 3n, 4n…).<br>• <b>2. Cơ chế phát sinh (0,4đ):</b><br>– <i>Lệch bội:</i> Rối loạn phân li của <b>một hoặc vài cặp NST</b> trong giảm phân (hoặc nguyên phân), tạo giao tử n+1, n−1 kết hợp giao tử bình thường n.<br>– <i>Đa bội:</i> Rối loạn phân li của <b>toàn bộ bộ NST</b> (không hình thành thoi vô sắc) trong giảm phân tạo giao tử 2n (kết hợp n→3n, 2n→4n) hoặc trong nguyên phân sớm của hợp tử.<br>• <b>3. Ví dụ minh họa (0,2đ):</b><br>– <i>Lệch bội:</i> Hội chứng Down (3 NST số 21), Turner (XO), Klinefelter (XXY).<br>– <i>Đa bội:</i> Dưa hấu không hạt tam bội (3n), nho không hạt (3n), dâu tằm tam bội (3n)."
+      },
+      {
+        "id": 20,
+        "type": "tln",
+        "passage": "",
+        "question": "<b>[Phần IV – IV.2 | Bài 12 – VD | Tự luận – 1,0 điểm]</b> Ở loài cà chua, bộ NST lưỡng bội 2n = 24.<br>a) Hãy xác định số lượng NST có trong tế bào sinh dưỡng của các thể đột biến: thể một nhiễm (2n − 1), thể ba nhiễm (2n + 1), thể tam bội (3n) và thể tứ bội (4n).<br>b) Dựa vào kiến thức về đột biến số lượng NST, hãy giải thích vì sao các giống dưa hấu/nho tam bội (3n) thường <b>không có hạt</b> và nêu một ứng dụng thực tiễn của đột biến cấu trúc NST (mất đoạn nhỏ) trong chọn giống cây trồng.<br><i>(Nhập số NST của thể ba nhiễm và tứ bội hoặc gõ \"xong\" rồi bấm Xem giải thích để đối chiếu barem 1,0đ.)</i>",
+        "answer": "25, 48",
+        "hint": "2n = 24 suy ra n = 12. Thế n = 12 vào các công thức 2n−1, 2n+1, 3n, 4n.",
+        "clue": "Thể lẻ (3n) khó phân chia đều khi giảm phân nên giao tử bất thụ → không tạo hạt.",
+        "explain": "<b>ĐÁP ÁN MẪU &amp; BAREM ĐIỂM (1,0 điểm):</b><br>• <b>a) Số lượng NST (0,5đ):</b> Với 2n = 24 → n = 12:<br>– Thể một nhiễm (2n − 1) = <b>23 NST</b>.<br>– Thể ba nhiễm (2n + 1) = <b>25 NST</b>.<br>– Thể tam bội (3n) = <b>36 NST</b>.<br>– Thể tứ bội (4n) = <b>48 NST</b>.<br>• <b>b) Giải thích &amp; ứng dụng (0,5đ):</b><br>– Thể tam bội (3n) có số lượng NST lẻ → trong giảm phân, các NST không thể bắt cặp và phân li đều về các cực → tạo giao tử bất thụ → không thụ tinh được nên <b>không tạo hạt</b> (quả phát triển nhờ hormone/kích thích từ hoa).<br>– Ứng dụng mất đoạn nhỏ trong chọn giống: <b>Loại bỏ những gene không mong muốn</b> (gene xấu) ra khỏi nhiễm sắc thể của cây trồng."
+      },
+      {
+        "id": 21,
+        "type": "tln",
+        "passage": "",
+        "question": "<b>[Phần IV – IV.3 | Bài 18 – VD | Tự luận – 1,0 điểm]</b> Một quần thể thực vật ở thế hệ xuất phát (P) có cấu trúc di truyền: <b>0,50 AA : 0,20 Aa : 0,30 aa</b>.<br>a) Tính tần số tương đối của allele A và allele a trong quần thể P.<br>b) Quần thể P đã đạt trạng thái cân bằng di truyền Hardy–Weinberg chưa? Giải thích ngắn gọn.<br>c) Giả sử quần thể trên giao phối ngẫu nhiên và thỏa mãn đầy đủ các điều kiện nghiệm đúng của định luật Hardy–Weinberg. Hãy xác định cấu trúc di truyền của quần thể ở thế hệ cân bằng (F<sub>1</sub>).<br><i>(Ghi gọn tần số p(A), q(a) hoặc gõ \"xong\" rồi bấm Xem giải thích để đối chiếu barem 1,0đ.)</i>",
+        "answer": "0,6; 0,4",
+        "hint": "Tính p(A) = 0,50 + 0,20/2; q(a) = 1 − p. So sánh (p² : 2pq : q²) với đề bài để xét cân bằng.",
+        "clue": "p² = 0,36; 2pq = 0,48; q² = 0,16.",
+        "explain": "<b>ĐÁP ÁN MẪU &amp; BAREM ĐIỂM (1,0 điểm):</b><br>• <b>a) Tần số allele (0,3đ):</b><br>– p(A) = 0,50 + 0,20 / 2 = <b>0,60</b>.<br>– q(a) = 0,30 + 0,20 / 2 = <b>0,40</b> (kiểm tra: 0,6 + 0,4 = 1).<br>• <b>b) Xét cân bằng di truyền (0,3đ):</b><br>– Theo Hardy–Weinberg, cấu trúc cân bằng phải là p² AA : 2pq Aa : q² aa = <b>0,36 AA : 0,48 Aa : 0,16 aa</b>.<br>– Vì 0,36 ≠ 0,50 (hoặc 0,48 ≠ 0,20; 0,16 ≠ 0,30) → quần thể P <b>CHƯA cân bằng di truyền</b>.<br>• <b>c) Cấu trúc di truyền ở thế hệ cân bằng F<sub>1</sub> (0,4đ):</b><br>– Sau 1 thế hệ ngẫu phối đạt cân bằng di truyền: <b>0,36 AA : 0,48 Aa : 0,16 aa</b>."
+      }
+    ]
+  }
+}

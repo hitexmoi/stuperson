@@ -1,0 +1,882 @@
+{
+  "id": "builtin_tin_hoc_12",
+  "grade": "Lớp 12",
+  "subject": "Tin học",
+  "folder": "Lớp 12 / Tin học",
+  "exam": {
+    "title": "Đề ôn tập Tin học cuối kì I",
+    "subject": "Tin học",
+    "questions": [
+      {
+        "id": 1,
+        "type": "tn",
+        "passage": "",
+        "question": "Hệ thống Trí tuệ nhân tạo (AI) chỉ có khả năng thực hiện tốt một nhiệm vụ cụ thể duy nhất (như hệ thống nhận dạng khuôn mặt hay phần mềm chơi cờ AlphaGo) thuộc loại AI nào sau đây?",
+        "options": {
+          "A": "AI siêu việt (ASI)",
+          "B": "AI hẹp / AI yếu (ANI)",
+          "C": "AI tổng quát (AGI)",
+          "D": "AI tự chủ hoàn toàn"
+        },
+        "answer": "B",
+        "hint": "Chú ý cụm 'một nhiệm vụ cụ thể duy nhất'.",
+        "clue": "một nhiệm vụ cụ thể duy nhất",
+        "explain": "AI hẹp (ANI - Artificial Narrow Intelligence) chỉ làm tốt một nhiệm vụ cụ thể đã được huấn luyện."
+      },
+      {
+        "id": 2,
+        "type": "tn",
+        "passage": "",
+        "question": "Ứng dụng nào sau đây thể hiện rõ nhất khả năng Xử lý ngôn ngữ tự nhiên (NLP) của Trí tuệ nhân tạo?",
+        "options": {
+          "A": "Hệ thống tự động dịch thuật và trợ lý ảo hội thoại (ChatGPT, Google Translate).",
+          "B": "Thiết bị đo nhịp tim điện tử.",
+          "C": "Máy tính bỏ túi thực hiện phép tính nhân.",
+          "D": "Đèn giao thông điều khiển theo thời gian cố định."
+        },
+        "answer": "A",
+        "hint": "Tìm ứng dụng liên quan đến hiểu và tạo văn bản/giọng nói.",
+        "clue": "Xử lý ngôn ngữ tự nhiên (NLP)",
+        "explain": "Dịch thuật tự động và trợ lý ảo hội thoại (ChatGPT, Google Translate) là ứng dụng tiêu biểu của NLP."
+      },
+      {
+        "id": 3,
+        "type": "tn",
+        "passage": "",
+        "question": "Thiết bị mạng nào đóng vai trò kết nối các máy tính trong cùng một mạng LAN và chuyển tiếp gói tin đến đúng cổng của máy nhận dựa vào địa chỉ MAC?",
+        "options": {
+          "A": "Router (Bộ định tuyến)",
+          "B": "Switch (Bộ chuyển mạch)",
+          "C": "Modem quang",
+          "D": "Repeater (Bộ lặp)"
+        },
+        "answer": "B",
+        "hint": "Phân biệt Router (dùng IP, nối khác mạng) và Switch (dùng MAC, trong cùng LAN).",
+        "clue": "cùng một mạng LAN ... địa chỉ MAC",
+        "explain": "Switch kết nối các thiết bị trong cùng mạng LAN và chuyển tiếp khung tin theo địa chỉ MAC."
+      },
+      {
+        "id": 4,
+        "type": "tn",
+        "passage": "",
+        "question": "Giao thức chuẩn được sử dụng phổ biến nhất để quản lý việc đóng gói và định tuyến truyền dữ liệu trên mạng Internet toàn cầu là gì?",
+        "options": {
+          "A": "FTP / SMTP",
+          "B": "TCP/IP",
+          "C": "HTTP / HTTPS",
+          "D": "Ethernet"
+        },
+        "answer": "B",
+        "hint": "Bộ giao thức nền tảng của Internet.",
+        "clue": "đóng gói và định tuyến ... Internet",
+        "explain": "TCP/IP là bộ giao thức chuẩn để đóng gói (TCP) và định tuyến truyền dữ liệu (IP) trên Internet."
+      },
+      {
+        "id": 5,
+        "type": "tn",
+        "passage": "",
+        "question": "Trong hệ điều hành Windows, câu lệnh nào trong cửa sổ Command Prompt (cmd) dùng để kiểm tra địa chỉ IP hiện tại của máy tính?",
+        "options": {
+          "A": "ping",
+          "B": "ipconfig",
+          "C": "tracert",
+          "D": "netstat"
+        },
+        "answer": "B",
+        "hint": "Lệnh cấu hình/xem IP (IP Configuration).",
+        "clue": "kiểm tra địa chỉ IP hiện tại",
+        "explain": "ipconfig hiển thị thông tin địa chỉ IP, Subnet Mask, Default Gateway của máy Windows."
+      },
+      {
+        "id": 6,
+        "type": "tn",
+        "passage": "",
+        "question": "Hành vi nào sau đây giúp đảm bảo an toàn thông tin và bảo mật tài khoản cá nhân khi tham gia môi trường mạng?",
+        "options": {
+          "A": "Sử dụng chung một mật khẩu đơn giản cho tất cả tài khoản.",
+          "B": "Bật tính năng xác thực hai yếu tố (2FA) và không nhấp vào liên kết lạ.",
+          "C": "Đăng nhập tài khoản ngân hàng trên máy tính công cộng mà không đăng xuất.",
+          "D": "Chia sẻ công khai mật khẩu Wi-Fi cá nhân."
+        },
+        "answer": "B",
+        "hint": "Chọn hành vi giúp tăng lớp bảo vệ tài khoản.",
+        "clue": "an toàn thông tin và bảo mật tài khoản",
+        "explain": "Bật 2FA và cảnh giác với liên kết lạ giúp phòng tránh chiếm đoạt tài khoản và lừa đảo."
+      },
+      {
+        "id": 7,
+        "type": "tn",
+        "passage": "",
+        "question": "Cặp thẻ HTML nào sau đây bắt buộc phải có để bao bọc toàn bộ nội dung hiển thị trực tiếp của một trang web?",
+        "options": {
+          "A": "`<head> ... </head>`",
+          "B": "`<body> ... </body>`",
+          "C": "`<title> ... </title>`",
+          "D": "`<html> ... </html>`"
+        },
+        "answer": "B",
+        "hint": "Phân biệt phần đầu (<head>) và phần thân hiển thị (<body>).",
+        "clue": "nội dung hiển thị trực tiếp",
+        "explain": "Cặp thẻ <body> ... </body> chứa toàn bộ nội dung hiển thị trực tiếp trên trình duyệt."
+      },
+      {
+        "id": 8,
+        "type": "tn",
+        "passage": "",
+        "question": "Trong ngôn ngữ HTML, để tạo một liên kết (hyperlink) trỏ đến trang web khác, ta sử dụng thẻ nào cùng với thuộc tính href?",
+        "options": {
+          "A": "`<a>`",
+          "B": "`<link>`",
+          "C": "`<url>`",
+          "D": "`<goto>`"
+        },
+        "answer": "A",
+        "hint": "Thẻ anchor viết tắt là 1 chữ cái.",
+        "clue": "liên kết (hyperlink) ... href",
+        "explain": "Thẻ <a> dùng với thuộc tính href (ví dụ <a href='...'>) để tạo siêu liên kết."
+      },
+      {
+        "id": 9,
+        "type": "tn",
+        "passage": "",
+        "question": "Trong thẻ `<table>` của HTML, muốn gộp 3 ô liên tiếp trên cùng một hàng thành 1 ô lớn, ta sử dụng thuộc tính nào trong thẻ `<td>`?",
+        "options": {
+          "A": "`colspan=\"3\"`",
+          "B": "`rowspan=\"3\"`",
+          "C": "`align=\"center\"`",
+          "D": "`border=\"3\"`"
+        },
+        "answer": "A",
+        "hint": "Gộp theo cột (cùng 1 hàng) dùng colspan.",
+        "clue": "gộp 3 ô liên tiếp trên cùng một hàng",
+        "explain": "colspan=\"3\" gộp 3 cột liên tiếp trên cùng một hàng; rowspan gộp nhiều hàng trên cùng một cột."
+      },
+      {
+        "id": 10,
+        "type": "tn",
+        "passage": "",
+        "question": "Ngôn ngữ CSS (Cascading Style Sheets) có vai trò chính nào trong việc phát triển trang web?",
+        "options": {
+          "A": "Định dạng kiểu dáng, màu sắc, phông chữ và bố cục hiển thị cho các phần tử HTML.",
+          "B": "Lưu trữ và quản trị CSDL trên máy chủ.",
+          "C": "Xử lý logic lập trình tính toán.",
+          "D": "Kết nối máy tính vào mạng LAN."
+        },
+        "answer": "A",
+        "hint": "HTML tạo cấu trúc, CSS tạo giao diện/trình bày.",
+        "clue": "CSS (Cascading Style Sheets)",
+        "explain": "CSS dùng để định dạng kiểu dáng, màu sắc, phông chữ và bố cục cho phần tử HTML."
+      },
+      {
+        "id": 11,
+        "type": "tn",
+        "passage": "",
+        "question": "Muốn áp dụng quy tắc định dạng CSS cho một phần tử duy nhất có thuộc tính `id=\"main-title\"`, ta sử dụng bộ chọn (Selector) nào sau đây trong tệp CSS?",
+        "options": {
+          "A": "`#main-title`",
+          "B": "`.main-title`",
+          "C": "`main-title`",
+          "D": "`*main-title`"
+        },
+        "answer": "A",
+        "hint": "ID dùng dấu #, Class dùng dấu chấm (.).",
+        "clue": "id=\"main-title\"",
+        "explain": "Bộ chọn ID trong CSS bắt đầu bằng dấu thăng (#): #main-title."
+      },
+      {
+        "id": 12,
+        "type": "tn",
+        "passage": "",
+        "question": "Trong mô hình khung (Box Model) của CSS, thuộc tính padding quy định khoảng cách nào?",
+        "options": {
+          "A": "Khoảng cách giữa nội dung của phần tử và viền (border) của chính nó.",
+          "B": "Khoảng cách giữa viền của phần tử và các phần tử xung quanh.",
+          "C": "Độ dày của đường viền phần tử.",
+          "D": "Chiều cao của dòng văn bản."
+        },
+        "answer": "A",
+        "hint": "padding là lề trong, margin là lề ngoài.",
+        "clue": "thuộc tính padding",
+        "explain": "padding là khoảng cách bên trong, giữa nội dung (content) và đường viền (border)."
+      },
+      {
+        "id": 13,
+        "type": "tn",
+        "passage": "",
+        "question": "Trí tuệ nhân tạo tổng quát (AGI - Artificial General Intelligence) được định nghĩa là hệ thống AI có khả năng gì?",
+        "options": {
+          "A": "Thực hiện thành công bất kỳ hoạt động trí tuệ nào mà con người có thể làm được.",
+          "B": "Chỉ biết chơi cờ vua.",
+          "C": "Chỉ nhận dạng được hình ảnh.",
+          "D": "Không thể tự học hỏi."
+        },
+        "answer": "A",
+        "hint": "Chú ý từ 'tổng quát' (General).",
+        "clue": "AGI - Artificial General Intelligence",
+        "explain": "AGI là AI có trí tuệ tổng quát, có thể thực hiện mọi nhiệm vụ trí tuệ như con người."
+      },
+      {
+        "id": 14,
+        "type": "tn",
+        "passage": "",
+        "question": "Thuật ngữ \"Machine Learning\" (Học máy) trong lĩnh vực AI dùng để chỉ khả năng nào?",
+        "options": {
+          "A": "Máy tính tự động cải thiện hiệu suất thực hiện nhiệm vụ thông qua việc học từ dữ liệu mà không cần lập trình thủ công từng bước.",
+          "B": "Máy tính tự sửa chữa bo mạch cứng.",
+          "C": "Máy tính tự lau chùi bụi bẩn.",
+          "D": "Máy tính tự bật nguồn điện."
+        },
+        "answer": "A",
+        "hint": "Gắn với từ khóa 'học từ dữ liệu'.",
+        "clue": "Machine Learning (Học máy)",
+        "explain": "Machine Learning cho phép máy tính học quy luật từ dữ liệu để tự cải thiện kết quả mà không cần lập trình cứng từng bước."
+      },
+      {
+        "id": 15,
+        "type": "tn",
+        "passage": "",
+        "question": "Lĩnh vực \"Thị giác máy tính\" (Computer Vision) của AI tập trung vào ứng dụng nào?",
+        "options": {
+          "A": "Nhận dạng khuôn mặt, phân tích hình ảnh y khoa và nhận biết vật thể cho xe tự lái.",
+          "B": "Dịch thuật văn bản tiếng Anh.",
+          "C": "Soạn thảo bài hát tự động.",
+          "D": "Tạo file âm thanh."
+        },
+        "answer": "A",
+        "hint": "Thị giác liên quan đến hình ảnh và camera.",
+        "clue": "Thị giác máy tính (Computer Vision)",
+        "explain": "Computer Vision giúp máy tính hiểu và phân tích hình ảnh/video (khuôn mặt, X-quang, vật thể)."
+      },
+      {
+        "id": 16,
+        "type": "tn",
+        "passage": "",
+        "question": "Loại phần mềm AI nào có khả năng tự động tạo ra nội dung mới như văn bản, hình ảnh, âm thanh dựa trên dữ liệu học trước đó?",
+        "options": {
+          "A": "AI tạo sinh (Generative AI)",
+          "B": "Hệ điều hành MS-DOS",
+          "C": "Trình duyệt Google Chrome",
+          "D": "Phần mềm Unikey"
+        },
+        "answer": "A",
+        "hint": "Tên gọi gắn với khả năng sinh/tạo nội dung mới.",
+        "clue": "tự động tạo ra nội dung mới",
+        "explain": "AI tạo sinh (Generative AI) có thể tạo dữ liệu mới như văn bản, hình ảnh, âm thanh hoặc mã nguồn từ dữ liệu đã học."
+      },
+      {
+        "id": 17,
+        "type": "tn",
+        "passage": "",
+        "question": "Thiết bị Modem trong kết nối mạng Internet có chức năng chính là gì?",
+        "options": {
+          "A": "Chuyển đổi tín hiệu giữa tín hiệu tương tự (Analog) từ nhà mạng và tín hiệu số (Digital) cho máy tính.",
+          "B": "Làm mát phòng máy tính.",
+          "C": "Định dạng ổ đĩa cứng.",
+          "D": "Xóa file tạm thời."
+        },
+        "answer": "A",
+        "hint": "Modem = Modulator / Demodulator (điều chế / giải điều chế).",
+        "clue": "Thiết bị Modem",
+        "explain": "Modem biến đổi tín hiệu giữa mạng nhà cung cấp dịch vụ (ISP) và tín hiệu số dùng trong mạng máy tính."
+      },
+      {
+        "id": 18,
+        "type": "tn",
+        "passage": "",
+        "question": "Mỗi card mạng (NIC) khi sản xuất đều được gán một địa chỉ vật lý duy nhất không trùng lặp trên toàn thế giới, địa chỉ đó gọi là gì?",
+        "options": {
+          "A": "Địa chỉ MAC (Media Access Control)",
+          "B": "Địa chỉ IP",
+          "C": "Địa chỉ URL",
+          "D": "Địa chỉ Email"
+        },
+        "answer": "A",
+        "hint": "Địa chỉ vật lý gắn cứng trên card mạng.",
+        "clue": "địa chỉ vật lý duy nhất ... NIC",
+        "explain": "Địa chỉ MAC là địa chỉ vật lý duy nhất được nhà sản xuất gán cho mỗi card mạng (NIC)."
+      },
+      {
+        "id": 19,
+        "type": "tn",
+        "passage": "",
+        "question": "Loại cáp truyền dẫn mạng nào truyền dữ liệu bằng tín hiệu ánh sáng, có tốc độ rất cao và không bị ảnh hưởng bởi nhiễu điện từ?",
+        "options": {
+          "A": "Cáp quang (Fiber Optic)",
+          "B": "Cáp xoắn đôi UTP",
+          "C": "Cáp đồng trục",
+          "D": "Dây điện gia dụng"
+        },
+        "answer": "A",
+        "hint": "Quang = ánh sáng.",
+        "clue": "tín hiệu ánh sáng ... không bị ảnh hưởng bởi nhiễu điện từ",
+        "explain": "Cáp quang truyền dữ liệu bằng xung ánh sáng nên tốc độ cao và miễn nhiễu điện từ."
+      },
+      {
+        "id": 20,
+        "type": "tn",
+        "passage": "",
+        "question": "Địa chỉ IPv4 của một máy tính trong mạng gồm bao nhiêu bit nhị phân và được phân cách thế nào?",
+        "options": {
+          "A": "32 bit nhị phân, chia thành 4 nhóm số thập phân (từ 0 đến 255) phân cách bởi dấu chấm.",
+          "B": "64 bit nhị phân, chia làm 8 nhóm.",
+          "C": "128 bit nhị phân.",
+          "D": "16 bit nhị phân."
+        },
+        "answer": "A",
+        "hint": "IPv4 = 32 bit (IPv6 = 128 bit).",
+        "clue": "Địa chỉ IPv4",
+        "explain": "IPv4 dài 32 bit, chia làm 4 octet (0–255) ngăn cách bởi dấu chấm (ví dụ 192.168.1.1)."
+      },
+      {
+        "id": 21,
+        "type": "tn",
+        "passage": "",
+        "question": "Để kiểm tra xem máy tính có kết nối thông suốt tới máy chủ mạng hay không, ta sử dụng câu lệnh nào?",
+        "options": {
+          "A": "ping",
+          "B": "ipconfig",
+          "C": "format",
+          "D": "dir"
+        },
+        "answer": "A",
+        "hint": "Lệnh gửi gói tin kiểm tra phản hồi mạng.",
+        "clue": "kiểm tra ... kết nối thông suốt tới máy chủ",
+        "explain": "Lệnh ping gửi gói tin ICMP tới máy đích để kiểm tra kết nối và độ trễ."
+      },
+      {
+        "id": 22,
+        "type": "tn",
+        "passage": "",
+        "question": "Dịch vụ DHCP trong mạng máy tính có vai trò chính nào?",
+        "options": {
+          "A": "Tự động cấp phát địa chỉ IP, Subnet Mask và Default Gateway cho các thiết bị khi kết nối mạng.",
+          "B": "Diệt virus mạng.",
+          "C": "Tăng độ sáng màn hình.",
+          "D": "In tài liệu tự động."
+        },
+        "answer": "A",
+        "hint": "Dynamic Host Configuration Protocol.",
+        "clue": "Dịch vụ DHCP",
+        "explain": "DHCP tự động cấp phát cấu hình mạng (IP, Subnet Mask, Default Gateway) cho thiết bị."
+      },
+      {
+        "id": 23,
+        "type": "tn",
+        "passage": "",
+        "question": "Hình thức lừa đảo \"Phishing\" trên không gian mạng thường được thực hiện bằng cách nào?",
+        "options": {
+          "A": "Gửi email/tin nhắn giả mạo tổ chức uy tín chứa liên kết độc hại để đánh cắp mật khẩu, tài khoản.",
+          "B": "Tặng tiền mặt miễn phí.",
+          "C": "Nâng cấp máy tính.",
+          "D": "Tăng tốc Wi-Fi."
+        },
+        "answer": "A",
+        "hint": "Phishing = tấn công giả mạo ('câu cá').",
+        "clue": "lừa đảo \"Phishing\"",
+        "explain": "Phishing giả mạo email, tin nhắn, website uy tín để dụ người dùng nhập thông tin nhạy cảm."
+      },
+      {
+        "id": 24,
+        "type": "tn",
+        "passage": "",
+        "question": "Quy tắc ứng xử văn minh trên mạng xã hội đòi hỏi người dùng thực hiện điều nào?",
+        "options": {
+          "A": "Tôn trọng sự thật, không chia sẻ tin giả, tôn trọng bản quyền và ứng xử có văn hóa.",
+          "B": "Chửi bới xúc phạm người khác.",
+          "C": "Đăng ảnh riêng tư của người khác.",
+          "D": "Spam quảng cáo lừa đảo."
+        },
+        "answer": "A",
+        "hint": "Chọn phương án mang tính chuẩn mực, tích cực.",
+        "clue": "ứng xử văn minh trên mạng xã hội",
+        "explain": "Ứng xử văn minh gồm trung thực, không lan truyền tin giả, tôn trọng bản quyền và quyền riêng tư."
+      },
+      {
+        "id": 25,
+        "type": "tn",
+        "passage": "",
+        "question": "Tệp mã nguồn trang web HTML thường được lưu trữ với phần mở rộng mặc định là gì?",
+        "options": {
+          "A": ".html hoặc .htm",
+          "B": ".docx",
+          "C": ".xlsx",
+          "D": ".pdf"
+        },
+        "answer": "A",
+        "hint": "Phần mở rộng trùng tên với ngôn ngữ đánh dấu siêu văn bản.",
+        "clue": "Tệp mã nguồn trang web HTML",
+        "explain": "Trang web HTML được lưu dưới đuôi .html hoặc .htm."
+      },
+      {
+        "id": 26,
+        "type": "tn",
+        "passage": "",
+        "question": "Trong HTML, thẻ nào được dùng để định nghĩa tiêu đề chính lớn nhất của trang web?",
+        "options": {
+          "A": "`<h1>`",
+          "B": "`<h6>`",
+          "C": "`<title>`",
+          "D": "`<header>`"
+        },
+        "answer": "A",
+        "hint": "Tiêu đề giảm dần kích thước từ h1 đến h6.",
+        "clue": "tiêu đề chính lớn nhất",
+        "explain": "<h1> là thẻ tiêu đề cấp 1 có kích thước hiển thị lớn nhất trong các thẻ tiêu đề h1–h6."
+      },
+      {
+        "id": 27,
+        "type": "tn",
+        "passage": "",
+        "question": "Thẻ HTML nào sau đây dùng để chèn hình ảnh vào trang web?",
+        "options": {
+          "A": "`<img src=\"ten_anh.jpg\">`",
+          "B": "`<image href=\"ten_anh.jpg\">`",
+          "C": "`<picture url=\"ten_anh.jpg\">`",
+          "D": "`<photo file=\"ten_anh.jpg\">`"
+        },
+        "answer": "A",
+        "hint": "Thẻ rỗng img đi cùng thuộc tính src.",
+        "clue": "chèn hình ảnh vào trang web",
+        "explain": "Trong HTML dùng thẻ <img> với thuộc tính src chỉ đường dẫn tệp ảnh."
+      },
+      {
+        "id": 28,
+        "type": "tn",
+        "passage": "",
+        "question": "Trong thẻ `<table>` của HTML, cặp thẻ nào dùng để tạo một hàng trong bảng?",
+        "options": {
+          "A": "`<tr> ... </tr>`",
+          "B": "`<td> ... </td>`",
+          "C": "`<th> ... </th>`",
+          "D": "`<table> ... </table>`"
+        },
+        "answer": "A",
+        "hint": "tr = table row (hàng), td = table data (ô dữ liệu).",
+        "clue": "tạo một hàng trong bảng",
+        "explain": "<tr> ... </tr> tạo một hàng (row); <td> và <th> tạo ô bên trong hàng đó."
+      },
+      {
+        "id": 29,
+        "type": "tn",
+        "passage": "",
+        "question": "Trong thẻ `<input>` của biểu mẫu HTML, thuộc tính `type=\"password\"` có tác dụng gì?",
+        "options": {
+          "A": "Khởi tạo ô nhập mật khẩu với các ký tự ẩn (dạng dấu chấm hoặc dấu sao).",
+          "B": "Mở khóa máy tính.",
+          "C": "Đổi màu chữ.",
+          "D": "Gửi email tự động."
+        },
+        "answer": "A",
+        "hint": "password = mật khẩu.",
+        "clue": "type=\"password\"",
+        "explain": "Thuộc tính type=\"password\" ẩn các ký tự người dùng gõ bằng dấu chấm hoặc dấu sao."
+      },
+      {
+        "id": 30,
+        "type": "tn",
+        "passage": "",
+        "question": "Để liên kết tệp CSS bên ngoài (External CSS) vào trang web HTML, ta đặt thẻ `<link>` ở vị trí nào?",
+        "options": {
+          "A": "Bên trong cặp thẻ `<head> ... </head>`",
+          "B": "Bên trong cặp thẻ `<body>`",
+          "C": "Ở cuối trang web",
+          "D": "Bắt buộc đặt trong thẻ `<table>`"
+        },
+        "answer": "A",
+        "hint": "Thông tin siêu dữ liệu và liên kết tài nguyên nằm ở phần đầu.",
+        "clue": "liên kết tệp CSS ... thẻ <link>",
+        "explain": "Thẻ <link rel=\"stylesheet\" href=\"...\"> được đặt bên trong <head> ... </head>."
+      },
+      {
+        "id": 31,
+        "type": "tn",
+        "passage": "",
+        "question": "Thuộc tính CSS nào dùng để thay đổi màu nền của một phần tử trên trang web?",
+        "options": {
+          "A": "background-color",
+          "B": "text-color",
+          "C": "font-color",
+          "D": "border-color"
+        },
+        "answer": "A",
+        "hint": "background = nền.",
+        "clue": "màu nền của một phần tử",
+        "explain": "Thuộc tính background-color dùng để đặt màu nền cho phần tử HTML."
+      },
+      {
+        "id": 32,
+        "type": "tn",
+        "passage": "",
+        "question": "Bộ chọn lớp (Class Selector) trong ngôn ngữ CSS được bắt đầu bằng ký tự nào?",
+        "options": {
+          "A": "Dấu chấm (.)",
+          "B": "Dấu thăng (#)",
+          "C": "Dấu hai chấm (:)",
+          "D": "Dấu gạch ngang (-)"
+        },
+        "answer": "A",
+        "hint": "Class dùng dấu chấm (.), ID dùng dấu thăng (#).",
+        "clue": "Bộ chọn lớp (Class Selector)",
+        "explain": "Trong CSS, Class Selector bắt đầu bằng dấu chấm (.), ví dụ .menu."
+      },
+      {
+        "id": 33,
+        "type": "tn",
+        "passage": "",
+        "question": "Trong mô hình khung (Box Model) của CSS, thuộc tính margin quy định khoảng cách nào?",
+        "options": {
+          "A": "Khoảng cách lề ngoài giữa viền phần tử và các phần tử xung quanh.",
+          "B": "Khoảng cách lề trong.",
+          "C": "Độ dày viền.",
+          "D": "Chiều cao dòng."
+        },
+        "answer": "A",
+        "hint": "margin = lề ngoài, padding = lề trong.",
+        "clue": "thuộc tính margin",
+        "explain": "margin quy định khoảng cách lề ngoài giữa đường viền (border) của phần tử và các phần tử xung quanh."
+      },
+      {
+        "id": 34,
+        "type": "tn",
+        "passage": "",
+        "question": "Thuộc tính `text-align: center;` trong CSS có tác dụng gì đối với văn bản?",
+        "options": {
+          "A": "Căn giữa văn bản trong phần tử bao bọc.",
+          "B": "Căn lề trái.",
+          "C": "Căn lề phải.",
+          "D": "Gạch chân văn bản."
+        },
+        "answer": "A",
+        "hint": "center = ở giữa.",
+        "clue": "text-align: center;",
+        "explain": "Thuộc tính text-align: center; dùng để căn giữa văn bản theo chiều ngang."
+      },
+      {
+        "id": 35,
+        "type": "tn",
+        "passage": "",
+        "question": "Quy trình thiết kế một trang web hoàn chỉnh bằng HTML và CSS bao gồm các bước chính nào?",
+        "options": {
+          "A": "Phân tích yêu cầu -> Thiết kế bố cục -> Lập trình HTML/CSS -> Kiểm thử và xuất bản.",
+          "B": "Mua máy tính mới -> Bật nguồn.",
+          "C": "Gõ văn bản Word.",
+          "D": "Cài lại Windows."
+        },
+        "answer": "A",
+        "hint": "Đi theo đúng thứ tự phát triển sản phẩm web.",
+        "clue": "Quy trình thiết kế một trang web",
+        "explain": "Các bước cơ bản: Phân tích yêu cầu → Thiết kế bố cục → Lập trình HTML/CSS → Kiểm thử và xuất bản."
+      },
+      {
+        "id": 36,
+        "type": "ds",
+        "question": "Phần II — Câu 1: Xét các phát biểu về Trí tuệ nhân tạo (AI):",
+        "items": [
+          {
+            "key": "a",
+            "text": "AI hẹp (ANI) hiện nay đã có khả năng suy luận cảm xúc và sáng tạo nghệ thuật vượt trội con người trong mọi lĩnh vực.",
+            "answer": false,
+            "explain": "Sai. ANI chỉ làm tốt một nhiệm vụ cụ thể, chưa có khả năng tổng quát trong mọi lĩnh vực."
+          },
+          {
+            "key": "b",
+            "text": "Hệ thống Học máy (Machine Learning) cho phép máy tính tự rút ra tri thức từ dữ liệu huấn luyện mà không cần lập trình thủ công từng quy tắc.",
+            "answer": true,
+            "explain": "Đúng. Đó là bản chất của Machine Learning."
+          },
+          {
+            "key": "c",
+            "text": "Xe tự lái sử dụng kết hợp cảm biến, camera và thuật toán thị giác máy tính để nhận biết chướng ngại vật và tự động điều khiển.",
+            "answer": true,
+            "explain": "Đúng. Xe tự lái dựa vào cảm biến, camera và Computer Vision."
+          },
+          {
+            "key": "d",
+            "text": "Sử dụng sản phẩm do AI tạo sinh ra mà nhận làm bài tự làm của mình không ghi rõ nguồn là vi phạm đạo đức học thuật.",
+            "answer": true,
+            "explain": "Đúng. Cần minh bạch khi sử dụng công cụ AI."
+          }
+        ]
+      },
+      {
+        "id": 37,
+        "type": "ds",
+        "question": "Phần II — Câu 2: Xét các phát biểu về cáp mạng, thiết bị và thông số mạng:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Cáp mạng xoắn đôi (UTP) sử dụng đầu kết nối chuẩn RJ45 để cắm vào card mạng NIC của máy tính.",
+            "answer": true,
+            "explain": "Đúng. Cáp UTP dùng đầu nối RJ45 cắm vào cổng mạng RJ45/NIC."
+          },
+          {
+            "key": "b",
+            "text": "Switch chuyển tiếp các gói tin trực tiếp tới đúng máy nhận trong mạng LAN dựa vào bảng địa chỉ MAC.",
+            "answer": true,
+            "explain": "Đúng. Switch học và tra bảng MAC để chuyển tiếp khung tin."
+          },
+          {
+            "key": "c",
+            "text": "Băng thông (Bandwidth) biểu thị lượng dữ liệu tối đa có thể truyền qua đường truyền trong một đơn vị thời gian.",
+            "answer": true,
+            "explain": "Đúng. Đơn vị thường là Mbps hoặc Gbps."
+          },
+          {
+            "key": "d",
+            "text": "Địa chỉ IPv6 gồm 32 bit nhị phân, được viết thành 4 nhóm số thập phân phân cách bởi dấu chấm.",
+            "answer": false,
+            "explain": "Sai. Đó là mô tả của IPv4; IPv6 gồm 128 bit."
+          }
+        ]
+      },
+      {
+        "id": 38,
+        "type": "ds",
+        "question": "Phần II — Câu 3: Xét các phát biểu về cấu hình IP, DHCP và bảo mật mạng:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Dịch vụ DHCP tự động cấp phát địa chỉ IP, Subnet Mask và Default Gateway cho các thiết bị kết nối vào mạng.",
+            "answer": true,
+            "explain": "Đúng. DHCP giúp quản lý cấp phát IP tự động."
+          },
+          {
+            "key": "b",
+            "text": "Hai máy tính trong cùng một mạng LAN có thể đặt trùng hệt địa chỉ IP tĩnh mà vẫn hoạt động bình thường không bị xung đột.",
+            "answer": false,
+            "explain": "Sai. Trùng IP trong cùng mạng LAN sẽ gây xung đột địa chỉ (IP conflict)."
+          },
+          {
+            "key": "c",
+            "text": "Lệnh ping 127.0.0.1 dùng để kiểm tra sự hoạt động của card mạng và giao thức TCP/IP trên chính máy tính cục bộ.",
+            "answer": true,
+            "explain": "Đúng. 127.0.0.1 là địa chỉ loopback."
+          },
+          {
+            "key": "d",
+            "text": "Việc đặt mật khẩu bảo mật Wi-Fi theo chuẩn WPA2/WPA3 giúp mã hóa dữ liệu truyền qua không dây.",
+            "answer": true,
+            "explain": "Đúng. WPA2/WPA3 mã hóa lưu lượng Wi-Fi để tăng bảo mật."
+          }
+        ]
+      },
+      {
+        "id": 39,
+        "type": "ds",
+        "question": "Phần II — Câu 4: Xét các phát biểu về HTML và CSS:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Thẻ `<title>` nằm bên trong cặp thẻ `<head>` quy định tiêu đề hiển thị trên thanh tiêu đề của trình duyệt web.",
+            "answer": true,
+            "explain": "Đúng. <title> hiển thị trên tab/thanh tiêu đề trình duyệt."
+          },
+          {
+            "key": "b",
+            "text": "Thẻ `<form action=\"xuly.php\" method=\"POST\">` dùng để tạo biểu mẫu gửi dữ liệu về máy chủ.",
+            "answer": true,
+            "explain": "Đúng. action chỉ nơi nhận dữ liệu, method=\"POST\" chỉ phương thức gửi."
+          },
+          {
+            "key": "c",
+            "text": "Bộ chọn `.menu` trong CSS dùng để định dạng cho tất cả các phần tử có thuộc tính `id=\"menu\"`.",
+            "answer": false,
+            "explain": "Sai. Dấu chấm (.menu) là bộ chọn class; bộ chọn id phải là #menu."
+          },
+          {
+            "key": "d",
+            "text": "Thuộc tính `float: left` trong CSS giúp đẩy phần tử trôi về phía bên trái của phần tử cha bao bọc nó.",
+            "answer": true,
+            "explain": "Đúng. float: left đẩy phần tử sang lề trái của khối chứa."
+          }
+        ]
+      },
+      {
+        "id": 40,
+        "type": "ds",
+        "question": "Phần II — Câu 5: Xét các phát biểu về Trí tuệ nhân tạo (AI):",
+        "items": [
+          {
+            "key": "a",
+            "text": "Hệ thống AI hẹp (ANI) chỉ hoạt động hiệu quả trong phạm vi không gian nhiệm vụ hẹp được huấn luyện sẵn.",
+            "answer": true,
+            "explain": "Đúng. ANI được thiết kế cho một tác vụ cụ thể."
+          },
+          {
+            "key": "b",
+            "text": "AI tạo sinh (Generative AI) như ChatGPT có thể tự tạo văn bản, hình ảnh mới dựa trên mô hình xác suất học từ dữ liệu lớn.",
+            "answer": true,
+            "explain": "Đúng. Generative AI sinh nội dung dựa trên mô hình học từ dữ liệu lớn."
+          },
+          {
+            "key": "c",
+            "text": "Các hệ thống AI hoàn toàn không có nguy cơ bị thiên vị hay đưa ra kết quả sai lệch.",
+            "answer": false,
+            "explain": "Sai. AI có thể bị thiên vị (bias) nếu dữ liệu huấn luyện thiếu cân bằng hoặc sai lệch."
+          },
+          {
+            "key": "d",
+            "text": "Ứng dụng AI trong y tế hỗ trợ bác sĩ chẩn đoán hình ảnh X-quang và siêu âm nhanh chóng, chính xác.",
+            "answer": true,
+            "explain": "Đúng. Đây là ứng dụng phổ biến của AI trong y khoa."
+          }
+        ]
+      },
+      {
+        "id": 41,
+        "type": "ds",
+        "question": "Phần II — Câu 6: Xét các phát biểu về thiết bị và truyền dẫn mạng:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Modem là thiết bị biến đổi tín hiệu kết nối mạng LAN gia đình với hạ tầng nhà cung cấp dịch vụ Internet (ISP).",
+            "answer": true,
+            "explain": "Đúng."
+          },
+          {
+            "key": "b",
+            "text": "Access Point phát sóng Wi-Fi cho phép các thiết bị di động truy cập không dây vào mạng LAN.",
+            "answer": true,
+            "explain": "Đúng. Access Point (AP) là điểm truy cập không dây."
+          },
+          {
+            "key": "c",
+            "text": "Cáp quang truyền dữ liệu bằng xung ánh sáng, có tốc độ truyền rất cao và không bị suy hao bởi nhiễu điện từ.",
+            "answer": true,
+            "explain": "Đúng."
+          },
+          {
+            "key": "d",
+            "text": "Địa chỉ MAC của card mạng có thể tự động thay đổi mỗi khi máy tính khởi động lại.",
+            "answer": false,
+            "explain": "Sai. Địa chỉ MAC là địa chỉ vật lý cố định trên NIC (địa chỉ IP động mới thay đổi)."
+          }
+        ]
+      },
+      {
+        "id": 42,
+        "type": "ds",
+        "question": "Phần II — Câu 7: Xét các phát biểu về chia sẻ tài nguyên và an toàn số:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Để chia sẻ máy in trong mạng LAN, máy tính kết nối trực tiếp với máy in phải bật tính năng Printer Sharing.",
+            "answer": true,
+            "explain": "Đúng."
+          },
+          {
+            "key": "b",
+            "text": "Chế độ duyệt web ẩn danh (Incognito) giúp ngăn trình duyệt lưu lịch sử nhưng không giúp ẩn hoàn toàn địa chỉ IP với nhà mạng.",
+            "answer": true,
+            "explain": "Đúng. Incognito chỉ xóa dữ liệu duyệt trên máy, không ẩn IP với ISP/website."
+          },
+          {
+            "key": "c",
+            "text": "Bật tính năng xác thực hai yếu tố (2FA) giúp tăng cường bảo mật tài khoản cá nhân.",
+            "answer": true,
+            "explain": "Đúng."
+          },
+          {
+            "key": "d",
+            "text": "Có thể tự do sao chép bài viết hay hình ảnh của người khác trên mạng về làm sản phẩm thương mại của mình mà không cần xin phép.",
+            "answer": false,
+            "explain": "Sai. Như vậy là vi phạm bản quyền tác giả."
+          }
+        ]
+      },
+      {
+        "id": 43,
+        "type": "ds",
+        "question": "Phần II — Câu 8: Xét các phát biểu về thẻ HTML cơ bản:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Thẻ `<h1>` đến `<h6>` định nghĩa các mức tiêu đề văn bản với kích thước giảm dần từ h1 đến h6.",
+            "answer": true,
+            "explain": "Đúng. h1 lớn nhất, h6 nhỏ nhất."
+          },
+          {
+            "key": "b",
+            "text": "Thẻ `<p>` dùng để tạo một đoạn văn bản (Paragraph) trong trang web.",
+            "answer": true,
+            "explain": "Đúng."
+          },
+          {
+            "key": "c",
+            "text": "Cặp thẻ `<ul> ... </ul>` dùng để tạo danh sách có thứ tự đánh số 1, 2, 3.",
+            "answer": false,
+            "explain": "Sai. <ul> là danh sách không có thứ tự (dấu chấm tròn); có thứ tự là <ol>."
+          },
+          {
+            "key": "d",
+            "text": "Thuộc tính `alt` trong thẻ `<img>` dùng để hiển thị văn bản thay thế khi hình ảnh bị lỗi không tải được.",
+            "answer": true,
+            "explain": "Đúng."
+          }
+        ]
+      },
+      {
+        "id": 44,
+        "type": "ds",
+        "question": "Phần II — Câu 9: Xét các phát biểu về bảng và biểu mẫu HTML:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Thẻ `<th>` dùng để tạo ô tiêu đề bảng với kiểu chữ mặc định là in đậm và căn giữa.",
+            "answer": true,
+            "explain": "Đúng."
+          },
+          {
+            "key": "b",
+            "text": "Thuộc tính `rowspan` trong thẻ `<td>` dùng để gộp nhiều hàng liên tiếp trên cùng một cột.",
+            "answer": true,
+            "explain": "Đúng (trang 22 PDF không hiện dòng đáp án nên AI giải). rowspan gộp hàng theo chiều dọc."
+          },
+          {
+            "key": "c",
+            "text": "Trong biểu mẫu HTML, thẻ `<select>` kết hợp với các thẻ `<option>` để tạo danh sách chọn thả xuống (Dropdown list).",
+            "answer": true,
+            "explain": "Đúng (theo đáp án gốc A ở ảnh chụp màn hình)."
+          },
+          {
+            "key": "d",
+            "text": "Thuộc tính `action` trong thẻ `<form>` quy định phương thức truyền dữ liệu là GET hay POST.",
+            "answer": false,
+            "explain": "Sai (theo đáp án gốc B ở ảnh chụp màn hình). Thuộc tính quy định GET/POST là `method`, còn `action` quy định địa chỉ xử lý dữ liệu."
+          }
+        ]
+      },
+      {
+        "id": 45,
+        "type": "ds",
+        "question": "Phần II — Câu 10: Xét các phát biểu về CSS:",
+        "items": [
+          {
+            "key": "a",
+            "text": "CSS ngoài (External CSS) được lưu trong tệp có phần mở rộng .css và liên kết vào HTML qua thẻ `<link>`.",
+            "answer": true,
+            "explain": "Đúng."
+          },
+          {
+            "key": "b",
+            "text": "Bộ chọn ID trong CSS bắt đầu bằng dấu thăng (#) và dùng để định dạng phần tử duy nhất.",
+            "answer": true,
+            "explain": "Đúng."
+          },
+          {
+            "key": "c",
+            "text": "Thuộc tính `font-family` dùng để quy định phông chữ hiển thị cho văn bản.",
+            "answer": true,
+            "explain": "Đúng."
+          },
+          {
+            "key": "d",
+            "text": "Trong mô hình khung CSS, thuộc tính border",
+            "answer": false,
+            "explain": "Sai (theo đáp án gốc B; phần cuối câu bị cắt trong ảnh chụp màn hình)."
+          }
+        ]
+      }
+    ]
+  }
+}

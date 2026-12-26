@@ -1,0 +1,1916 @@
+{
+  "id": "builtin_tieng_anh_12",
+  "grade": "Lớp 12",
+  "subject": "Tiếng Anh",
+  "folder": "Lớp 12 / Tiếng Anh",
+  "exam": {
+    "title": "Ôn Thi Cuối Kì 1 Tiếng Anh (Đề 1 & Đề 2)",
+    "subject": "Tiếng Anh",
+    "questions": [
+      {
+        "id": 1,
+        "origId": "d1p1_1",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "c<u>o</u>ncern",
+          "B": "aff<u>o</u>rdable",
+          "C": "c<u>o</u>nvenience",
+          "D": "c<u>o</u>lonial"
+        },
+        "answer": "B",
+        "hint": "Chú ý âm tiết mang trọng âm của \"affordable\" phát âm là /ɔː/, các từ còn lại chữ \"o\" không mang trọng âm.",
+        "clue": "aff<u>o</u>rdable (/ɔː/) vs /ə/",
+        "explain": "<b>B. aff<u>o</u>rdable</b> (/əˈfɔːdəbl/) phát âm chữ \"o\" là <b>/ɔː/</b>; các từ A. c<u>o</u>ncern (/kənˈsɜːn/), C. c<u>o</u>nvenience (/kənˈviːniəns/), D. c<u>o</u>lonial (/kəˈləʊniəl/) đều phát âm là <b>/ə/</b>.<br>Dịch nghĩa: A. mối lo ngại | B. giá phải chăng | C. sự tiện lợi | D. thuộc địa"
+      },
+      {
+        "id": 2,
+        "origId": "d1p1_2",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "high-ri<u>s</u>e",
+          "B": "moderni<u>s</u>e",
+          "C": "hou<u>s</u>ing",
+          "D": "<u>s</u>prawl"
+        },
+        "answer": "D",
+        "hint": "Chữ \"s\" đứng đầu cụm phụ âm \"sp-\" luôn phát âm vô thanh /s/.",
+        "clue": "<u>s</u>prawl (/s/) vs /z/",
+        "explain": "<b>D. <u>s</u>prawl</b> (/sprɔːl/) phát âm chữ \"s\" là <b>/s/</b>; các từ A. high-ri<u>s</u>e (/ˈhaɪ raɪz/), B. moderni<u>s</u>e (/ˈmɒdənaɪz/), C. hou<u>s</u>ing (/ˈhaʊzɪŋ/) phát âm là <b>/z/</b>.<br>Dịch nghĩa: A. nhà cao tầng | B. hiện đại hóa | C. nhà ở | D. mở rộng tự phát"
+      },
+      {
+        "id": 3,
+        "origId": "d1p1_3",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "enthus<u>i</u>astic",
+          "B": "qualif<u>i</u>cation",
+          "C": "sh<u>i</u>ft",
+          "D": "overt<u>i</u>me"
+        },
+        "answer": "D",
+        "hint": "Chú ý chữ \"i\" trong âm tiết mang trọng âm của \"overtime\" đọc thành nguyên âm đôi /aɪ/, còn 3 từ kia chữ \"i\" đọc là /ɪ/.",
+        "clue": "overt<u>i</u>me (/aɪ/) vs /ɪ/",
+        "explain": "<strong>D. overt<u>i</u>me</strong> (/ˌəʊvəˈtaɪm/) phát âm chữ \"i\" là <strong>/aɪ/</strong>; các từ A. enthus<u>i</u>astic (/ɪnˌθjuːziˈæstɪk/), B. qualif<u>i</u>cation (/ˌkwɒlɪfɪˈkeɪʃn/), C. sh<u>i</u>ft (/ʃɪft/) đều phát âm chữ \"i\" gạch chân là <strong>/ɪ/</strong>.<br>Dịch nghĩa: A. nhiệt huyết | B. bằng cấp | C. ca làm việc | D. làm thêm giờ"
+      },
+      {
+        "id": 4,
+        "origId": "d1p1_4",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "r<u>e</u>warding",
+          "B": "r<u>e</u>levant",
+          "C": "str<u>e</u>ssful",
+          "D": "fl<u>e</u>xible"
+        },
+        "answer": "A",
+        "hint": "Tiền tố \"re-\" không nhấn trọng âm trong \"rewarding\" thường đọc là /ɪ/.",
+        "clue": "r<u>e</u>warding (/ɪ/) vs /e/",
+        "explain": "<b>A. r<u>e</u>warding</b> (/rɪˈwɔːdɪŋ/) có âm gạch chân là <b>/ɪ/</b>; các từ B. r<u>e</u>levant (/ˈreləvənt/), C. str<u>e</u>ssful (/ˈstresfl/), D. fl<u>e</u>xible (/ˈfleksəbl/) đều phát âm là <b>/e/</b>.<br>Dịch nghĩa: A. bổ ích, xứng đáng | B. liên quan | C. căng thẳng | D. linh hoạt"
+      },
+      {
+        "id": 5,
+        "origId": "d1p1_5",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "<u>a</u>dmit",
+          "B": "<u>a</u>dvance",
+          "C": "v<u>a</u>cancy",
+          "D": "<u>a</u>dmire"
+        },
+        "answer": "C",
+        "hint": "Từ nào có âm \"a\" đứng ở âm tiết nhấn trọng âm?",
+        "clue": "v<u>a</u>cancy (/eɪ/) vs /ə/",
+        "explain": "<b>C. v<u>a</u>cancy</b> (/ˈveɪkənsi/) phát âm là <b>/eɪ/</b>; các từ A. <u>a</u>dmit (/ədˈmɪt/), B. <u>a</u>dvance (/ədˈvɑːns/), D. <u>a</u>dmire (/ədˈmaɪə/) đều phát âm là <b>/ə/</b>.<br>Dịch nghĩa: A. thừa nhận | B. tiến bộ | C. vị trí trống | D. ngưỡng mộ"
+      },
+      {
+        "id": 6,
+        "origId": "d1p1_6",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "c<u>o</u>mmand",
+          "B": "c<u>o</u>mpose",
+          "C": "c<u>o</u>mplain",
+          "D": "c<u>o</u>mment"
+        },
+        "answer": "D",
+        "hint": "\"Comment\" là danh từ nhấn âm 1 nên âm \"o\" đọc rõ /ɒ/.",
+        "clue": "c<u>o</u>mment (/ɒ/) vs /ə/",
+        "explain": "<b>D. c<u>o</u>mment</b> (/ˈkɒment/) phát âm chữ \"o\" là <b>/ɒ/</b>; các động từ A. c<u>o</u>mmand (/kəˈmɑːnd/), B. c<u>o</u>mpose (/kəmˈpəʊz/), C. c<u>o</u>mplain (/kəmˈpleɪn/) nhấn âm 2 nên chữ \"o\" đọc là <b>/ə/</b>.<br>Dịch nghĩa: A. ra lệnh | B. sáng tác | C. phàn nàn | D. bình luận"
+      },
+      {
+        "id": 7,
+        "origId": "d1p1_7",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "<u>h</u>umor",
+          "B": "<u>h</u>onest",
+          "C": "<u>h</u>uman",
+          "D": "<u>h</u>orror"
+        },
+        "answer": "B",
+        "hint": "Tìm từ có chữ \"h\" bị câm ở đầu từ.",
+        "clue": "<u>h</u>onest (âm /h/ câm)",
+        "explain": "<b>B. <u>h</u>onest</b> (/ˈɒnɪst/) có âm <b>\"h\" câm</b>; A. <u>h</u>umor (/ˈhjuːmə/), C. <u>h</u>uman (/ˈhjuːmən/), D. <u>h</u>orror (/ˈhɒrə/) đều phát âm là <b>/h/</b>.<br>Dịch nghĩa: A. sự hài hước | B. trung thực | C. con người | D. kinh dị"
+      },
+      {
+        "id": 8,
+        "origId": "d1p1_8",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "reserv<u>ed</u>",
+          "B": "lock<u>ed</u>",
+          "C": "forc<u>ed</u>",
+          "D": "touch<u>ed</u>"
+        },
+        "answer": "A",
+        "hint": "[[Mở rộng]] Xét âm cuối trước \"-ed\": vô thanh (/k, s, tʃ/) đọc /t/, hữu thanh (/v/) đọc /d/.",
+        "clue": "Đuôi -ed sau /v/ đọc là /d/ vs /t/",
+        "explain": "<b>A. reserv<u>ed</u></b> (/rɪˈzɜːvd/) phát âm đuôi -ed là <b>/d/</b>; B. lock<u>ed</u> (/lɒkt/), C. forc<u>ed</u> (/fɔːst/), D. touch<u>ed</u> (/tʌtʃt/) đều phát âm là <b>/t/</b>.<br>Dịch nghĩa: A. dè dặt / đã đặt trước | B. đã khóa | C. đã ép buộc | D. đã chạm"
+      },
+      {
+        "id": 9,
+        "origId": "d1p1_9",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "a<u>c</u>ademic",
+          "B": "<u>c</u>ampus",
+          "C": "a<u>p</u>ply",
+          "D": "en<u>t</u>rance"
+        },
+        "answer": "B",
+        "hint": "Đối chiếu đáp án trong đề gốc (chú ý chữ \"c\" trong campus bật hơi /kʰ/ ở đầu từ).",
+        "clue": "<u>c</u>ampus (đầu âm tiết nhấn) vs phụ âm giữa",
+        "explain": "Theo đáp án gốc của đề, chọn <b>B. <u>c</u>ampus</b> (/ˈkæmpəs/). Chữ \"c\" đứng đầu âm tiết mang trọng âm được bật hơi rõ (/kʰ/), phân biệt với các phụ âm không bật hơi ở vị trí giữa từ trong bộ phương án.<br>Dịch nghĩa: A. học thuật | B. khuôn viên trường | C. nộp đơn | D. lối vào / đầu vào"
+      },
+      {
+        "id": 10,
+        "origId": "d1p1_10",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "rec<u>ei</u>ve",
+          "B": "ach<u>ie</u>ve",
+          "C": "incr<u>ea</u>se",
+          "D": "cr<u>ea</u>tive"
+        },
+        "answer": "D",
+        "hint": "Trong \"creative\", hai nguyên âm \"e\" và \"a\" tách thành hai âm tiết riêng biệt.",
+        "clue": "cr<u>ea</u>tive (/iːeɪ/) vs /iː/",
+        "explain": "<b>D. cr<u>ea</u>tive</b> (/kriˈeɪtɪv/) có âm gạch chân là <b>/iˈeɪ/</b>; các từ A. rec<u>ei</u>ve (/rɪˈsiːv/), B. ach<u>ie</u>ve (/əˈtʃiːv/), C. incr<u>ea</u>se (/ɪnˈkriːs/) đều phát âm là <b>/iː/</b>.<br>Dịch nghĩa: A. nhận | B. đạt được | C. tăng | D. sáng tạo"
+      },
+      {
+        "id": 11,
+        "origId": "d1p1_11",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "t<u>u</u>tor",
+          "B": "s<u>u</u>bject",
+          "C": "st<u>u</u>dy",
+          "D": "res<u>u</u>lt"
+        },
+        "answer": "A",
+        "hint": "Chữ \"u\" trong âm tiết mở \"tu-\" đọc như tên chữ cái /juː/.",
+        "clue": "t<u>u</u>tor (/juː/) vs /ʌ/",
+        "explain": "<b>A. t<u>u</u>tor</b> (/ˈtjuːtə/) phát âm là <b>/juː/</b>; các từ B. s<u>u</u>bject (/ˈsʌbdʒɪkt/), C. st<u>u</u>dy (/ˈstʌdi/), D. res<u>u</u>lt (/rɪˈzʌlt/) đều phát âm là <b>/ʌ/</b>.<br>Dịch nghĩa: A. gia sư | B. môn học | C. học tập | D. kết quả"
+      },
+      {
+        "id": 12,
+        "origId": "d1p1_12",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "s<u>c</u>ary",
+          "B": "<u>ch</u>allenge",
+          "C": "psy<u>ch</u>ology",
+          "D": "<u>c</u>ourse"
+        },
+        "answer": "B",
+        "hint": "\"Psychology\" có nguồn gốc Hy Lạp nên \"ch\" đọc là /k/.",
+        "clue": "<u>ch</u>allenge (/tʃ/) vs /k/",
+        "explain": "<b>B. <u>ch</u>allenge</b> (/ˈtʃælɪndʒ/) phát âm là <b>/tʃ/</b>; các từ A. s<u>c</u>ary (/ˈskeəri/), C. psy<u>ch</u>ology (/saɪˈkɒlədʒi/), D. <u>c</u>ourse (/kɔːs/) đều phát âm là <b>/k/</b>.<br>Dịch nghĩa: A. đáng sợ | B. thử thách | C. tâm lý học | D. khóa học"
+      },
+      {
+        "id": 13,
+        "origId": "d1p1_13",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "requ<u>i</u>re",
+          "B": "soc<u>i</u>ety",
+          "C": "tw<u>i</u>ce",
+          "D": "appl<u>i</u>cant"
+        },
+        "answer": "D",
+        "hint": "Âm \"i\" không nhấn trọng âm trong \"applicant\" đọc ngắn gọn là /ɪ/.",
+        "clue": "appl<u>i</u>cant (/ɪ/) vs /aɪ/",
+        "explain": "<b>D. appl<u>i</u>cant</b> (/ˈæplɪkənt/) phát âm là <b>/ɪ/</b>; các từ A. requ<u>i</u>re (/rɪˈkwaɪə/), B. soc<u>i</u>ety (/səˈsaɪəti/), C. tw<u>i</u>ce (/twaɪs/) đều phát âm là <b>/aɪ/</b>.<br>Dịch nghĩa: A. yêu cầu | B. xã hội | C. hai lần | D. ứng viên"
+      },
+      {
+        "id": 14,
+        "origId": "d1p1_14",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "f<u>o</u>rmally",
+          "B": "f<u>o</u>rget",
+          "C": "eff<u>o</u>rt",
+          "D": "comf<u>o</u>rt"
+        },
+        "answer": "A",
+        "hint": "Chữ \"or\" mang trọng âm trong \"formally\" đọc là /ɔː/.",
+        "clue": "f<u>o</u>rmally (/ɔː/) vs /ə/",
+        "explain": "<b>A. f<u>o</u>rmally</b> (/ˈfɔːməli/) phát âm là <b>/ɔː/</b>; các từ B. f<u>o</u>rget (/fəˈɡet/), C. eff<u>o</u>rt (/ˈefət/), D. comf<u>o</u>rt (/ˈkʌmfət/) đều phát âm là <b>/ə/</b>.<br>Dịch nghĩa: A. một cách trang trọng | B. quên | C. nỗ lực | D. sự thoải mái"
+      },
+      {
+        "id": 15,
+        "origId": "d1p1_15",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "satisfa<u>c</u>tory",
+          "B": "appli<u>c</u>ant",
+          "C": "con<u>c</u>entrate",
+          "D": "parti<u>c</u>iple"
+        },
+        "answer": "D",
+        "hint": "[[Mở rộng]] Chữ \"c\" đứng trước \"i, e, y\" thường phát âm là /s/.",
+        "clue": "parti<u>c</u>iple (/s/) vs /k/",
+        "explain": "<b>D. parti<u>c</u>iple</b> (/ˈpɑːtɪsɪpl/) có chữ \"c\" đứng trước \"i\" nên phát âm là <b>/s/</b>; A. satisfa<u>c</u>tory, B. appli<u>c</u>ant, C. con<u>c</u>entrate đều phát âm chữ \"c\" gạch chân là <b>/k/</b>.<br>Dịch nghĩa: A. thỏa mãn | B. ứng viên | C. tập trung | D. phân từ"
+      },
+      {
+        "id": 16,
+        "origId": "d1p1_16",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "r<u>e</u>late",
+          "B": "<u>e</u>xpress",
+          "C": "pr<u>e</u>pare",
+          "D": "pr<u>e</u>ssure"
+        },
+        "answer": "D",
+        "hint": "Âm \"e\" mang trọng âm trong \"pressure\" đọc là /e/.",
+        "clue": "pr<u>e</u>ssure (/e/) vs /ɪ/",
+        "explain": "<b>D. pr<u>e</u>ssure</b> (/ˈpreʃə/) phát âm là <b>/e/</b>; các từ A. r<u>e</u>late (/rɪˈleɪt/), B. <u>e</u>xpress (/ɪkˈspres/), C. pr<u>e</u>pare (/prɪˈpeə/) đều phát âm là <b>/ɪ/</b>.<br>Dịch nghĩa: A. liên quan | B. bày tỏ | C. chuẩn bị | D. áp lực"
+      },
+      {
+        "id": 17,
+        "origId": "d1p1_17",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "qualifi<u>c</u>ation",
+          "B": "congratula<u>t</u>ion",
+          "C": "interna<u>t</u>ional",
+          "D": "manufa<u>c</u>turing"
+        },
+        "answer": "D",
+        "hint": "Các đuôi \"-cation/-tion\" có chữ \"t\" biến âm sang /ʃ/, còn chữ \"c\" trong \"manufacturing\" đọc là /k/.",
+        "clue": "manufa<u>c</u>turing (/k/) vs /ʃ/",
+        "explain": "<b>D. manufa<u>c</u>turing</b> (/ˌmænjəˈfæktʃərɪŋ/) phát âm chữ \"c\" là <b>/k/</b>; trong đề gốc, đối chiếu với chữ \"t\" trong B. congratula<u>t</u>ion (/ʃ/), C. interna<u>t</u>ional (/ʃ/), đáp án đúng của đề là <b>D</b>.<br>Dịch nghĩa: A. bằng cấp | B. lời chúc mừng | C. quốc tế | D. sản xuất"
+      },
+      {
+        "id": 18,
+        "origId": "d1p1_18",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "servic<u>es</u>",
+          "B": "determin<u>e</u>",
+          "C": "p<u>e</u>rsonal",
+          "D": "exp<u>e</u>rience"
+        },
+        "answer": "D",
+        "hint": "Chữ \"e\" trong \"-erie-\" của \"experience\" đọc thành nguyên âm đôi /ɪə/.",
+        "clue": "exp<u>e</u>rience (/ɪə/)",
+        "explain": "<b>D. exp<u>e</u>rience</b> (/ɪkˈspɪəriəns/) có âm gạch chân là <b>/ɪə/</b>, khác với A. servic<u>es</u> (/ɪz/), B. determin<u>e</u> (câm), C. p<u>e</u>rsonal (/ɜː/).<br>Dịch nghĩa: A. dịch vụ | B. xác định | C. cá nhân | D. kinh nghiệm"
+      },
+      {
+        "id": 19,
+        "origId": "d1p1_19",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "man<u>a</u>ger",
+          "B": "irr<u>i</u>gate",
+          "C": "im<u>a</u>gine",
+          "D": "d<u>a</u>ngerous"
+        },
+        "answer": "B",
+        "hint": "Cả 4 âm đều không nhấn trọng âm, nhưng \"irrigate\" gạch chân chữ \"i\" đọc là /ɪ/ còn các chữ \"a\" kia đọc là /ə/ (hoặc /ɪ/).",
+        "clue": "irr<u>i</u>gate (/ɪ/) vs /ə/",
+        "explain": "Theo đáp án gốc của đề, chọn <b>B. irr<u>i</u>gate</b> (/ˈɪrɪɡeɪt/, âm gạch chân <b>/ɪ/</b>). (A. man<u>a</u>ger /ˈmænɪdʒə/, C. im<u>a</u>gine /ɪˈmædʒɪn/, D. d<u>a</u>ngerous /ˈdeɪndʒərəs/).<br>Dịch nghĩa: A. quản lý | B. tưới tiêu | C. tưởng tượng | D. nguy hiểm"
+      },
+      {
+        "id": 20,
+        "origId": "d1p1_20",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 1: Phát âm",
+        "question": "Chọn từ có phần gạch chân phát âm khác với các từ còn lại:",
+        "options": {
+          "A": "fl<u>e</u>xible",
+          "B": "r<u>e</u>warding",
+          "C": "<u>e</u>mploy",
+          "D": "<u>e</u>nthusiastic"
+        },
+        "answer": "A",
+        "hint": "Chữ \"e\" trong âm tiết nhấn đầu của \"flexible\" đọc là /e/.",
+        "clue": "fl<u>e</u>xible (/e/) vs /ɪ/",
+        "explain": "<b>A. fl<u>e</u>xible</b> (/ˈfleksəbl/) phát âm là <b>/e/</b>; các từ B. r<u>e</u>warding (/rɪˈwɔːdɪŋ/), C. <u>e</u>mploy (/ɪmˈplɔɪ/), D. <u>e</u>nthusiastic (/ɪnˌθjuːziˈæstɪk/) đều phát âm là <b>/ɪ/</b>.<br>Dịch nghĩa: A. linh hoạt | B. xứng đáng | C. thuê mướn | D. nhiệt tình"
+      },
+      {
+        "id": 21,
+        "origId": "d1p2_1",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "afford",
+          "B": "housing",
+          "C": "leisure",
+          "D": "urban"
+        },
+        "answer": "A",
+        "hint": "Động từ 2 âm tiết thường nhấn âm 2, còn danh từ/tính từ 2 âm tiết nhấn âm 1.",
+        "clue": "afford (âm 2) vs danh từ/tính từ 2 âm tiết (âm 1)",
+        "explain": "<b>A. af'ford</b> (/əˈfɔːd/) là động từ, trọng âm rơi vào <b>âm tiết 2</b>; B. 'housing, C. 'leisure, D. 'urban đều có trọng âm <b>âm tiết 1</b>.<br>Dịch nghĩa: A. đủ khả năng chi trả | B. nhà ở | C. giải trí | D. thuộc đô thị"
+      },
+      {
+        "id": 22,
+        "origId": "d1p2_2",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "convenient",
+          "B": "employment",
+          "C": "expansion",
+          "D": "resident"
+        },
+        "answer": "D",
+        "hint": "Đuôi \"-sion\" nhấn âm ngay trước nó; \"convenient\" nhấn âm 2.",
+        "clue": "resident (âm 1) vs âm 2",
+        "explain": "<b>D. 'resident</b> (/ˈrezɪdənt/) có trọng âm <b>âm tiết 1</b>; A. con'venient, B. em'ployment, C. ex'pansion đều nhấn <b>âm tiết 2</b>.<br>Dịch nghĩa: A. tiện lợi | B. việc làm | C. sự mở rộng | D. cư dân"
+      },
+      {
+        "id": 23,
+        "origId": "d1p2_3",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "bonus",
+          "B": "employ",
+          "C": "attend",
+          "D": "review"
+        },
+        "answer": "A",
+        "hint": "\"Bonus\" là danh từ 2 âm tiết, còn lại là động từ 2 âm tiết.",
+        "clue": "bonus (âm 1) vs động từ 2 âm tiết (âm 2)",
+        "explain": "<b>A. 'bonus</b> (/ˈbəʊnəs/) nhấn <b>âm tiết 1</b>; B. em'ploy, C. at'tend, D. re'view đều là động từ nhấn <b>âm tiết 2</b>.<br>Dịch nghĩa: A. tiền thưởng | B. thuê mướn | C. tham dự | D. xem xét, đánh giá"
+      },
+      {
+        "id": 24,
+        "origId": "d1p2_4",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "accountant",
+          "B": "attendance",
+          "C": "responsible",
+          "D": "supervise"
+        },
+        "answer": "D",
+        "hint": "[[Mở rộng]] Động từ 3 âm tiết có âm cuối chứa nguyên âm đôi /aɪ/ thường nhấn âm 1.",
+        "clue": "supervise (âm 1) vs âm 2",
+        "explain": "<b>D. 'supervise</b> (/ˈsuːpəvaɪz/) nhấn <b>âm tiết 1</b>; A. ac'countant, B. at'tendance, C. res'ponsible đều nhấn <b>âm tiết 2</b>.<br>Dịch nghĩa: A. kế toán viên | B. sự tham dự | C. có trách nhiệm | D. giám sát"
+      },
+      {
+        "id": 25,
+        "origId": "d1p2_5",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "attendance",
+          "B": "responsible",
+          "C": "accountant",
+          "D": "stressful"
+        },
+        "answer": "D",
+        "hint": "Tính từ 2 âm tiết đuôi \"-ful\" giữ nguyên trọng âm ở gốc từ \"stress\".",
+        "clue": "stressful (âm 1) vs âm 2",
+        "explain": "<b>D. 'stressful</b> (/ˈstresfl/) nhấn <b>âm tiết 1</b>; A. at'tendance, B. res'ponsible, C. ac'countant đều nhấn <b>âm tiết 2</b>.<br>Dịch nghĩa: A. sự tham dự | B. có trách nhiệm | C. kế toán viên | D. căng thẳng"
+      },
+      {
+        "id": 26,
+        "origId": "d1p2_6",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "tiring",
+          "B": "rewarding",
+          "C": "flexible",
+          "D": "vacancy"
+        },
+        "answer": "B",
+        "hint": "\"Rewarding\" giữ trọng âm của động từ gốc \"re'ward\".",
+        "clue": "rewarding (âm 2) vs âm 1",
+        "explain": "<b>B. re'warding</b> (/rɪˈwɔːdɪŋ/) nhấn <b>âm tiết 2</b>; A. 'tiring, C. 'flexible, D. 'vacancy đều nhấn <b>âm tiết 1</b>.<br>Dịch nghĩa: A. mệt mỏi | B. bổ ích, xứng đáng | C. linh hoạt | D. vị trí trống"
+      },
+      {
+        "id": 27,
+        "origId": "d1p2_7",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "bonus",
+          "B": "review",
+          "C": "employ",
+          "D": "well paid"
+        },
+        "answer": "A",
+        "hint": "Tính từ ghép \"well-paid\" có trọng âm chính rơi vào từ thứ hai (\"paid\").",
+        "clue": "bonus (âm 1) vs âm 2",
+        "explain": "<b>A. 'bonus</b> (/ˈbəʊnəs/) nhấn <b>âm tiết 1</b>; B. re'view, C. em'ploy, D. well-'paid đều nhấn <b>âm tiết 2</b>.<br>Dịch nghĩa: A. tiền thưởng | B. đánh giá | C. thuê mướn | D. được trả lương cao"
+      },
+      {
+        "id": 28,
+        "origId": "d1p2_8",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "supervise",
+          "B": "challenging",
+          "C": "flexible",
+          "D": "qualification"
+        },
+        "answer": "D",
+        "hint": "[[Mở rộng]] Từ tận cùng bằng \"-tion\" luôn có trọng âm rơi vào âm tiết ngay trước nó.",
+        "clue": "qualification (đuôi -tion nhấn âm 4)",
+        "explain": "<b>D. qualifi'cation</b> (/ˌkwɒlɪfɪˈkeɪʃn/) nhấn <b>âm tiết 4</b>; A. 'supervise, B. 'challenging, C. 'flexible đều nhấn <b>âm tiết 1</b>.<br>Dịch nghĩa: A. giám sát | B. đầy thử thách | C. linh hoạt | D. bằng cấp, trình độ"
+      },
+      {
+        "id": 29,
+        "origId": "d1p2_9",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "overtime",
+          "B": "review",
+          "C": "accountant",
+          "D": "condition"
+        },
+        "answer": "A",
+        "hint": "Danh từ ghép \"overtime\" nhấn trọng âm ở âm tiết đầu tiên.",
+        "clue": "overtime (âm 1) vs âm 2",
+        "explain": "<b>A. 'overtime</b> (/ˈəʊvətaɪm/) nhấn <b>âm tiết 1</b>; B. re'view, C. ac'countant, D. con'dition đều nhấn <b>âm tiết 2</b>.<br>Dịch nghĩa: A. giờ làm thêm | B. đánh giá | C. kế toán | D. điều kiện"
+      },
+      {
+        "id": 30,
+        "origId": "d1p2_10",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "attract",
+          "B": "person",
+          "C": "signal",
+          "D": "instance"
+        },
+        "answer": "A",
+        "hint": "\"Attract\" là động từ 2 âm tiết, còn lại là danh từ 2 âm tiết.",
+        "clue": "attract (động từ 2 âm tiết nhấn âm 2)",
+        "explain": "<b>A. at'tract</b> (/əˈtrækt/) nhấn <b>âm tiết 2</b>; B. 'person, C. 'signal, D. 'instance đều nhấn <b>âm tiết 1</b>.<br>Dịch nghĩa: A. thu hút | B. con người | C. tín hiệu | D. ví dụ, trường hợp"
+      },
+      {
+        "id": 31,
+        "origId": "d1p2_11",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "verbal",
+          "B": "suppose",
+          "C": "even",
+          "D": "either"
+        },
+        "answer": "B",
+        "hint": "Động từ \"suppose\" bắt đầu bằng âm /ə/ nên nhấn âm 2.",
+        "clue": "suppose (động từ nhấn âm 2)",
+        "explain": "<b>B. sup'pose</b> (/səˈpəʊz/) nhấn <b>âm tiết 2</b>; A. 'verbal, C. 'even, D. 'either đều nhấn <b>âm tiết 1</b>.<br>Dịch nghĩa: A. bằng lời | B. giả sử, cho rằng | C. thậm chí | D. một trong hai"
+      },
+      {
+        "id": 32,
+        "origId": "d1p2_12",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "example",
+          "B": "consider",
+          "C": "several",
+          "D": "attention"
+        },
+        "answer": "C",
+        "hint": "Đuôi \"-tion\" trong \"attention\" nhấn ngay trước nó (âm 2).",
+        "clue": "several (âm 1) vs âm 2",
+        "explain": "<b>C. 'several</b> (/ˈsevrəl/) nhấn <b>âm tiết 1</b>; A. ex'ample, B. con'sider, D. at'tention đều nhấn <b>âm tiết 2</b>.<br>Dịch nghĩa: A. ví dụ | B. xem xét | C. một vài | D. sự chú ý"
+      },
+      {
+        "id": 33,
+        "origId": "d1p2_13",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "situation",
+          "B": "appropriate",
+          "C": "informality",
+          "D": "entertainment"
+        },
+        "answer": "B",
+        "hint": "Đuôi \"-tion\" (situation), \"-ity\" (informality) và \"-ment\" ở từ 4 âm tiết nhấn âm 3; \"appropriate\" nhấn âm 2.",
+        "clue": "appropriate (âm 2) vs âm 3",
+        "explain": "<b>B. ap'propriate</b> (/əˈprəʊpriət/) nhấn <b>âm tiết 2</b>; A. situ'ation, C. infor'mality, D. enter'tainment đều nhấn <b>âm tiết 3</b>.<br>Dịch nghĩa: A. tình huống | B. thích hợp | C. sự thân mật không gò bó | D. giải trí"
+      },
+      {
+        "id": 34,
+        "origId": "d1p2_14",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "across",
+          "B": "simply",
+          "C": "common",
+          "D": "brother"
+        },
+        "answer": "A",
+        "hint": "Giới từ bắt đầu bằng âm /ə-/ như \"across\" thường nhấn âm 2.",
+        "clue": "across (/əˈkrɒs/ - âm 2) vs âm 1",
+        "explain": "<b>A. a'cross</b> (/əˈkrɒs/) nhấn <b>âm tiết 2</b>; B. 'simply, C. 'common, D. 'brother đều nhấn <b>âm tiết 1</b>.<br>Dịch nghĩa: A. băng qua | B. đơn giản | C. phổ biến | D. anh/em trai"
+      },
+      {
+        "id": 35,
+        "origId": "d1p2_15",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "considerate",
+          "B": "photographer",
+          "C": "community",
+          "D": "circumstance"
+        },
+        "answer": "D",
+        "hint": "Đuôi \"-ity\" (community) và \"-er\" (photographer) nhấn âm 2; \"circumstance\" nhấn âm 1.",
+        "clue": "circumstance (âm 1) vs âm 2",
+        "explain": "<b>D. 'circumstance</b> (/ˈsɜːkəmstəns/) nhấn <b>âm tiết 1</b>; A. con'siderate, B. pho'tographer, C. com'munity đều nhấn <b>âm tiết 2</b>.<br>Dịch nghĩa: A. chu đáo | B. nhiếp ảnh gia | C. cộng đồng | D. hoàn cảnh"
+      },
+      {
+        "id": 36,
+        "origId": "d1p2_16",
+        "type": "tn",
+        "passage": "Đề 1 • Phần 2: Trọng âm",
+        "question": "Chọn từ có vị trí trọng âm chính khác với các từ còn lại:",
+        "options": {
+          "A": "prevent",
+          "B": "leisure",
+          "C": "receive",
+          "D": "remote"
+        },
+        "answer": "B",
+        "hint": "\"Leisure\" là danh từ 2 âm tiết nhấn âm 1.",
+        "clue": "leisure (âm 1) vs âm 2",
+        "explain": "<b>B. 'leisure</b> (/ˈleʒə/) nhấn <b>âm tiết 1</b>; A. pre'vent, C. re'ceive, D. re'mote đều nhấn <b>âm tiết 2</b>.<br>Dịch nghĩa: A. ngăn chặn | B. thời gian rảnh | C. nhận | D. xa xôi"
+      },
+      {
+        "id": 37,
+        "origId": "d2_1",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "The city's ___ needs upgrading to meet the demands from its citizens.",
+        "options": {
+          "A": "leisure",
+          "B": "convenience",
+          "C": "infrastructure",
+          "D": "unemployment"
+        },
+        "answer": "C",
+        "hint": "Thứ gì của thành phố \"cần được nâng cấp\" (needs upgrading) để đáp ứng nhu cầu người dân?",
+        "clue": "needs upgrading (cần nâng cấp)",
+        "explain": "<b>C. infrastructure</b> (cơ sở hạ tầng) hợp nghĩa nhất với cụm \"needs upgrading\" (cần nâng cấp).<br>Dịch nghĩa: Cơ sở hạ tầng của thành phố cần được nâng cấp để đáp ứng nhu cầu của người dân."
+      },
+      {
+        "id": 38,
+        "origId": "d2_2",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Youth crime in the inner city has increased ___ in recent months, requiring tightened security.",
+        "options": {
+          "A": "reliably",
+          "B": "affordably",
+          "C": "conveniently",
+          "D": "rapidly"
+        },
+        "answer": "D",
+        "hint": "Trạng từ đi với động từ \"increased\" dẫn đến phải thắt chặt an ninh.",
+        "clue": "increased ___ (tăng nhanh chóng)",
+        "explain": "<b>D. rapidly</b> (một cách nhanh chóng) kết hợp tự nhiên với \"increase\" (increase rapidly = tăng nhanh).<br>Dịch nghĩa: Tội phạm thanh thiếu niên ở nội thành đã tăng nhanh trong những tháng gần đây, đòi hỏi phải thắt chặt an ninh."
+      },
+      {
+        "id": 39,
+        "origId": "d2_3",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Air pollution and traffic congestion are two major ___ among city dwellers.",
+        "options": {
+          "A": "concerns",
+          "B": "residents",
+          "C": "unemployment",
+          "D": "infrastructure"
+        },
+        "answer": "A",
+        "hint": "Ô nhiễm không khí và tắc đường là hai \"mối lo ngại\" lớn đối với cư dân thành phố.",
+        "clue": "two major ___ (hai mối lo ngại lớn)",
+        "explain": "<b>A. concerns</b> (những mối lo ngại, số nhiều đi với \"two major\") phù hợp ngữ pháp và ngữ nghĩa.<br>Dịch nghĩa: Ô nhiễm không khí và ùn tắc giao thông là hai mối lo ngại lớn của cư dân thành phố."
+      },
+      {
+        "id": 40,
+        "origId": "d2_4",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Many fresh graduates are struggling to ___ a nine-to-five job.",
+        "options": {
+          "A": "expand",
+          "B": "seek",
+          "C": "afford",
+          "D": "modernise"
+        },
+        "answer": "B",
+        "hint": "Sinh viên mới tốt nghiệp đang chật vật \"tìm kiếm\" một công việc giờ hành chính.",
+        "clue": "___ a nine-to-five job (tìm kiếm việc làm)",
+        "explain": "<b>B. seek</b> (tìm kiếm) đi với \"a job\" (seek a job = tìm việc).<br>Dịch nghĩa: Nhiều sinh viên mới tốt nghiệp đang chật vật tìm kiếm một công việc giờ hành chính."
+      },
+      {
+        "id": 41,
+        "origId": "d2_5",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "This is the first time Henry ___ Ho Chi Minh's Mausoleum.",
+        "options": {
+          "A": "visited",
+          "B": "visits",
+          "C": "has visited",
+          "D": "had visited"
+        },
+        "answer": "C",
+        "hint": "Cấu trúc \"This is the first time...\" luôn đi với thì Hiện tại hoàn thành.",
+        "clue": "This is the first time + S + has/have V3",
+        "explain": "Dấu hiệu <b>\"This is the first time...\"</b> dùng thì <b>Hiện tại hoàn thành (has visited)</b>.<br>Dịch nghĩa: Đây là lần đầu tiên Henry đến thăm Lăng Chủ tịch Hồ Chí Minh."
+      },
+      {
+        "id": 42,
+        "origId": "d2_6",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "The well is getting ___ polluted, forcing villagers to seek alternative clean water sources.",
+        "options": {
+          "A": "much and more",
+          "B": "much and much",
+          "C": "most and most",
+          "D": "more and more"
+        },
+        "answer": "D",
+        "hint": "Cấu trúc \"ngày càng...\" với tính từ dài \"polluted\": more and more + adj.",
+        "clue": "getting ___ polluted (so sánh kép tính từ dài)",
+        "explain": "So sánh kép tăng tiến với tính từ dài: <b>more and more + adj</b> (ngày càng bị ô nhiễm hơn).<br>Dịch nghĩa: Giếng nước đang ngày càng bị ô nhiễm nặng, buộc dân làng phải tìm nguồn nước sạch thay thế."
+      },
+      {
+        "id": 43,
+        "origId": "d2_7",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "The higher property prices are, ___ city dwellers can afford.",
+        "options": {
+          "A": "the fewest",
+          "B": "fewer than",
+          "C": "the fewer",
+          "D": "the fewer than"
+        },
+        "answer": "C",
+        "hint": "Cấu trúc so sánh kép đồng biến: \"The + so sánh hơn..., the + so sánh hơn...\".",
+        "clue": "The higher ..., the fewer ... (so sánh kép)",
+        "explain": "Cấu trúc <b>The + adj-er..., the + fewer + danh từ số nhiều</b> (càng..., càng ít...).<br>Dịch nghĩa: Giá bất động sản càng cao thì càng ít cư dân thành phố có khả năng chi trả."
+      },
+      {
+        "id": 44,
+        "origId": "d2_8",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "I realise that a rigid ___ schedule isn't suitable for me.",
+        "options": {
+          "A": "responsible",
+          "B": "enthusiastic",
+          "C": "nine-to-five",
+          "D": "hard-working"
+        },
+        "answer": "C",
+        "hint": "Từ ghép chỉ khung giờ làm việc cố định từ 9 giờ sáng đến 5 giờ chiều.",
+        "clue": "a rigid ___ schedule (lịch làm việc giờ hành chính cứng nhắc)",
+        "explain": "<b>C. nine-to-five</b> (giờ hành chính) bổ nghĩa cho danh từ \"schedule\" (lịch trình).<br>Dịch nghĩa: Tôi nhận ra rằng một lịch trình giờ hành chính cứng nhắc không phù hợp với tôi."
+      },
+      {
+        "id": 45,
+        "origId": "d2_9",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "The company hopes to fill a ___ for the head of the development team.",
+        "options": {
+          "A": "bonus",
+          "B": "vacancy",
+          "C": "wage",
+          "D": "review"
+        },
+        "answer": "B",
+        "hint": "Collocation: \"fill a vacancy\" nghĩa là tuyển được người vào vị trí đang trống.",
+        "clue": "fill a ___ for (lấp vị trí tuyển dụng trống)",
+        "explain": "<b>B. vacancy</b> (vị trí còn trống) đi với động từ \"fill a vacancy\".<br>Dịch nghĩa: Công ty hy vọng sẽ tuyển được người cho vị trí trưởng nhóm phát triển."
+      },
+      {
+        "id": 46,
+        "origId": "d2_10",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Apprentices will be provided with valuable ___ training.",
+        "options": {
+          "A": "on-the-job",
+          "B": "nine-to-five",
+          "C": "stressful",
+          "D": "tiring"
+        },
+        "answer": "A",
+        "hint": "Người học việc (apprentices) được đào tạo thực tế ngay tại nơi làm việc.",
+        "clue": "___ training (đào tạo ngay trong quá trình làm việc)",
+        "explain": "<b>A. on-the-job</b> (tại chỗ / trong lúc làm việc) tạo thành cụm <b>on-the-job training</b>.<br>Dịch nghĩa: Những người học việc sẽ được đào tạo thực tế tại chỗ rất giá trị."
+      },
+      {
+        "id": 47,
+        "origId": "d2_11",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Teaching young minds, though low-paid, can be a very ___ career for some.",
+        "options": {
+          "A": "stressful",
+          "B": "challenging",
+          "C": "responsible",
+          "D": "rewarding"
+        },
+        "answer": "D",
+        "hint": "Từ \"though\" báo hiệu sự tương phản: tuy lương thấp nhưng vẫn rất xứng đáng, nhiều niềm vui.",
+        "clue": "though low-paid (tương phản: lương thấp nhưng đầy ý nghĩa)",
+        "explain": "<b>D. rewarding</b> (đáng làm, mang lại nhiều niềm vui/ý nghĩa) tương phản với \"though low-paid\".<br>Dịch nghĩa: Dạy học cho thế hệ trẻ, dù lương thấp, vẫn có thể là một nghề rất ý nghĩa đối với nhiều người."
+      },
+      {
+        "id": 48,
+        "origId": "d2_12",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "The store owner decided to increase the minimum ___ for workers to address concerns about living expenses.",
+        "options": {
+          "A": "fare",
+          "B": "pension",
+          "C": "wage",
+          "D": "fine"
+        },
+        "answer": "C",
+        "hint": "Cụm từ cố định: \"minimum wage\" (tiền công/lương tối thiểu).",
+        "clue": "the minimum ___ for workers (mức lương tối thiểu)",
+        "explain": "<b>C. wage</b> kết hợp thành <b>minimum wage</b> (mức lương tối thiểu trả cho công nhân).<br>Dịch nghĩa: Chủ cửa hàng quyết định tăng mức lương tối thiểu cho nhân công để giải quyết nỗi lo chi phí sinh hoạt."
+      },
+      {
+        "id": 49,
+        "origId": "d2_13",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "As a leader, Sam is responsible for supervising his team's progress and ensuring that project deadlines are met.",
+        "options": {
+          "A": "attending",
+          "B": "shifting",
+          "C": "employing",
+          "D": "supervising"
+        },
+        "answer": "D",
+        "hint": "Trưởng nhóm chịu trách nhiệm \"giám sát\" tiến độ của cả nhóm (từ khóa đã có ngay trong câu gốc của đề).",
+        "clue": "responsible for ___ his team's progress",
+        "explain": "<b>D. supervising</b> (giám sát) khớp với vai trò trưởng nhóm theo dõi tiến độ dự án (giữ nguyên câu gốc từ đề nguồn).<br>Dịch nghĩa: Là trưởng nhóm, Sam chịu trách nhiệm giám sát tiến độ của cả đội và đảm bảo kịp hạn dự án."
+      },
+      {
+        "id": 50,
+        "origId": "d2_14",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "While she ___ on her laptop, the power suddenly went out.",
+        "options": {
+          "A": "works",
+          "B": "worked",
+          "C": "was working",
+          "D": "has been working"
+        },
+        "answer": "C",
+        "hint": "Hành động đang diễn ra trong quá khứ (While...) thì có hành động khác xen vào (went out).",
+        "clue": "While + QKTD, S + QKĐ (went out)",
+        "explain": "Mệnh đề sau <b>While</b> diễn tả hành động đang xảy ra tại thời điểm quá khứ nên dùng <b>Quá khứ tiếp diễn (was working)</b>.<br>Dịch nghĩa: Trong lúc cô ấy đang làm việc trên máy tính xách tay thì đột nhiên mất điện."
+      },
+      {
+        "id": 51,
+        "origId": "d2_15",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "He left school without formal qualifications, ___ he couldn't find a good job.",
+        "options": {
+          "A": "but",
+          "B": "so",
+          "C": "or",
+          "D": "Yet"
+        },
+        "answer": "B",
+        "hint": "Rời trường học mà không có bằng cấp → hệ quả là không tìm được việc tốt.",
+        "clue": "nguyên nhân → kết quả (nên)",
+        "explain": "<b>B. so</b> (vì vậy, nên) nối mệnh đề chỉ kết quả hợp lý về nghĩa.<br>Dịch nghĩa: Anh ấy nghỉ học mà không có bằng cấp chính quy, nên không thể tìm được công việc tốt."
+      },
+      {
+        "id": 52,
+        "origId": "d2_16",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "My mother works ___ a nurse in a big hospital. She examines the patients.",
+        "options": {
+          "A": "for",
+          "B": "as",
+          "C": "in",
+          "D": "at"
+        },
+        "answer": "B",
+        "hint": "Giới từ đi sau \"work\" để nói làm nghề gì.",
+        "clue": "work as + nghề nghiệp",
+        "explain": "Cấu trúc <b>work as + nghề nghiệp</b> (làm nghề gì đó).<br>Dịch nghĩa: Mẹ tôi làm y tá ở một bệnh viện lớn. Bà khám cho các bệnh nhân."
+      },
+      {
+        "id": 53,
+        "origId": "d2_17",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "She had to work on a ___ last night, so she is very tired this morning.",
+        "options": {
+          "A": "the roof",
+          "B": "the table",
+          "C": "the bed",
+          "D": "night shift"
+        },
+        "answer": "D",
+        "hint": "Làm việc \"ca đêm\" tối qua nên sáng nay rất mệt.",
+        "clue": "work on a ___ last night",
+        "explain": "<b>D. night shift</b> (ca đêm) hợp nghĩa và hợp mạo từ \"a\" (không dùng mạo từ \"the\" như A, B, C).<br>Dịch nghĩa: Cô ấy phải làm ca đêm tối qua, nên sáng nay rất mệt."
+      },
+      {
+        "id": 54,
+        "origId": "d2_18",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Those who have exceptional performance throughout the year will be awarded a year-end ___.",
+        "options": {
+          "A": "overtime",
+          "B": "bonus",
+          "C": "duty",
+          "D": "qualification"
+        },
+        "answer": "B",
+        "hint": "Nhân viên có thành tích xuất sắc được trao \"tiền thưởng\" cuối năm.",
+        "clue": "awarded a year-end ___ (thưởng cuối năm)",
+        "explain": "<b>B. bonus</b> (tiền thưởng) tạo thành cụm <b>year-end bonus</b> (thưởng cuối năm).<br>Dịch nghĩa: Những người có thành tích xuất sắc suốt năm sẽ được trao tiền thưởng cuối năm."
+      },
+      {
+        "id": 55,
+        "origId": "d2_19",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Candidates must have necessary ___ and at least two years of experience working as a sales representative.",
+        "options": {
+          "A": "vacancies",
+          "B": "shifts",
+          "C": "reviews",
+          "D": "qualifications"
+        },
+        "answer": "D",
+        "hint": "Ứng viên cần có \"bằng cấp/trình độ chuyên môn\" cần thiết và kinh nghiệm.",
+        "clue": "necessary ___ and ... experience",
+        "explain": "<b>D. qualifications</b> (bằng cấp, chứng chỉ chuyên môn) thường đi cặp với \"experience\" khi tuyển dụng.<br>Dịch nghĩa: Ứng viên phải có bằng cấp cần thiết và ít nhất hai năm kinh nghiệm làm đại diện bán hàng."
+      },
+      {
+        "id": 56,
+        "origId": "d2_20",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "He found a well-paid job ___ he had no formal academic qualifications.",
+        "options": {
+          "A": "though",
+          "B": "because",
+          "C": "unless",
+          "D": "if"
+        },
+        "answer": "A",
+        "hint": "Tìm được việc lương cao dù không có bằng cấp chính quy → mối quan hệ nhượng bộ.",
+        "clue": "well-paid job ↔ no formal qualifications (tương phản)",
+        "explain": "<b>A. though</b> (mặc dù) nối hai vế có nghĩa tương phản nhau.<br>Dịch nghĩa: Anh ấy vẫn tìm được một công việc lương cao mặc dù không có bằng cấp học thuật chính quy."
+      },
+      {
+        "id": 57,
+        "origId": "d2_21",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Lucy was an outstanding employee, ___ she got a promotion.",
+        "options": {
+          "A": "and",
+          "B": "but",
+          "C": "so",
+          "D": "or"
+        },
+        "answer": "C",
+        "hint": "Là nhân viên xuất sắc → kết quả là được thăng chức.",
+        "clue": "outstanding employee → got a promotion",
+        "explain": "<b>C. so</b> (vì vậy, nên) diễn tả kết quả của vế trước.<br>Dịch nghĩa: Lucy là một nhân viên xuất sắc, vì vậy cô ấy đã được thăng chức."
+      },
+      {
+        "id": 58,
+        "origId": "d2_22",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Some days of rest may help to ___ the pressure of work.",
+        "options": {
+          "A": "reduce",
+          "B": "lower",
+          "C": "chop",
+          "D": "crease"
+        },
+        "answer": "A",
+        "hint": "Collocation: \"reduce the pressure\" (giảm bớt áp lực).",
+        "clue": "___ the pressure of work (giảm áp lực)",
+        "explain": "<b>A. reduce</b> đi tự nhiên với danh từ \"pressure\" (reduce the pressure of work = giảm áp lực công việc).<br>Dịch nghĩa: Vài ngày nghỉ ngơi có thể giúp giảm bớt áp lực công việc."
+      },
+      {
+        "id": 59,
+        "origId": "d2_23",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Could you please tell me some information that ___ to the job?",
+        "options": {
+          "A": "indicates",
+          "B": "expresses",
+          "C": "interests",
+          "D": "relates"
+        },
+        "answer": "D",
+        "hint": "Động từ nào luôn đi với giới từ \"to\" mang nghĩa \"liên quan đến\"?",
+        "clue": "___ to the job (relate to = liên quan đến)",
+        "explain": "Cụm động từ <b>relate to</b> (liên quan đến); các động từ còn lại không đi với \"to\" theo nghĩa này.<br>Dịch nghĩa: Bạn có thể cho tôi biết một số thông tin liên quan đến công việc được không?"
+      },
+      {
+        "id": 60,
+        "origId": "d2_24",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Not all teenagers are well ___ for their future job when they are at high school.",
+        "options": {
+          "A": "interested",
+          "B": "satisfied",
+          "C": "concerned",
+          "D": "prepared"
+        },
+        "answer": "D",
+        "hint": "Cấu trúc \"be well prepared for...\" (được chuẩn bị kỹ cho...).",
+        "clue": "well ___ for (be well prepared for)",
+        "explain": "<b>D. prepared</b> đi với trạng từ \"well\" và giới từ \"for\": <b>be well prepared for</b> (chuẩn bị kỹ lưỡng cho).<br>Dịch nghĩa: Không phải tất cả thanh thiếu niên đều được chuẩn bị kỹ cho công việc tương lai khi còn học cấp ba."
+      },
+      {
+        "id": 61,
+        "origId": "d2_25",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Qualifications and ___ are two most important factors that help you get a good job.",
+        "options": {
+          "A": "politeness",
+          "B": "experience",
+          "C": "attention",
+          "D": "impression"
+        },
+        "answer": "B",
+        "hint": "Hai yếu tố quan trọng nhất để xin được việc làm tốt là bằng cấp và...",
+        "clue": "Qualifications and ___ (bằng cấp và kinh nghiệm)",
+        "explain": "<b>B. experience</b> (kinh nghiệm làm việc) đi đôi với \"qualifications\" (bằng cấp).<br>Dịch nghĩa: Bằng cấp và kinh nghiệm là hai yếu tố quan trọng nhất giúp bạn có được một công việc tốt."
+      },
+      {
+        "id": 62,
+        "origId": "d2_26",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Before the interview, you have to send a letter of ___ and your résumé to the company.",
+        "options": {
+          "A": "application",
+          "B": "reference",
+          "C": "curriculum vitae",
+          "D": "photograph"
+        },
+        "answer": "A",
+        "hint": "Cụm danh từ chỉ \"thư xin việc\" gửi kèm sơ yếu lý lịch (résumé).",
+        "clue": "a letter of ___ (đơn xin việc)",
+        "explain": "<b>A. application</b> tạo thành cụm <b>a letter of application</b> (đơn xin việc).<br>Dịch nghĩa: Trước buổi phỏng vấn, bạn phải gửi đơn xin việc và sơ yếu lý lịch tới công ty."
+      },
+      {
+        "id": 63,
+        "origId": "d2_27",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Working the night ___ at the hospital can be very tiring for some nurses.",
+        "options": {
+          "A": "overtime",
+          "B": "shift",
+          "C": "bonus",
+          "D": "qualification"
+        },
+        "answer": "B",
+        "hint": "Từ kết hợp với \"night\" chỉ ca làm việc ban đêm của y tá.",
+        "clue": "the night ___ (ca đêm)",
+        "explain": "<b>B. shift</b> kết hợp thành <b>the night shift</b> (ca trực đêm).<br>Dịch nghĩa: Làm ca đêm ở bệnh viện có thể rất mệt mỏi đối với một số y tá."
+      },
+      {
+        "id": 64,
+        "origId": "d2_28",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "There's still a ___ for a customer service representative at the car repair shop.",
+        "options": {
+          "A": "responsibility",
+          "B": "review",
+          "C": "wage",
+          "D": "vacancy"
+        },
+        "answer": "D",
+        "hint": "Vẫn còn một \"vị trí tuyển dụng trống\" cho nhân viên chăm sóc khách hàng.",
+        "clue": "a ___ for a customer service representative",
+        "explain": "<b>D. vacancy</b> (vị trí còn trống) đi với giới từ \"for + tên vị trí\".<br>Dịch nghĩa: Vẫn còn một vị trí trống cho nhân viên chăm sóc khách hàng tại tiệm sửa xe."
+      },
+      {
+        "id": 65,
+        "origId": "d2_29",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Recent recruits will undergo ___ training to acquaint themselves with company procedures.",
+        "options": {
+          "A": "well-paid",
+          "B": "rewarding",
+          "C": "on-the-job",
+          "D": "challenging"
+        },
+        "answer": "C",
+        "hint": "Nhân viên mới được \"đào tạo tại chỗ\" để làm quen với quy trình công ty.",
+        "clue": "undergo ___ training",
+        "explain": "<b>C. on-the-job</b> (đào tạo trực tiếp tại nơi làm việc) đi với \"training\".<br>Dịch nghĩa: Các nhân viên mới tuyển sẽ trải qua quá trình đào tạo tại chỗ để làm quen với quy trình của công ty."
+      },
+      {
+        "id": 66,
+        "origId": "d2_30",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Due to the increased demand, employees had to work ___ to meet the deadlines.",
+        "options": {
+          "A": "qualification",
+          "B": "vacancy",
+          "C": "overtime",
+          "D": "shift"
+        },
+        "answer": "C",
+        "hint": "Cụm động từ: \"work overtime\" (làm tăng ca / ngoài giờ).",
+        "clue": "work ___ (làm thêm giờ)",
+        "explain": "<b>C. overtime</b> đóng vai trò trạng từ sau \"work\" (work overtime = làm thêm giờ).<br>Dịch nghĩa: Do nhu cầu tăng cao, nhân viên phải làm thêm giờ để kịp tiến độ."
+      },
+      {
+        "id": 67,
+        "origId": "d2_31",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Doctors have to assume ___ for human life.",
+        "options": {
+          "A": "responsible",
+          "B": "responsibly",
+          "C": "responsibility",
+          "D": "responses"
+        },
+        "answer": "C",
+        "hint": "Sau động từ \"assume\" (đảm nhận/gánh vác) cần một danh từ.",
+        "clue": "assume ___ for (sau ngoại động từ cần danh từ)",
+        "explain": "Cụm cố định: <b>assume responsibility for</b> (gánh vác trách nhiệm đối với).<br>Dịch nghĩa: Các bác sĩ phải gánh vác trách nhiệm đối với sinh mạng con người."
+      },
+      {
+        "id": 68,
+        "origId": "d2_32",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Voluntary work is often ___, but it equips you with essential life skills.",
+        "options": {
+          "A": "adaptable",
+          "B": "patient",
+          "C": "unpaid",
+          "D": "well-paid"
+        },
+        "answer": "C",
+        "hint": "Công việc tình nguyện thường \"không được trả lương\", nhưng trang bị kỹ năng sống.",
+        "clue": "Voluntary work (tình nguyện → không lương)",
+        "explain": "<b>C. unpaid</b> (không được trả lương) phù hợp bản chất công việc tình nguyện và vế tương phản \"but\".<br>Dịch nghĩa: Công việc tình nguyện thường không được trả lương, nhưng nó trang bị cho bạn những kỹ năng sống thiết yếu."
+      },
+      {
+        "id": 69,
+        "origId": "d2_33",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Mr. Viet is a ___ employee; he always tries to finish his tasks before deadlines.",
+        "options": {
+          "A": "reliable",
+          "B": "demanding",
+          "C": "repetitive",
+          "D": "stressful"
+        },
+        "answer": "A",
+        "hint": "Luôn hoàn thành nhiệm vụ trước hạn → là nhân viên \"đáng tin cậy\".",
+        "clue": "always tries to finish his tasks before deadlines",
+        "explain": "<b>A. reliable</b> (đáng tin cậy) được giải thích bởi vế sau \"luôn cố gắng hoàn thành việc trước hạn\".<br>Dịch nghĩa: Ông Việt là một nhân viên đáng tin cậy; ông ấy luôn cố gắng hoàn thành công việc trước thời hạn."
+      },
+      {
+        "id": 70,
+        "origId": "d2_34",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "The agency will let you know if they have any suitable ___.",
+        "options": {
+          "A": "redundancies",
+          "B": "vacancies",
+          "C": "abilities",
+          "D": "capabilities"
+        },
+        "answer": "B",
+        "hint": "Công ty môi giới việc làm sẽ báo nếu có \"vị trí trống\" phù hợp.",
+        "clue": "any suitable ___ (vị trí tuyển dụng phù hợp)",
+        "explain": "<b>B. vacancies</b> (các vị trí việc làm còn trống) hợp ngữ cảnh tìm việc qua trung tâm.<br>Dịch nghĩa: Công ty tuyển dụng sẽ báo cho bạn biết nếu họ có vị trí trống phù hợp."
+      },
+      {
+        "id": 71,
+        "origId": "d2_35",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "One condition of this job is that you must be ___ to work at weekends.",
+        "options": {
+          "A": "available",
+          "B": "capable",
+          "C": "acceptable",
+          "D": "accessible"
+        },
+        "answer": "A",
+        "hint": "Tính từ diễn tả việc bạn có thể thu xếp thời gian để đi làm vào cuối tuần.",
+        "clue": "be ___ to work at weekends (sẵn sàng / có mặt)",
+        "explain": "<b>A. available</b> (có thời gian rảnh / sẵn sàng để làm việc) đi với \"to V\".<br>Dịch nghĩa: Một điều kiện của công việc này là bạn phải sẵn sàng làm việc vào cuối tuần."
+      },
+      {
+        "id": 72,
+        "origId": "d2_36",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "With so much ___, I'm lucky to be in work.",
+        "options": {
+          "A": "employees",
+          "B": "employers",
+          "C": "employment",
+          "D": "unemployment"
+        },
+        "answer": "D",
+        "hint": "\"So much\" đi với danh từ không đếm được; may mắn có việc làm khi tình trạng ... đang nhiều.",
+        "clue": "lucky to be in work (tương phản với thất nghiệp)",
+        "explain": "<b>D. unemployment</b> (nạn thất nghiệp - danh từ không đếm được) đối lập với \"lucky to be in work\".<br>Dịch nghĩa: Với tình trạng thất nghiệp nhiều như hiện nay, tôi thấy may mắn khi có việc làm."
+      },
+      {
+        "id": 73,
+        "origId": "d2_37",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "___ you are proficient in Japanese, you will stand a better chance of getting the job.",
+        "options": {
+          "A": "However",
+          "B": "Although",
+          "C": "While",
+          "D": "Because"
+        },
+        "answer": "D",
+        "hint": "Mệnh đề đầu giải thích lý do giúp bạn có cơ hội trúng tuyển cao hơn.",
+        "clue": "nguyên nhân → kết quả (thành thạo tiếng Nhật → cơ hội cao hơn)",
+        "explain": "<b>D. Because</b> (Bởi vì) chỉ nguyên nhân hợp logic với kết quả ở vế sau.<br>Dịch nghĩa: Bởi vì bạn thành thạo tiếng Nhật nên bạn sẽ có cơ hội cao hơn để nhận được công việc đó."
+      },
+      {
+        "id": 74,
+        "origId": "d2_38",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "My brother pursued higher education ___ he could get a better job.",
+        "options": {
+          "A": "not only",
+          "B": "so that",
+          "C": "either",
+          "D": "even though"
+        },
+        "answer": "B",
+        "hint": "Theo đuổi bậc học cao hơn \"để mà\" có thể kiếm được công việc tốt hơn.",
+        "clue": "___ he could get a better job (mệnh đề chỉ mục đích)",
+        "explain": "<b>B. so that + S + could/can + V</b> diễn tả mục đích (để mà).<br>Dịch nghĩa: Anh trai tôi theo đuổi giáo dục bậc đại học để có thể tìm được một công việc tốt hơn."
+      },
+      {
+        "id": 75,
+        "origId": "d2_39",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "___ he always did well on his English tests, his parents were not surprised that he got a B level.",
+        "options": {
+          "A": "When",
+          "B": "Since",
+          "C": "Because of",
+          "D": "Although"
+        },
+        "answer": "B",
+        "hint": "Sau chỗ trống là một mệnh đề (he always did well) nêu nguyên nhân.",
+        "clue": "___ + S + V (nguyên nhân: Vì luôn làm tốt → không ngạc nhiên)",
+        "explain": "<b>B. Since</b> (= Because + mệnh đề: Bởi vì) hợp nghĩa; loại C. Because of vì sau nó phải là cụm danh từ/V-ing.<br>Dịch nghĩa: Vì cậu ấy luôn làm tốt các bài kiểm tra tiếng Anh nên bố mẹ không ngạc nhiên khi cậu ấy đạt trình độ B."
+      },
+      {
+        "id": 76,
+        "origId": "d2_40",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "He doesn't understand ___ he doesn't speak French very well.",
+        "options": {
+          "A": "whenever",
+          "B": "so that",
+          "C": "because",
+          "D": "before"
+        },
+        "answer": "C",
+        "hint": "Giải thích lý do vì sao anh ấy không hiểu.",
+        "clue": "doesn't understand ← ___ doesn't speak French",
+        "explain": "<b>C. because</b> (bởi vì) nối mệnh đề chỉ nguyên nhân.<br>Dịch nghĩa: Anh ấy không hiểu bởi vì anh ấy nói tiếng Pháp không giỏi lắm."
+      },
+      {
+        "id": 77,
+        "origId": "d2_41",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "She is looking for a new job ___ she is tired of doing a routine job day after day.",
+        "options": {
+          "A": "since",
+          "B": "as",
+          "C": "because",
+          "D": "all are correct"
+        },
+        "answer": "D",
+        "hint": "Cả \"since\", \"as\" và \"because\" đều mang nghĩa \"bởi vì\" khi đứng đầu mệnh đề nguyên nhân.",
+        "clue": "since = as = because + S + V",
+        "explain": "<b>D. all are correct</b> vì cả <b>since, as, because</b> đều đồng nghĩa \"bởi vì\" và đều theo sau bởi mệnh đề.<br>Dịch nghĩa: Cô ấy đang tìm việc mới vì đã chán ngấy việc làm công việc lặp đi lặp lại ngày này qua ngày khác."
+      },
+      {
+        "id": 78,
+        "origId": "d2_42",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "I haven't seen Tom ___ he gave me this book.",
+        "options": {
+          "A": "since",
+          "B": "for",
+          "C": "until",
+          "D": "before"
+        },
+        "answer": "A",
+        "hint": "Trước là thì Hiện tại hoàn thành, sau là mệnh đề Quá khứ đơn → liên từ gì?",
+        "clue": "HTHT (haven't seen) + ___ + QKĐ (gave)",
+        "explain": "Cấu trúc kinh điển: <b>S + HTHT + since + S + QKĐ</b> (kể từ khi...).<br>Dịch nghĩa: Tôi đã không gặp Tom kể từ khi cậu ấy đưa cho tôi cuốn sách này."
+      },
+      {
+        "id": 79,
+        "origId": "d2_43",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "___ he has a headache, he has to take an aspirin.",
+        "options": {
+          "A": "How",
+          "B": "Because",
+          "C": "Where",
+          "D": "Although"
+        },
+        "answer": "B",
+        "hint": "Vì bị đau đầu nên anh ấy phải uống thuốc aspirin.",
+        "clue": "nguyên nhân (đau đầu) → phải uống thuốc",
+        "explain": "<b>B. Because</b> (Bởi vì) nối nguyên nhân và kết quả hợp lý.<br>Dịch nghĩa: Bởi vì anh ấy bị đau đầu nên phải uống một viên aspirin."
+      },
+      {
+        "id": 80,
+        "origId": "d2_44",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "The flight had to be delayed ___ the bad weather.",
+        "options": {
+          "A": "because",
+          "B": "due to",
+          "C": "because of",
+          "D": "B and C are correct"
+        },
+        "answer": "D",
+        "hint": "\"the bad weather\" là một cụm danh từ, không phải mệnh đề.",
+        "clue": "___ the bad weather (cụm danh từ)",
+        "explain": "Cả <b>due to</b> và <b>because of</b> đều cộng với cụm danh từ (\"the bad weather\"), nên chọn <b>D. B and C are correct</b>.<br>Dịch nghĩa: Chuyến bay đã phải hoãn lại vì thời tiết xấu."
+      },
+      {
+        "id": 81,
+        "origId": "d2_45",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "I couldn't unlock it ___ I had the wrong key.",
+        "options": {
+          "A": "because",
+          "B": "so that",
+          "C": "though",
+          "D": "so"
+        },
+        "answer": "A",
+        "hint": "Không mở khóa được \"vì\" cầm nhầm chìa.",
+        "clue": "couldn't unlock ← ___ had the wrong key",
+        "explain": "<b>A. because</b> (bởi vì) giải thích nguyên nhân cho vế trước.<br>Dịch nghĩa: Tôi không thể mở khóa được bởi vì tôi cầm nhầm chìa khóa."
+      },
+      {
+        "id": 82,
+        "origId": "d2_46",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "He hasn't written to us ___ he left.",
+        "options": {
+          "A": "as long as",
+          "B": "since",
+          "C": "by the time",
+          "D": "as soon as"
+        },
+        "answer": "B",
+        "hint": "Hiện tại hoàn thành + ___ + Quá khứ đơn.",
+        "clue": "HTHT (hasn't written) + ___ + QKĐ (left)",
+        "explain": "Công thức: <b>HTHT + since + QKĐ</b> (kể từ khi anh ấy rời đi).<br>Dịch nghĩa: Anh ấy đã không viết thư cho chúng tôi kể từ khi rời đi."
+      },
+      {
+        "id": 83,
+        "origId": "d2_47",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "You will have to pay higher insurance ___ you buy a sports car.",
+        "options": {
+          "A": "if",
+          "B": "although",
+          "C": "so that",
+          "D": "before"
+        },
+        "answer": "A",
+        "hint": "Câu điều kiện loại 1: \"Nếu\" bạn mua xe thể thao, bạn sẽ phải trả bảo hiểm cao hơn.",
+        "clue": "will have to (tương lai) ___ you buy (hiện tại đơn)",
+        "explain": "<b>A. if</b> (nếu) dùng trong câu điều kiện loại 1 (If + HTĐ, S + will + V).<br>Dịch nghĩa: Bạn sẽ phải trả mức bảo hiểm cao hơn nếu bạn mua một chiếc xe thể thao."
+      },
+      {
+        "id": 84,
+        "origId": "d2_48",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Traffic in the ___ is a nightmare for commuters.",
+        "options": {
+          "A": "resident",
+          "B": "rush hour",
+          "C": "urbanisation",
+          "D": "concern"
+        },
+        "answer": "B",
+        "hint": "Giao thông vào \"giờ cao điểm\" là cơn ác mộng với người đi làm.",
+        "clue": "in the ___ (giờ cao điểm)",
+        "explain": "<b>B. rush hour</b> (giờ cao điểm) đi với \"in the rush hour\".<br>Dịch nghĩa: Giao thông vào giờ cao điểm là cơn ác mộng đối với người đi làm hàng ngày."
+      },
+      {
+        "id": 85,
+        "origId": "d2_49",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "Steve Jobs ___ the first iPhone in 2007.",
+        "options": {
+          "A": "has developed",
+          "B": "developed",
+          "C": "develops",
+          "D": "was developing"
+        },
+        "answer": "B",
+        "hint": "\"in 2007\" là dấu hiệu rõ ràng của thì Quá khứ đơn.",
+        "clue": "in 2007 (mốc thời gian quá khứ xác định)",
+        "explain": "Có mốc thời gian xác định trong quá khứ <b>\"in 2007\"</b> → chia <b>Quá khứ đơn (developed)</b>.<br>Dịch nghĩa: Steve Jobs đã phát triển chiếc iPhone đầu tiên vào năm 2007."
+      },
+      {
+        "id": 86,
+        "origId": "d2_50",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "She has ___ designing a new website for the company.",
+        "options": {
+          "A": "just finished",
+          "B": "just finishes",
+          "C": "finished just",
+          "D": "has just finish"
+        },
+        "answer": "A",
+        "hint": "Trạng từ \"just\" đứng giữa trợ động từ \"has\" và phân từ 2 \"finished\".",
+        "clue": "has + just + V3/ed",
+        "explain": "Thì Hiện tại hoàn thành với \"just\": <b>S + has + just + V3/ed</b> (just finished).<br>Dịch nghĩa: Cô ấy vừa mới thiết kế xong một trang web mới cho công ty."
+      },
+      {
+        "id": 87,
+        "origId": "d2_51",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "I ___ programming languages since I was at secondary school.",
+        "options": {
+          "A": "learned",
+          "B": "learn",
+          "C": "have learning",
+          "D": "have learned"
+        },
+        "answer": "D",
+        "hint": "Có \"since + mệnh đề quá khứ\" nên động từ chính chia Hiện tại hoàn thành.",
+        "clue": "since + I was (QKĐ) → vế chính chia HTHT",
+        "explain": "Dấu hiệu <b>since + QKĐ</b> → mệnh đề chính chia <b>Hiện tại hoàn thành (have learned)</b>.<br>Dịch nghĩa: Tôi đã học các ngôn ngữ lập trình kể từ khi còn học cấp hai."
+      },
+      {
+        "id": 88,
+        "origId": "d2_52",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "At 8 p.m. yesterday, he ___ code for a new software feature.",
+        "options": {
+          "A": "writes",
+          "B": "is writing",
+          "C": "wrote",
+          "D": "was writing"
+        },
+        "answer": "D",
+        "hint": "Có giờ giấc cụ thể kèm mốc quá khứ → Quá khứ tiếp diễn.",
+        "clue": "At 8 p.m. yesterday (giờ cụ thể trong quá khứ)",
+        "explain": "Dấu hiệu <b>At 8 p.m. yesterday</b> (thời điểm xác định trong quá khứ) → chia <b>Quá khứ tiếp diễn (was writing)</b>.<br>Dịch nghĩa: Vào lúc 8 giờ tối qua, anh ấy đang viết mã cho một tính năng phần mềm mới."
+      },
+      {
+        "id": 89,
+        "origId": "d2_53",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "___ any technology conferences recently?",
+        "options": {
+          "A": "Did you attend",
+          "B": "Have you attending",
+          "C": "Have you attended",
+          "D": "Are you attending"
+        },
+        "answer": "C",
+        "hint": "Trạng từ \"recently\" (gần đây) dùng với thì Hiện tại hoàn thành.",
+        "clue": "recently (gần đây → dấu hiệu HTHT)",
+        "explain": "Dấu hiệu <b>recently</b> + câu hỏi → <b>Have you attended</b> (Hiện tại hoàn thành).<br>Dịch nghĩa: Gần đây bạn có tham dự hội nghị công nghệ nào không?"
+      },
+      {
+        "id": 90,
+        "origId": "d2_54",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "When I called, they ___ the latest breakthrough in robotics.",
+        "options": {
+          "A": "discuss",
+          "B": "were discussing",
+          "C": "has discussed",
+          "D": "had discussed"
+        },
+        "answer": "B",
+        "hint": "Khi tôi gọi điện đến (hành động ngắn xen vào), họ \"đang thảo luận\" (hành động kéo dài).",
+        "clue": "When I called (QKĐ) → hành động đang diễn ra (QKTD)",
+        "explain": "Hành động đang diễn ra tại thời điểm quá khứ khi có việc khác xen vào → <b>Quá khứ tiếp diễn (were discussing)</b>.<br>Dịch nghĩa: Khi tôi gọi, họ đang thảo luận về bước đột phá mới nhất trong ngành robot."
+      },
+      {
+        "id": 91,
+        "origId": "d2_55",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "He ___ his computer to the latest operating system lately.",
+        "options": {
+          "A": "upgrades",
+          "B": "did upgrade",
+          "C": "has upgraded",
+          "D": "is upgrading"
+        },
+        "answer": "C",
+        "hint": "\"lately\" = \"recently\" (gần đây), là dấu hiệu nhận biết của thì Hiện tại hoàn thành.",
+        "clue": "lately (gần đây → HTHT)",
+        "explain": "Dấu hiệu <b>lately</b> → chia thì <b>Hiện tại hoàn thành (has upgraded)</b>.<br>Dịch nghĩa: Gần đây anh ấy đã nâng cấp máy tính của mình lên hệ điều hành mới nhất."
+      },
+      {
+        "id": 92,
+        "origId": "d2_56",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "They ___ a tech conference in Silicon Valley last year.",
+        "options": {
+          "A": "attend",
+          "B": "has attended",
+          "C": "attended",
+          "D": "are attending"
+        },
+        "answer": "C",
+        "hint": "Có trạng ngữ chỉ thời gian đã chấm dứt \"last year\".",
+        "clue": "last year (năm ngoái → QKĐ)",
+        "explain": "Dấu hiệu <b>last year</b> → chia thì <b>Quá khứ đơn (attended)</b>.<br>Dịch nghĩa: Họ đã tham dự một hội nghị công nghệ ở Thung lũng Silicon vào năm ngoái."
+      },
+      {
+        "id": 93,
+        "origId": "d2_57",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "If you are interested in the job, please write your ___ letter and send it to me.",
+        "options": {
+          "A": "application",
+          "B": "apply",
+          "C": "applicant",
+          "D": "review"
+        },
+        "answer": "A",
+        "hint": "Cụm danh từ ghép \"application letter\" (đơn xin việc).",
+        "clue": "___ letter (application letter = thư xin việc)",
+        "explain": "<b>A. application</b> kết hợp với \"letter\" thành <b>application letter</b> (thư xin việc).<br>Dịch nghĩa: Nếu bạn quan tâm đến công việc, vui lòng viết đơn xin việc và gửi cho tôi."
+      },
+      {
+        "id": 94,
+        "origId": "d2_58",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "My father is a factory worker and he always works in ___.",
+        "options": {
+          "A": "plans",
+          "B": "shifts",
+          "C": "systems",
+          "D": "demands"
+        },
+        "answer": "B",
+        "hint": "Công nhân nhà máy thường làm việc theo từng ca (sáng/chiều/đêm).",
+        "clue": "works in ___ (work in shifts = làm theo ca)",
+        "explain": "Cụm cố định: <b>work in shifts</b> (làm việc theo ca).<br>Dịch nghĩa: Bố tôi là công nhân nhà máy và ông luôn làm việc theo ca."
+      },
+      {
+        "id": 95,
+        "origId": "d2_59",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "My sister spent her summer holiday ___ tables in the local restaurant.",
+        "options": {
+          "A": "working",
+          "B": "employing",
+          "C": "waiting for",
+          "D": "waiting on"
+        },
+        "answer": "D",
+        "hint": "Phân biệt \"wait for\" (chờ đợi) với cụm động từ chỉ việc phục vụ bàn nhà hàng.",
+        "clue": "___ tables in the local restaurant (phục vụ bàn)",
+        "explain": "Cụm động từ: <b>wait on tables</b> (phục vụ bàn ăn tại nhà hàng).<br>Dịch nghĩa: Chị gái tôi đã dành kỳ nghỉ hè để làm phục vụ bàn ở nhà hàng địa phương."
+      },
+      {
+        "id": 96,
+        "origId": "d2_60",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "The job is not well-paid, ___ it will give you the opportunity to learn about the food industry.",
+        "options": {
+          "A": "nor",
+          "B": "or",
+          "C": "but",
+          "D": "and"
+        },
+        "answer": "C",
+        "hint": "Lương không cao, \"nhưng\" mang lại cơ hội học hỏi quý giá.",
+        "clue": "not well-paid ↔ give you the opportunity (tương phản)",
+        "explain": "<b>C. but</b> (nhưng) nối hai vế đối lập về mặt ý nghĩa.<br>Dịch nghĩa: Công việc không được trả lương cao, nhưng nó sẽ cho bạn cơ hội tìm hiểu về ngành thực phẩm."
+      },
+      {
+        "id": 97,
+        "origId": "d2_61",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp & Từ vựng",
+        "question": "She decided to learn English ___ she will have a better chance of finding a job with a multinational company.",
+        "options": {
+          "A": "although",
+          "B": "so that",
+          "C": "if",
+          "D": "while"
+        },
+        "answer": "B",
+        "hint": "Học tiếng Anh \"để mà\" có cơ hội tìm việc tốt hơn.",
+        "clue": "learn English → ___ she will have a better chance (mục đích)",
+        "explain": "<b>B. so that + S + will/can + V</b> diễn tả mục đích của hành động học tiếng Anh.<br>Dịch nghĩa: Cô ấy quyết định học tiếng Anh để có cơ hội tốt hơn tìm được việc làm tại một công ty đa quốc gia."
+      },
+      {
+        "id": 98,
+        "origId": "d2_62",
+        "type": "tn",
+        "passage": "Đề 2 • Giao tiếp",
+        "question": "Lan: \"I'm sorry to have to say this, but your music is too loud at night.\"\nMai: \"___ . I'll turn it down.\"",
+        "options": {
+          "A": "That's a good idea.",
+          "B": "I'm so sorry.",
+          "C": "Never mind.",
+          "D": "That's impossible."
+        },
+        "answer": "B",
+        "hint": "Khi có người phàn nàn và mình nhận lỗi (\"I'll turn it down\"), ta nói lời xin lỗi.",
+        "clue": "Lan phàn nàn nhạc to → Mai nhận lỗi và vặn nhỏ",
+        "explain": "<b>B. I'm so sorry.</b> (Mình rất xin lỗi) phù hợp khi Mai tiếp nhận lời phàn nàn và hứa vặn nhỏ nhạc.<br>Dịch nghĩa: Lan: \"Mình rất tiếc phải nói điều này, nhưng nhạc của bạn ban đêm mở to quá.\" — Mai: \"Mình rất xin lỗi. Mình sẽ vặn nhỏ xuống ngay.\""
+      },
+      {
+        "id": 99,
+        "origId": "d2_63",
+        "type": "tn",
+        "passage": "Đề 2 • Giao tiếp",
+        "question": "Nam: \"Excuse me, I want to complain about the bus service. The buses are always late.\"\nDriver: \"___ . I'll report this problem to the manager.\"",
+        "options": {
+          "A": "I'm sorry to hear that.",
+          "B": "You're welcome.",
+          "C": "That's very kind of you.",
+          "D": "I don't think so."
+        },
+        "answer": "A",
+        "hint": "Cách đáp lại lịch sự khi hành khách phàn nàn dịch vụ.",
+        "clue": "complain about the bus service → I'll report this",
+        "explain": "<b>A. I'm sorry to hear that.</b> (Tôi rất tiếc khi nghe điều đó) là mẫu câu chuẩn khi tiếp nhận phàn nàn.<br>Dịch nghĩa: Nam: \"Xin lỗi, tôi muốn phàn nàn về dịch vụ xe buýt. Xe lúc nào cũng trễ.\" — Tài xế: \"Tôi rất tiếc khi nghe điều đó. Tôi sẽ báo vấn đề này lên quản lý.\""
+      },
+      {
+        "id": 100,
+        "origId": "d2_64",
+        "type": "tn",
+        "passage": "Đề 2 • Giao tiếp",
+        "question": "A: \"I want to complain about the poor living conditions in this building.\"\nB: \"___ . We will try to solve the problem as soon as possible.\"",
+        "options": {
+          "A": "I'm sorry to hear that",
+          "B": "That's very funny",
+          "C": "Don't mention it",
+          "D": "I'm glad you like it"
+        },
+        "answer": "A",
+        "hint": "Thể hiện sự thông cảm trước lời phàn nàn về điều kiện sống kém.",
+        "clue": "complain about the poor living conditions",
+        "explain": "<b>A. I'm sorry to hear that</b> phù hợp khi tiếp nhận khiếu nại và hứa giải quyết sớm.<br>Dịch nghĩa: A: \"Tôi muốn phàn nàn về điều kiện sinh hoạt tồi tệ ở tòa nhà này.\" — B: \"Tôi rất tiếc khi nghe vậy. Chúng tôi sẽ cố gắng giải quyết vấn đề sớm nhất có thể.\""
+      },
+      {
+        "id": 101,
+        "origId": "d2_65",
+        "type": "tn",
+        "passage": "Đề 2 • Giao tiếp",
+        "question": "Minh: \"I've got a job interview tomorrow, and I'm really nervous about it.\"\nNam: \"___ . You'll be fine.\"",
+        "options": {
+          "A": "Stop talking about it.",
+          "B": "Don't worry.",
+          "C": "That's a pity.",
+          "D": "I don't believe you."
+        },
+        "answer": "B",
+        "hint": "Bạn đang lo lắng trước buổi phỏng vấn → lời động viên trấn an.",
+        "clue": "really nervous → You'll be fine",
+        "explain": "<b>B. Don't worry.</b> (Đừng lo lắng) nối tự nhiên với câu an ủi \"You'll be fine.\"<br>Dịch nghĩa: Minh: \"Mai mình có buổi phỏng vấn xin việc và mình lo lắng lắm.\" — Nam: \"Đừng lo lắng. Bạn sẽ ổn thôi.\""
+      },
+      {
+        "id": 102,
+        "origId": "d2_66",
+        "type": "tn",
+        "passage": "Đề 2 • Giao tiếp",
+        "question": "A: \"I'm really nervous about my first day at work.\"\nB: \"___ . Everyone feels nervous at first.\"",
+        "options": {
+          "A": "That's understandable.",
+          "B": "You are wrong.",
+          "C": "Never mind.",
+          "D": "That's impossible."
+        },
+        "answer": "A",
+        "hint": "Đồng cảm rằng việc hồi hộp trong ngày đầu đi làm là điều hoàn toàn dễ hiểu.",
+        "clue": "nervous about my first day → Everyone feels nervous at first",
+        "explain": "<b>A. That's understandable.</b> (Điều đó dễ hiểu thôi) khớp với vế sau \"Ban đầu ai cũng thấy hồi hộp cả.\"<br>Dịch nghĩa: A: \"Mình thực sự hồi hộp về ngày đầu tiên đi làm.\" — B: \"Điều đó hoàn toàn dễ hiểu mà. Lúc đầu ai cũng hồi hộp cả.\""
+      },
+      {
+        "id": 103,
+        "origId": "d2_67",
+        "type": "tn",
+        "passage": "Đề 2 • Giao tiếp",
+        "question": "A: \"What if I can't answer the interviewer's questions?\"\nB: \"___ . Just be honest and stay calm.\"",
+        "options": {
+          "A": "You should cancel the interview.",
+          "B": "Don't worry too much.",
+          "C": "I don't know you.",
+          "D": "That's not my problem."
+        },
+        "answer": "B",
+        "hint": "Lời khuyên nhẹ nhàng để người kia bớt lo lắng quá mức.",
+        "clue": "Just be honest and stay calm (lời khuyên trấn an)",
+        "explain": "<b>B. Don't worry too much.</b> (Đừng lo lắng quá mức) phù hợp với lời khuyên \"Cứ thành thật và giữ bình tĩnh.\"<br>Dịch nghĩa: A: \"Lỡ như mình không trả lời được câu hỏi của người phỏng vấn thì sao?\" — B: \"Đừng quá lo lắng. Cứ thành thật và giữ bình tĩnh nhé.\""
+      },
+      {
+        "id": 104,
+        "origId": "d2_68",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp (So sánh)",
+        "question": "Today is ___ than yesterday.",
+        "options": {
+          "A": "warmer",
+          "B": "warm",
+          "C": "warmest",
+          "D": "the warmest"
+        },
+        "answer": "A",
+        "hint": "Có từ \"than\" và tính từ ngắn \"warm\".",
+        "clue": "___ than (so sánh hơn tính từ ngắn)",
+        "explain": "Có <b>than</b> nên dùng so sánh hơn của tính từ ngắn \"warm\" là <b>warmer</b>.<br>Dịch nghĩa: Hôm nay ấm áp hơn hôm qua."
+      },
+      {
+        "id": 105,
+        "origId": "d2_69",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp (So sánh)",
+        "question": "Mount Everest is ___ mountain in the world.",
+        "options": {
+          "A": "the highest",
+          "B": "higher",
+          "C": "high",
+          "D": "highest"
+        },
+        "answer": "A",
+        "hint": "So sánh nhất luôn cần có \"the\" đứng trước tính từ dạng \"-est\".",
+        "clue": "in the world (so sánh nhất có \"the\")",
+        "explain": "Cụm phạm vi <b>\"in the world\"</b> dùng so sánh nhất: <b>the + adj-est (the highest)</b>.<br>Dịch nghĩa: Đỉnh Everest là ngọn núi cao nhất thế giới."
+      },
+      {
+        "id": 106,
+        "origId": "d2_70",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp (So sánh)",
+        "question": "The days are getting ___ and ___.",
+        "options": {
+          "A": "longer / longer",
+          "B": "long / long",
+          "C": "longest / longest",
+          "D": "more long / more long"
+        },
+        "answer": "A",
+        "hint": "So sánh kép tăng tiến với tính từ ngắn \"long\": adj-er and adj-er.",
+        "clue": "getting ___ and ___ (so sánh kép tính từ ngắn)",
+        "explain": "Công thức tính từ ngắn: <b>adj-er and adj-er</b> → <b>longer and longer</b> (ngày càng dài hơn).<br>Dịch nghĩa: Ngày đang ngày càng dài ra."
+      },
+      {
+        "id": 107,
+        "origId": "d2_71",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp (So sánh)",
+        "question": "The traffic is getting ___ and ___.",
+        "options": {
+          "A": "worse / worse",
+          "B": "bad / bad",
+          "C": "worst / worst",
+          "D": "more bad / more bad"
+        },
+        "answer": "A",
+        "hint": "Dạng so sánh hơn bất quy tắc của \"bad\" là \"worse\".",
+        "clue": "getting ___ and ___ (bất quy tắc: bad → worse)",
+        "explain": "Tính từ bất quy tắc <b>bad → worse</b>, dùng trong so sánh kép là <b>worse and worse</b> (ngày càng tệ hơn).<br>Dịch nghĩa: Giao thông đang ngày càng trở nên tồi tệ hơn."
+      },
+      {
+        "id": 108,
+        "origId": "d2_72",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp (So sánh)",
+        "question": "This village is ___ than it was ten years ago.",
+        "options": {
+          "A": "more beautiful",
+          "B": "beautiful",
+          "C": "most beautiful",
+          "D": "as beautiful"
+        },
+        "answer": "A",
+        "hint": "\"beautiful\" là tính từ dài (3 âm tiết) đi với \"than\".",
+        "clue": "___ than (so sánh hơn tính từ dài)",
+        "explain": "Có <b>than</b> + tính từ dài \"beautiful\" → <b>more beautiful</b>.<br>Dịch nghĩa: Ngôi làng này đẹp hơn so với mười năm trước."
+      },
+      {
+        "id": 109,
+        "origId": "d2_73",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp (So sánh)",
+        "question": "Tom is ___ strong as his older brother.",
+        "options": {
+          "A": "as",
+          "B": "so",
+          "C": "more",
+          "D": "most"
+        },
+        "answer": "A",
+        "hint": "Cấu trúc so sánh bằng trong câu khẳng định: as + adj + as.",
+        "clue": "___ strong as (so sánh bằng khẳng định)",
+        "explain": "Câu khẳng định dùng <b>as + adj + as</b> (Tom khỏe bằng anh trai cậu ấy).<br>Dịch nghĩa: Tom khỏe ngang bằng anh trai của cậu ấy."
+      },
+      {
+        "id": 110,
+        "origId": "d2_74",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp (Thì)",
+        "question": "My sister ___ English for five years.",
+        "options": {
+          "A": "has studied",
+          "B": "studied",
+          "C": "studies",
+          "D": "is studying"
+        },
+        "answer": "A",
+        "hint": "Cụm \"for + khoảng thời gian\" là dấu hiệu điển hình của thì Hiện tại hoàn thành.",
+        "clue": "for five years (khoảng thời gian → HTHT)",
+        "explain": "Dấu hiệu <b>for five years</b> → chia thì <b>Hiện tại hoàn thành (has studied)</b>.<br>Dịch nghĩa: Chị gái tôi đã học tiếng Anh được năm năm rồi."
+      },
+      {
+        "id": 111,
+        "origId": "d2_75",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp (So sánh)",
+        "question": "A train is usually ___ than a bus.",
+        "options": {
+          "A": "faster",
+          "B": "fast",
+          "C": "fastest",
+          "D": "as fast"
+        },
+        "answer": "A",
+        "hint": "Tính từ ngắn \"fast\" + \"than\" → thêm đuôi \"-er\".",
+        "clue": "___ than (so sánh hơn tính từ ngắn)",
+        "explain": "Có <b>than</b> nên dùng so sánh hơn: <b>faster</b>.<br>Dịch nghĩa: Tàu hỏa thường nhanh hơn xe buýt."
+      },
+      {
+        "id": 112,
+        "origId": "d2_76",
+        "type": "tn",
+        "passage": "Đề 2 • Ngữ pháp (So sánh)",
+        "question": "The river is getting ___ and ___.",
+        "options": {
+          "A": "dirtier / dirtier",
+          "B": "dirty / dirty",
+          "C": "dirtiest / dirtiest",
+          "D": "more dirty / more dirty"
+        },
+        "answer": "A",
+        "hint": "[[Mở rộng]] Tính từ 2 âm tiết tận cùng bằng \"-y\" khi so sánh hơn đổi \"y\" thành \"ier\".",
+        "clue": "getting ___ and ___ (dirty → dirtier)",
+        "explain": "Tính từ <b>dirty</b> đổi \"-y\" thành <b>-ier</b> khi so sánh hơn → <b>dirtier and dirtier</b>.<br>Dịch nghĩa: Dòng sông đang ngày càng bị bẩn hơn."
+      }
+    ]
+  }
+}

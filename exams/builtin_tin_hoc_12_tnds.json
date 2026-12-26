@@ -1,0 +1,1308 @@
+{
+  "id": "builtin_tin_hoc_12_tnds",
+  "grade": "Lớp 12",
+  "subject": "Tin học",
+  "folder": "Lớp 12 / Tin học",
+  "exam": {
+    "title": "Luyện đề Tin học 12 — Trắc nghiệm & Đúng/Sai (66 câu: 50 TN + 16 ĐS)",
+    "subject": "Tin học",
+    "questions": [
+      {
+        "id": 1,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 7 | Đề mẫu – NB]</b> Phần tử nào sau đây dùng để chứa toàn bộ nội dung hiển thị trực tiếp trên cửa sổ trình duyệt của một trang web?",
+        "options": {
+          "A": "`<head>`",
+          "B": "`<title>`",
+          "C": "`<body>`",
+          "D": "`<html>`"
+        },
+        "answer": "C",
+        "hint": "Nhớ cấu trúc cây của tài liệu HTML5: <!DOCTYPE html> → <html> → (<head> chứa <title>, <meta>; <body> chứa nội dung hiển thị).",
+        "clue": "Phân biệt thẻ đôi (có thẻ mở + đóng) và thẻ đơn (như <br>, <img>, <hr>, <meta>).",
+        "explain": "Thuộc <b>1. Bài 7: HTML và cấu trúc trang web</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 2,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 7 | Đề mẫu – TH]</b> Trong các thẻ HTML sau, cặp thẻ nào là thẻ đơn (không có thẻ đóng)?",
+        "options": {
+          "A": "`<p>` và `<h1>`",
+          "B": "`<br>` và `<img>`",
+          "C": "`<div>` và `<span>`",
+          "D": "`<a>` và `<li>`"
+        },
+        "answer": "B",
+        "hint": "Nhớ cấu trúc cây của tài liệu HTML5: <!DOCTYPE html> → <html> → (<head> chứa <title>, <meta>; <body> chứa nội dung hiển thị).",
+        "clue": "Phân biệt thẻ đôi (có thẻ mở + đóng) và thẻ đơn (như <br>, <img>, <hr>, <meta>).",
+        "explain": "Thuộc <b>1. Bài 7: HTML và cấu trúc trang web</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 3,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 7 | Mới – NB]</b> HTML là viết tắt của cụm từ tiếng Anh nào sau đây?",
+        "options": {
+          "A": "HyperText Markup Language",
+          "B": "HighText Machine Language",
+          "C": "Hyperlink and Text Markup Language",
+          "D": "Home Tool Markup Language"
+        },
+        "answer": "A",
+        "hint": "Nhớ cấu trúc cây của tài liệu HTML5: <!DOCTYPE html> → <html> → (<head> chứa <title>, <meta>; <body> chứa nội dung hiển thị).",
+        "clue": "Phân biệt thẻ đôi (có thẻ mở + đóng) và thẻ đơn (như <br>, <img>, <hr>, <meta>).",
+        "explain": "Thuộc <b>1. Bài 7: HTML và cấu trúc trang web</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 4,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 7 | Mới – NB]</b> Phần mở rộng tệp chuẩn của một tài liệu HTML là gì?",
+        "options": {
+          "A": "`.doc` hoặc `.docx`",
+          "B": "`.css` hoặc `.js`",
+          "C": "`.txt` hoặc `.rtf`",
+          "D": "`.html` hoặc `.htm`"
+        },
+        "answer": "D",
+        "hint": "Nhớ cấu trúc cây của tài liệu HTML5: <!DOCTYPE html> → <html> → (<head> chứa <title>, <meta>; <body> chứa nội dung hiển thị).",
+        "clue": "Phân biệt thẻ đôi (có thẻ mở + đóng) và thẻ đơn (như <br>, <img>, <hr>, <meta>).",
+        "explain": "Thuộc <b>1. Bài 7: HTML và cấu trúc trang web</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 5,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 7 | Mới – NB]</b> Trong cấu trúc cơ bản của trang web HTML5, dòng khai báo nào luôn được đặt ở vị trí đầu tiên để trình duyệt nhận biết phiên bản HTML5?",
+        "options": {
+          "A": "`<html>`",
+          "B": "`<!DOCTYPE html>`",
+          "C": "`<head>`",
+          "D": "`<meta charset=\"utf-8\">`"
+        },
+        "answer": "B",
+        "hint": "Nhớ cấu trúc cây của tài liệu HTML5: <!DOCTYPE html> → <html> → (<head> chứa <title>, <meta>; <body> chứa nội dung hiển thị).",
+        "clue": "Phân biệt thẻ đôi (có thẻ mở + đóng) và thẻ đơn (như <br>, <img>, <hr>, <meta>).",
+        "explain": "Thuộc <b>1. Bài 7: HTML và cấu trúc trang web</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 6,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 7 | Mới – TH]</b> Trong cấu trúc cây của một tài liệu HTML chuẩn, phần tử `<title>` là phần tử con trực tiếp của phần tử nào?",
+        "options": {
+          "A": "`<head>`",
+          "B": "`<body>`",
+          "C": "`<html>`",
+          "D": "`<meta>`"
+        },
+        "answer": "A",
+        "hint": "Nhớ cấu trúc cây của tài liệu HTML5: <!DOCTYPE html> → <html> → (<head> chứa <title>, <meta>; <body> chứa nội dung hiển thị).",
+        "clue": "Phân biệt thẻ đôi (có thẻ mở + đóng) và thẻ đơn (như <br>, <img>, <hr>, <meta>).",
+        "explain": "Thuộc <b>1. Bài 7: HTML và cấu trúc trang web</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 7,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 7 | Mới – TH]</b> Cho đoạn mã HTML sau: `<body><div><p>Xin chào</p></div></body>`. Nhận định nào sau đây đúng về mối quan hệ giữa các phần tử?",
+        "options": {
+          "A": "`<body>` là phần tử con của `<div>`.",
+          "B": "`<p>` là phần tử cha của `<div>`.",
+          "C": "`<p>` là phần tử con của `<div>`, và `<div>` là phần tử con của `<body>`.",
+          "D": "`<p>` và `<div>` là hai phần tử ngang hàng cùng cấp."
+        },
+        "answer": "C",
+        "hint": "Nhớ cấu trúc cây của tài liệu HTML5: <!DOCTYPE html> → <html> → (<head> chứa <title>, <meta>; <body> chứa nội dung hiển thị).",
+        "clue": "Phân biệt thẻ đôi (có thẻ mở + đóng) và thẻ đơn (như <br>, <img>, <hr>, <meta>).",
+        "explain": "Thuộc <b>1. Bài 7: HTML và cấu trúc trang web</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 8,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 7 | Mới – TH]</b> Trong các cặp thẻ HTML sau, cặp thẻ nào đều là thẻ đôi (có cả thẻ mở và thẻ đóng)?",
+        "options": {
+          "A": "`<br>` và `<hr>`",
+          "B": "`<img>` và `<meta>`",
+          "C": "`<hr>` và `<img>`",
+          "D": "`<html>` và `<head>`"
+        },
+        "answer": "D",
+        "hint": "Nhớ cấu trúc cây của tài liệu HTML5: <!DOCTYPE html> → <html> → (<head> chứa <title>, <meta>; <body> chứa nội dung hiển thị).",
+        "clue": "Phân biệt thẻ đôi (có thẻ mở + đóng) và thẻ đơn (như <br>, <img>, <hr>, <meta>).",
+        "explain": "Thuộc <b>1. Bài 7: HTML và cấu trúc trang web</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 9,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 8 | Đề mẫu – NB]</b> Để tạo tiêu đề mục có kích thước chữ lớn nhất và mức độ quan trọng cao nhất trong HTML, ta sử dụng thẻ nào?",
+        "options": {
+          "A": "`<h6>`",
+          "B": "`<h1>`",
+          "C": "`<head>`",
+          "D": "`<title>`"
+        },
+        "answer": "B",
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "Thuộc <b>2. Bài 8: Định dạng văn bản</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 10,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 8 | Đề mẫu – TH]</b> Để hiển thị công thức hóa học của nước là H₂O trên trang web, đoạn mã HTML nào sau đây viết đúng?",
+        "options": {
+          "A": "`H<sup>2</sup>O`",
+          "B": "`H<sub>2</sub>O`",
+          "C": "`H<small>2</small>O`",
+          "D": "`H<down>2</down>O`"
+        },
+        "answer": "B",
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "Thuộc <b>2. Bài 8: Định dạng văn bản</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 11,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 8 | Mới – NB]</b> Thẻ HTML nào được sử dụng để tạo một đoạn văn bản?",
+        "options": {
+          "A": "`<p>`",
+          "B": "`<br>`",
+          "C": "`<hr>`",
+          "D": "`<mark>`"
+        },
+        "answer": "A",
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "Thuộc <b>2. Bài 8: Định dạng văn bản</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 12,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 8 | Mới – NB]</b> Thẻ nào được dùng để tạo một đường kẻ ngang phân tách nội dung trên trang web?",
+        "options": {
+          "A": "`<br>`",
+          "B": "`<u>`",
+          "C": "`<hr>`",
+          "D": "`<p>`"
+        },
+        "answer": "C",
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "Thuộc <b>2. Bài 8: Định dạng văn bản</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 13,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 8 | Mới – NB]</b> Thẻ nào sau đây được dùng để đánh dấu, tô sáng (highlight) một đoạn văn bản?",
+        "options": {
+          "A": "`<strong>`",
+          "B": "`<em>`",
+          "C": "`<u>`",
+          "D": "`<mark>`"
+        },
+        "answer": "D",
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "Thuộc <b>2. Bài 8: Định dạng văn bản</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 14,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 8 | Mới – TH]</b> Để hiển thị biểu thức toán học x² + y² trên trang web, đoạn mã HTML nào sau đây viết đúng?",
+        "options": {
+          "A": "`x<sup>2</sup> + y<sup>2</sup>`",
+          "B": "`x<sub>2</sub> + y<sub>2</sub>`",
+          "C": "`x^2 + y^2`",
+          "D": "`x<up>2</up> + y<up>2</up>`"
+        },
+        "answer": "A",
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "Thuộc <b>2. Bài 8: Định dạng văn bản</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 15,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 8 | Mới – TH]</b> Đoạn mã HTML nào sau đây sử dụng thuộc tính `style` nội tuyến đúng cú pháp để đặt chữ màu xanh lá và cỡ chữ `20px` cho một đoạn văn?",
+        "options": {
+          "A": "`<p style=\"font-color: green; text-size: 20px;\">Nội dung</p>`",
+          "B": "`<p color=\"green\" font-size=\"20px\">Nội dung</p>`",
+          "C": "`<p style=\"color: green; font-size: 20px;\">Nội dung</p>`",
+          "D": "`<p style: color=green; font-size=20px;>Nội dung</p>`"
+        },
+        "answer": "C",
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "Thuộc <b>2. Bài 8: Định dạng văn bản</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 16,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 8 | Mới – TH]</b> Đoạn mã HTML nào sau đây mắc lỗi lồng thẻ sai quy tắc?",
+        "options": {
+          "A": "`<b><i>Tin học 12</i></b>`",
+          "B": "`<b><i>Tin học 12</b></i>`",
+          "C": "`<p><strong><em>Tin học 12</em></strong></p>`",
+          "D": "`<u><b>Tin học 12</b></u>`"
+        },
+        "answer": "B",
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "Thuộc <b>2. Bài 8: Định dạng văn bản</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 17,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 8 | Mới – TH]</b> Để đổi màu nền của một tiêu đề `<h2>` thành màu vàng và sử dụng phông chữ `Arial` bằng thuộc tính `style`, cách viết nào sau đây đúng?",
+        "options": {
+          "A": "`<h2 style=\"color: yellow; font-style: Arial;\">Tiêu đề</h2>`",
+          "B": "`<h2 style=\"bg-color: yellow; font: Arial;\">Tiêu đề</h2>`",
+          "C": "`<h2 style=\"background: Arial; font-family: yellow;\">Tiêu đề</h2>`",
+          "D": "`<h2 style=\"background-color: yellow; font-family: Arial;\">Tiêu đề</h2>`"
+        },
+        "answer": "D",
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "Thuộc <b>2. Bài 8: Định dạng văn bản</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 18,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 9 | Đề mẫu – NB]</b> Thẻ nào được dùng để khai báo một ô tiêu đề (chữ mặc định in đậm, căn giữa) trong bảng HTML?",
+        "options": {
+          "A": "`<tr>`",
+          "B": "`<td>`",
+          "C": "`<th>`",
+          "D": "`<caption>`"
+        },
+        "answer": "C",
+        "hint": "Danh sách: <ol> (có thứ tự), <ul> (không thứ tự), <dl> (mô tả: <dt> + <dd>), <li> (mục). Bảng: <table>, <tr> (hàng), <th> (ô tiêu đề), <td> (ô dữ liệu).",
+        "clue": "Gộp cột dùng colspan, gộp hàng dùng rowspan.",
+        "explain": "Thuộc <b>3. Bài 9: Tạo danh sách, bảng</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 19,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 9 | Mới – NB]</b> Cặp thẻ nào được sử dụng để tạo một danh sách có thứ tự trong HTML?",
+        "options": {
+          "A": "`<ul>...</ul>`",
+          "B": "`<ol>...</ol>`",
+          "C": "`<dl>...</dl>`",
+          "D": "`<li>...</li>`"
+        },
+        "answer": "B",
+        "hint": "Danh sách: <ol> (có thứ tự), <ul> (không thứ tự), <dl> (mô tả: <dt> + <dd>), <li> (mục). Bảng: <table>, <tr> (hàng), <th> (ô tiêu đề), <td> (ô dữ liệu).",
+        "clue": "Gộp cột dùng colspan, gộp hàng dùng rowspan.",
+        "explain": "Thuộc <b>3. Bài 9: Tạo danh sách, bảng</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 20,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 9 | Mới – NB]</b> Trong danh sách không có thứ tự `<ul>`, cặp thẻ nào dùng để khai báo từng mục của danh sách?",
+        "options": {
+          "A": "`<li>...</li>`",
+          "B": "`<dt>...</dt>`",
+          "C": "`<dd>...</dd>`",
+          "D": "`<tr>...</tr>`"
+        },
+        "answer": "A",
+        "hint": "Danh sách: <ol> (có thứ tự), <ul> (không thứ tự), <dl> (mô tả: <dt> + <dd>), <li> (mục). Bảng: <table>, <tr> (hàng), <th> (ô tiêu đề), <td> (ô dữ liệu).",
+        "clue": "Gộp cột dùng colspan, gộp hàng dùng rowspan.",
+        "explain": "Thuộc <b>3. Bài 9: Tạo danh sách, bảng</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 21,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 9 | Mới – NB]</b> Thẻ nào dùng để tạo một hàng mới bên trong thẻ `<table>`?",
+        "options": {
+          "A": "`<td>`",
+          "B": "`<th>`",
+          "C": "`<caption>`",
+          "D": "`<tr>`"
+        },
+        "answer": "D",
+        "hint": "Danh sách: <ol> (có thứ tự), <ul> (không thứ tự), <dl> (mô tả: <dt> + <dd>), <li> (mục). Bảng: <table>, <tr> (hàng), <th> (ô tiêu đề), <td> (ô dữ liệu).",
+        "clue": "Gộp cột dùng colspan, gộp hàng dùng rowspan.",
+        "explain": "Thuộc <b>3. Bài 9: Tạo danh sách, bảng</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 22,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 9 | Mới – NB]</b> Trong HTML, cặp thẻ nào được dùng để khai báo một danh sách mô tả (bao gồm thuật ngữ `<dt>` và nội dung mô tả `<dd>`)?",
+        "options": {
+          "A": "`<ol>...</ol>`",
+          "B": "`<ul>...</ul>`",
+          "C": "`<dl>...</dl>`",
+          "D": "`<table>...</table>`"
+        },
+        "answer": "C",
+        "hint": "Danh sách: <ol> (có thứ tự), <ul> (không thứ tự), <dl> (mô tả: <dt> + <dd>), <li> (mục). Bảng: <table>, <tr> (hàng), <th> (ô tiêu đề), <td> (ô dữ liệu).",
+        "clue": "Gộp cột dùng colspan, gộp hàng dùng rowspan.",
+        "explain": "Thuộc <b>3. Bài 9: Tạo danh sách, bảng</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 23,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 10 | Đề mẫu – NB]</b> Thuộc tính bắt buộc của thẻ `<a>` dùng để chỉ định địa chỉ đích của siêu liên kết là gì?",
+        "options": {
+          "A": "`src`",
+          "B": "`link`",
+          "C": "`href`",
+          "D": "`target`"
+        },
+        "answer": "C",
+        "hint": "Thẻ tạo siêu liên kết là <a> với thuộc tính bắt buộc href. Đường dẫn tuyệt đối có giao thức (https://), tương đối không có giao thức.",
+        "clue": "../ dùng để lùi 1 cấp thư mục cha; #id dùng cho liên kết neo trong cùng trang; target=\"_blank\" mở tab mới.",
+        "explain": "Thuộc <b>4. Bài 10: Tạo liên kết</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 24,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 10 | Đề mẫu – TH]</b> Tệp `index.html` nằm ở thư mục gốc, tệp `gioithieu.html` nằm trong thư mục con `pages`. Đường dẫn tương đối nào trong `index.html` liên kết đúng tới `gioithieu.html`?",
+        "options": {
+          "A": "`href=\"gioithieu.html\"`",
+          "B": "`href=\"pages/gioithieu.html\"`",
+          "C": "`href=\"../pages/gioithieu.html\"`",
+          "D": "`href=\"/gioithieu.html\"`"
+        },
+        "answer": "B",
+        "hint": "Thẻ tạo siêu liên kết là <a> với thuộc tính bắt buộc href. Đường dẫn tuyệt đối có giao thức (https://), tương đối không có giao thức.",
+        "clue": "../ dùng để lùi 1 cấp thư mục cha; #id dùng cho liên kết neo trong cùng trang; target=\"_blank\" mở tab mới.",
+        "explain": "Thuộc <b>4. Bài 10: Tạo liên kết</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 25,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 10 | Mới – NB]</b> Thẻ HTML nào được dùng để tạo siêu liên kết?",
+        "options": {
+          "A": "`<a>`",
+          "B": "`<link>`",
+          "C": "`<img>`",
+          "D": "`<href>`"
+        },
+        "answer": "A",
+        "hint": "Thẻ tạo siêu liên kết là <a> với thuộc tính bắt buộc href. Đường dẫn tuyệt đối có giao thức (https://), tương đối không có giao thức.",
+        "clue": "../ dùng để lùi 1 cấp thư mục cha; #id dùng cho liên kết neo trong cùng trang; target=\"_blank\" mở tab mới.",
+        "explain": "Thuộc <b>4. Bài 10: Tạo liên kết</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 26,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 10 | Mới – NB]</b> Để khi người dùng nhấp vào siêu liên kết, trang đích được mở ở một thẻ (tab) trình duyệt mới, ta thêm thuộc tính nào vào thẻ `<a>`?",
+        "options": {
+          "A": "`target=\"_self\"`",
+          "B": "`open=\"new\"`",
+          "C": "`window=\"blank\"`",
+          "D": "`target=\"_blank\"`"
+        },
+        "answer": "D",
+        "hint": "Thẻ tạo siêu liên kết là <a> với thuộc tính bắt buộc href. Đường dẫn tuyệt đối có giao thức (https://), tương đối không có giao thức.",
+        "clue": "../ dùng để lùi 1 cấp thư mục cha; #id dùng cho liên kết neo trong cùng trang; target=\"_blank\" mở tab mới.",
+        "explain": "Thuộc <b>4. Bài 10: Tạo liên kết</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 27,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 10 | Mới – NB]</b> Trong HTML, một đường dẫn tuyệt đối (URL đầy đủ) luôn bao gồm thành phần nào sau đây?",
+        "options": {
+          "A": "Chỉ tên tệp HTML cần mở.",
+          "B": "Ký hiệu `../` ở đầu đường dẫn.",
+          "C": "Giao thức (ví dụ: `https://`) và tên miền đầy đủ.",
+          "D": "Dấu `#` kèm tên định danh `id`."
+        },
+        "answer": "C",
+        "hint": "Thẻ tạo siêu liên kết là <a> với thuộc tính bắt buộc href. Đường dẫn tuyệt đối có giao thức (https://), tương đối không có giao thức.",
+        "clue": "../ dùng để lùi 1 cấp thư mục cha; #id dùng cho liên kết neo trong cùng trang; target=\"_blank\" mở tab mới.",
+        "explain": "Thuộc <b>4. Bài 10: Tạo liên kết</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 28,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 10 | Mới – TH]</b> Tệp `lienhe.html` nằm trong thư mục con `pages`, còn tệp `index.html` nằm ở thư mục cha (thư mục gốc). Đường dẫn tương đối nào trong `lienhe.html` liên kết đúng về `index.html`?",
+        "options": {
+          "A": "`href=\"pages/index.html\"`",
+          "B": "`href=\"../index.html\"`",
+          "C": "`href=\"./pages/index.html\"`",
+          "D": "`href=\"index.html\"`"
+        },
+        "answer": "B",
+        "hint": "Thẻ tạo siêu liên kết là <a> với thuộc tính bắt buộc href. Đường dẫn tuyệt đối có giao thức (https://), tương đối không có giao thức.",
+        "clue": "../ dùng để lùi 1 cấp thư mục cha; #id dùng cho liên kết neo trong cùng trang; target=\"_blank\" mở tab mới.",
+        "explain": "Thuộc <b>4. Bài 10: Tạo liên kết</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 29,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 10 | Mới – TH]</b> Muốn tạo một liên kết neo di chuyển tới phần tử `<h2 id=\"chuong1\">Chương 1</h2>` trong cùng một trang web, đoạn mã nào sau đây viết đúng?",
+        "options": {
+          "A": "`<a href=\"#chuong1\">Xem Chương 1</a>`",
+          "B": "`<a href=\".chuong1\">Xem Chương 1</a>`",
+          "C": "`<a id=\"chuong1\">Xem Chương 1</a>`",
+          "D": "`<a href=\"id=chuong1\">Xem Chương 1</a>`"
+        },
+        "answer": "A",
+        "hint": "Thẻ tạo siêu liên kết là <a> với thuộc tính bắt buộc href. Đường dẫn tuyệt đối có giao thức (https://), tương đối không có giao thức.",
+        "clue": "../ dùng để lùi 1 cấp thư mục cha; #id dùng cho liên kết neo trong cùng trang; target=\"_blank\" mở tab mới.",
+        "explain": "Thuộc <b>4. Bài 10: Tạo liên kết</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 30,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 10 | Mới – TH]</b> Trong các khai báo liên kết sau đây, khai báo nào sử dụng đường dẫn tương đối?",
+        "options": {
+          "A": "`href=\"https://moet.gov.vn\"`",
+          "B": "`href=\"https://example.com/index.html\"`",
+          "C": "`href=\"http://school.edu.vn/home.html\"`",
+          "D": "`href=\"baihoc/tin12.html\"`"
+        },
+        "answer": "D",
+        "hint": "Thẻ tạo siêu liên kết là <a> với thuộc tính bắt buộc href. Đường dẫn tuyệt đối có giao thức (https://), tương đối không có giao thức.",
+        "clue": "../ dùng để lùi 1 cấp thư mục cha; #id dùng cho liên kết neo trong cùng trang; target=\"_blank\" mở tab mới.",
+        "explain": "Thuộc <b>4. Bài 10: Tạo liên kết</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 31,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 11 | Đề mẫu – NB]</b> Thuộc tính `alt` trong thẻ `<img src=\"anh.jpg\" alt=\"Hoa hồng\">` có tác dụng gì?",
+        "options": {
+          "A": "Thiết lập chiều rộng của ảnh.",
+          "B": "Tạo đường viền cho ảnh.",
+          "C": "Hiển thị văn bản thay thế khi ảnh không tải được.",
+          "D": "Căn lề giữa cho bức ảnh."
+        },
+        "answer": "C",
+        "hint": "Đa phương tiện: <img> (dùng src và alt), <audio>, <video> (controls, autoplay, loop, muted), <iframe> (khung nội tuyến dùng src, width, height).",
+        "clue": "Nhớ đúng tên thuộc tính: <img>/<video>/<iframe> dùng src; riêng <a> mới dùng href.",
+        "explain": "Thuộc <b>5. Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 32,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 11 | Đề mẫu – TH]</b> Khi chèn tệp âm thanh bằng thẻ `<audio>`, muốn trình duyệt hiển thị thanh công cụ phát/tạm dừng và điều chỉnh âm lượng, ta cần thêm thuộc tính nào?",
+        "options": {
+          "A": "`autoplay`",
+          "B": "`loop`",
+          "C": "`muted`",
+          "D": "`controls`"
+        },
+        "answer": "D",
+        "hint": "Đa phương tiện: <img> (dùng src và alt), <audio>, <video> (controls, autoplay, loop, muted), <iframe> (khung nội tuyến dùng src, width, height).",
+        "clue": "Nhớ đúng tên thuộc tính: <img>/<video>/<iframe> dùng src; riêng <a> mới dùng href.",
+        "explain": "Thuộc <b>5. Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 33,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 11 | Mới – NB]</b> Thuộc tính nào của thẻ `<img>` dùng để chỉ định đường dẫn tới tệp hình ảnh cần hiển thị?",
+        "options": {
+          "A": "`src`",
+          "B": "`href`",
+          "C": "`alt`",
+          "D": "`url`"
+        },
+        "answer": "A",
+        "hint": "Đa phương tiện: <img> (dùng src và alt), <audio>, <video> (controls, autoplay, loop, muted), <iframe> (khung nội tuyến dùng src, width, height).",
+        "clue": "Nhớ đúng tên thuộc tính: <img>/<video>/<iframe> dùng src; riêng <a> mới dùng href.",
+        "explain": "Thuộc <b>5. Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 34,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 11 | Mới – NB]</b> Thẻ HTML nào được sử dụng để chèn một tệp video vào trang web?",
+        "options": {
+          "A": "`<audio>`",
+          "B": "`<video>`",
+          "C": "`<img>`",
+          "D": "`<movie>`"
+        },
+        "answer": "B",
+        "hint": "Đa phương tiện: <img> (dùng src và alt), <audio>, <video> (controls, autoplay, loop, muted), <iframe> (khung nội tuyến dùng src, width, height).",
+        "clue": "Nhớ đúng tên thuộc tính: <img>/<video>/<iframe> dùng src; riêng <a> mới dùng href.",
+        "explain": "Thuộc <b>5. Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 35,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 11 | Mới – NB]</b> Thẻ nào được dùng để tạo một khung nội tuyến giúp nhúng một trang web khác hoặc video vào trang web hiện tại?",
+        "options": {
+          "A": "`<frame>`",
+          "B": "`<embed-box>`",
+          "C": "`<video>`",
+          "D": "`<iframe>`"
+        },
+        "answer": "D",
+        "hint": "Đa phương tiện: <img> (dùng src và alt), <audio>, <video> (controls, autoplay, loop, muted), <iframe> (khung nội tuyến dùng src, width, height).",
+        "clue": "Nhớ đúng tên thuộc tính: <img>/<video>/<iframe> dùng src; riêng <a> mới dùng href.",
+        "explain": "Thuộc <b>5. Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 36,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 11 | Mới – TH]</b> Khi chèn video bằng thẻ `<video>`, nếu muốn video tự động lặp lại sau khi phát hết và mặc định tắt tiếng, ta cần thêm cặp thuộc tính nào?",
+        "options": {
+          "A": "`autoplay controls`",
+          "B": "`repeat silent`",
+          "C": "`loop muted`",
+          "D": "`loop controls`"
+        },
+        "answer": "C",
+        "hint": "Đa phương tiện: <img> (dùng src và alt), <audio>, <video> (controls, autoplay, loop, muted), <iframe> (khung nội tuyến dùng src, width, height).",
+        "clue": "Nhớ đúng tên thuộc tính: <img>/<video>/<iframe> dùng src; riêng <a> mới dùng href.",
+        "explain": "Thuộc <b>5. Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 37,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 11 | Mới – TH]</b> Đoạn mã nào sau đây chèn đúng tệp ảnh `logo.png` có chiều rộng 200 pixel, chiều cao 100 pixel và có văn bản thay thế?",
+        "options": {
+          "A": "`<img href=\"logo.png\" w=\"200\" h=\"100\">`",
+          "B": "`<img src=\"logo.png\" width=\"200\" height=\"100\" alt=\"Logo trường\">`",
+          "C": "`<image src=\"logo.png\" size=\"200x100\">`",
+          "D": "`<img url=\"logo.png\" width=\"200\" height=\"100\">`"
+        },
+        "answer": "B",
+        "hint": "Đa phương tiện: <img> (dùng src và alt), <audio>, <video> (controls, autoplay, loop, muted), <iframe> (khung nội tuyến dùng src, width, height).",
+        "clue": "Nhớ đúng tên thuộc tính: <img>/<video>/<iframe> dùng src; riêng <a> mới dùng href.",
+        "explain": "Thuộc <b>5. Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 38,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 11 | Mới – TH]</b> Để nhúng trang web `https://example.com` vào một khung nội tuyến có chiều rộng 600 và chiều cao 400, câu lệnh nào viết đúng?",
+        "options": {
+          "A": "`<iframe src=\"https://example.com\" width=\"600\" height=\"400\"></iframe>`",
+          "B": "`<iframe href=\"https://example.com\" width=\"600\" height=\"400\"></iframe>`",
+          "C": "`<video src=\"https://example.com\" width=\"600\" height=\"400\"></video>`",
+          "D": "`<a src=\"https://example.com\" width=\"600\" height=\"400\"></a>`"
+        },
+        "answer": "A",
+        "hint": "Đa phương tiện: <img> (dùng src và alt), <audio>, <video> (controls, autoplay, loop, muted), <iframe> (khung nội tuyến dùng src, width, height).",
+        "clue": "Nhớ đúng tên thuộc tính: <img>/<video>/<iframe> dùng src; riêng <a> mới dùng href.",
+        "explain": "Thuộc <b>5. Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 39,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 12 | Đề mẫu – NB]</b> Để tạo nhóm nút chọn cho phép người dùng chỉ được chọn một phương án duy nhất (ví dụ: chọn giới tính Nam hoặc Nữ), ta dùng thẻ `<input>` với thuộc tính `type` nào?",
+        "options": {
+          "A": "`type=\"checkbox\"`",
+          "B": "`type=\"radio\"`",
+          "C": "`type=\"text\"`",
+          "D": "`type=\"select\"`"
+        },
+        "answer": "B",
+        "hint": "Biểu mẫu bao bởi <form>. <input type=\"radio\"> chọn 1, checkbox chọn nhiều, password ẩn ký tự, text 1 dòng; nhiều dòng dùng <textarea>.",
+        "clue": "Nhớ phân biệt <textarea> (nhập nhiều dòng) với <select>/<option> (danh sách thả xuống).",
+        "explain": "Thuộc <b>6. Bài 12: Tạo biểu mẫu</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 40,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 12 | Mới – NB]</b> Thẻ nào được dùng để bao quanh và khai báo toàn bộ một biểu mẫu nhập liệu trong HTML?",
+        "options": {
+          "A": "`<form>`",
+          "B": "`<input>`",
+          "C": "`<fieldset>`",
+          "D": "`<label>`"
+        },
+        "answer": "A",
+        "hint": "Biểu mẫu bao bởi <form>. <input type=\"radio\"> chọn 1, checkbox chọn nhiều, password ẩn ký tự, text 1 dòng; nhiều dòng dùng <textarea>.",
+        "clue": "Nhớ phân biệt <textarea> (nhập nhiều dòng) với <select>/<option> (danh sách thả xuống).",
+        "explain": "Thuộc <b>6. Bài 12: Tạo biểu mẫu</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 41,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 12 | Mới – NB]</b> Để tạo ô nhập mật khẩu sao cho các ký tự người dùng gõ vào được ẩn đi, ta dùng thẻ `<input>` với thuộc tính nào?",
+        "options": {
+          "A": "`type=\"text\"`",
+          "B": "`type=\"checkbox\"`",
+          "C": "`type=\"password\"`",
+          "D": "`type=\"reset\"`"
+        },
+        "answer": "C",
+        "hint": "Biểu mẫu bao bởi <form>. <input type=\"radio\"> chọn 1, checkbox chọn nhiều, password ẩn ký tự, text 1 dòng; nhiều dòng dùng <textarea>.",
+        "clue": "Nhớ phân biệt <textarea> (nhập nhiều dòng) với <select>/<option> (danh sách thả xuống).",
+        "explain": "Thuộc <b>6. Bài 12: Tạo biểu mẫu</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 42,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 12 | Mới – NB]</b> Cặp thẻ nào được dùng để tạo vùng nhập văn bản nhiều dòng (ví dụ: nhập ghi chú hoặc lý do tham gia) trong biểu mẫu?",
+        "options": {
+          "A": "`<input type=\"text\">`",
+          "B": "`<select>...</select>`",
+          "C": "`<option>...</option>`",
+          "D": "`<textarea>...</textarea>`"
+        },
+        "answer": "D",
+        "hint": "Biểu mẫu bao bởi <form>. <input type=\"radio\"> chọn 1, checkbox chọn nhiều, password ẩn ký tự, text 1 dòng; nhiều dòng dùng <textarea>.",
+        "clue": "Nhớ phân biệt <textarea> (nhập nhiều dòng) với <select>/<option> (danh sách thả xuống).",
+        "explain": "Thuộc <b>6. Bài 12: Tạo biểu mẫu</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 43,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 13 | Đề mẫu – NB]</b> Cách nào sau đây dùng để kết nối một tệp CSS bên ngoài (`style.css`) vào tài liệu HTML?",
+        "options": {
+          "A": "`<style src=\"style.css\">`",
+          "B": "`<css href=\"style.css\">`",
+          "C": "`<link rel=\"stylesheet\" href=\"style.css\">`",
+          "D": "`<script src=\"style.css\"></script>`"
+        },
+        "answer": "C",
+        "hint": "CSS = Cascading Style Sheets. Cú pháp: bộ_chọn { thuộc_tính: giá_trị; }. Có 3 cách: ngoài (<link>), trong (<style>), nội tuyến (style=\"...\").",
+        "clue": "Ghi nhớ: đặt đúng tên thuộc tính trước dấu hai chấm (:), giá trị sau dấu hai chấm, kết thúc bằng dấu chấm phẩy (;).",
+        "explain": "Thuộc <b>7. Bài 13: Khái niệm, vai trò của CSS</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 44,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 13 | Mới – NB]</b> CSS là viết tắt của cụm từ tiếng Anh nào?",
+        "options": {
+          "A": "Cascading Style Sheets",
+          "B": "Computer Style Sheets",
+          "C": "Creative Style System",
+          "D": "Cascading Script Sheets"
+        },
+        "answer": "A",
+        "hint": "CSS = Cascading Style Sheets. Cú pháp: bộ_chọn { thuộc_tính: giá_trị; }. Có 3 cách: ngoài (<link>), trong (<style>), nội tuyến (style=\"...\").",
+        "clue": "Ghi nhớ: đặt đúng tên thuộc tính trước dấu hai chấm (:), giá trị sau dấu hai chấm, kết thúc bằng dấu chấm phẩy (;).",
+        "explain": "Thuộc <b>7. Bài 13: Khái niệm, vai trò của CSS</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 45,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 13 | Mới – NB]</b> Cú pháp chuẩn của một quy tắc CSS là gì?",
+        "options": {
+          "A": "`thuộc_tính { bộ_chọn: giá_trị; }`",
+          "B": "`bộ_chọn { thuộc_tính: giá_trị; }`",
+          "C": "`bộ_chọn ( thuộc_tính = giá_trị; )`",
+          "D": "`bộ_chọn { thuộc_tính = giá_trị; }`"
+        },
+        "answer": "B",
+        "hint": "CSS = Cascading Style Sheets. Cú pháp: bộ_chọn { thuộc_tính: giá_trị; }. Có 3 cách: ngoài (<link>), trong (<style>), nội tuyến (style=\"...\").",
+        "clue": "Ghi nhớ: đặt đúng tên thuộc tính trước dấu hai chấm (:), giá trị sau dấu hai chấm, kết thúc bằng dấu chấm phẩy (;).",
+        "explain": "Thuộc <b>7. Bài 13: Khái niệm, vai trò của CSS</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 46,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 13 | Mới – NB]</b> Khi thiết lập CSS trong (Internal CSS), các quy tắc CSS được đặt bên trong cặp thẻ nào của tài liệu HTML?",
+        "options": {
+          "A": "`<script>...</script>`",
+          "B": "`<link>...</link>`",
+          "C": "`<meta>...</meta>`",
+          "D": "`<style>...</style>`"
+        },
+        "answer": "D",
+        "hint": "CSS = Cascading Style Sheets. Cú pháp: bộ_chọn { thuộc_tính: giá_trị; }. Có 3 cách: ngoài (<link>), trong (<style>), nội tuyến (style=\"...\").",
+        "clue": "Ghi nhớ: đặt đúng tên thuộc tính trước dấu hai chấm (:), giá trị sau dấu hai chấm, kết thúc bằng dấu chấm phẩy (;).",
+        "explain": "Thuộc <b>7. Bài 13: Khái niệm, vai trò của CSS</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 47,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 14 | Đề mẫu – NB]</b> Thuộc tính CSS nào dùng để căn lề đều hai bên cho đoạn văn bản?",
+        "options": {
+          "A": "`text-align: center;`",
+          "B": "`text-align: right;`",
+          "C": "`text-align: justify;`",
+          "D": "`text-decoration: underline;`"
+        },
+        "answer": "C",
+        "hint": "CSS định dạng văn bản: color (màu chữ), background-color (màu nền), font-family (phông), font-style: italic (nghiêng), font-weight (đậm), text-align (căn lề).",
+        "clue": "Bộ chọn bắt đầu bằng dấu chấm (.) là class; bắt đầu bằng dấu thăng (#) là id.",
+        "explain": "Thuộc <b>8. Bài 14: Định dạng văn bản bằng CSS</b>. Đáp án đúng là <b>C</b>."
+      },
+      {
+        "id": 48,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 14 | Mới – NB]</b> Thuộc tính CSS nào được sử dụng để thiết lập màu chữ cho văn bản?",
+        "options": {
+          "A": "`color`",
+          "B": "`font-color`",
+          "C": "`text-color`",
+          "D": "`background-color`"
+        },
+        "answer": "A",
+        "hint": "CSS định dạng văn bản: color (màu chữ), background-color (màu nền), font-family (phông), font-style: italic (nghiêng), font-weight (đậm), text-align (căn lề).",
+        "clue": "Bộ chọn bắt đầu bằng dấu chấm (.) là class; bắt đầu bằng dấu thăng (#) là id.",
+        "explain": "Thuộc <b>8. Bài 14: Định dạng văn bản bằng CSS</b>. Đáp án đúng là <b>A</b>."
+      },
+      {
+        "id": 49,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 14 | Mới – NB]</b> Để định dạng kiểu chữ in nghiêng cho văn bản bằng CSS, ta sử dụng khai báo nào?",
+        "options": {
+          "A": "`font-weight: italic;`",
+          "B": "`font-style: italic;`",
+          "C": "`text-decoration: italic;`",
+          "D": "`font-family: italic;`"
+        },
+        "answer": "B",
+        "hint": "CSS định dạng văn bản: color (màu chữ), background-color (màu nền), font-family (phông), font-style: italic (nghiêng), font-weight (đậm), text-align (căn lề).",
+        "clue": "Bộ chọn bắt đầu bằng dấu chấm (.) là class; bắt đầu bằng dấu thăng (#) là id.",
+        "explain": "Thuộc <b>8. Bài 14: Định dạng văn bản bằng CSS</b>. Đáp án đúng là <b>B</b>."
+      },
+      {
+        "id": 50,
+        "type": "tn",
+        "passage": "",
+        "question": "<b>[Phần I – Bài 14 | Mới – NB]</b> Trong CSS, bộ chọn bắt đầu bằng dấu chấm (ví dụ: `.highlight`) dùng để áp dụng định dạng cho các phần tử theo tiêu chí nào?",
+        "options": {
+          "A": "Theo tên thẻ HTML.",
+          "B": "Theo mã định danh (thuộc tính `id`).",
+          "C": "Theo tất cả các phần tử trên trang web.",
+          "D": "Theo tên lớp (thuộc tính `class`)."
+        },
+        "answer": "D",
+        "hint": "CSS định dạng văn bản: color (màu chữ), background-color (màu nền), font-family (phông), font-style: italic (nghiêng), font-weight (đậm), text-align (căn lề).",
+        "clue": "Bộ chọn bắt đầu bằng dấu chấm (.) là class; bắt đầu bằng dấu thăng (#) là id.",
+        "explain": "Thuộc <b>8. Bài 14: Định dạng văn bản bằng CSS</b>. Đáp án đúng là <b>D</b>."
+      },
+      {
+        "id": 51,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 1 | Bài 8 – Đề mẫu – VD]</b> Một học sinh viết đoạn mã HTML để trình bày thông báo của lớp như sau:<br>`<p style=\"color: red; background-color: yellow;\">`<br>`<b>THÔNG BÁO KHẨN: <i>Nghỉ học tiết 5</b></i>`<br>`</p>`<br>Xét tính đúng/sai của các đánh giá về đoạn mã trên:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Đoạn văn bản hiển thị chữ màu đỏ trên nền màu vàng.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Thẻ `<b>` và thẻ `<i>` đang bị lồng nhau sai quy tắc (đóng thẻ cha `</b>` trước khi đóng thẻ con `</i>`).",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "text": "Cú pháp đúng của phần nội dung in đậm và in nghiêng phải là: `<b>THÔNG BÁO KHẨN: <i>Nghỉ học tiết 5</i></b>`.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "Thuộc tính `style` trong thẻ `<p>` viết sai cú pháp vì thiếu dấu chấm phẩy sau `yellow`.",
+            "answer": false
+          }
+        ],
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "<b>Đáp án chuẩn:</b> a)Đ, b)Đ, c)Đ, d)S<br>• <b>d) Sai:</b> thuộc tính cuối cùng không bắt buộc phải có dấu chấm phẩy"
+      },
+      {
+        "id": 52,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 2 | Bài 8 – Sưu tầm trên mạng – VietJack / Scribd – VD]</b> Để định dạng tiêu đề và đoạn văn bản trong HTML, xét tính đúng/sai của các nhận định sau về cách dùng các thẻ:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Thẻ `<h1>` đến `<h6>` được sử dụng để định dạng các tiêu đề từ cấp 1 đến cấp 6.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Thẻ `<p>` được sử dụng để định dạng đoạn văn bản.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "text": "Thẻ `<span>` được sử dụng để tạo các đoạn văn bản bắt đầu trên dòng mới.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "text": "Thẻ `<div>` và `<span>` có thể được sử dụng để chứa các nội dung khác nhau trong trang web.",
+            "answer": true
+          }
+        ],
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "<b>Đáp án chuẩn:</b> a)Đ, b)Đ, c)S, d)Đ<br>• <b>c) Sai:</b> thẻ `<span>` hiển thị nội tuyến trên cùng dòng; thẻ `<div>` hoặc `<p>` mới bắt đầu trên dòng mới"
+      },
+      {
+        "id": 53,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 3 | Bài 8 – Sưu tầm trên mạng – Scribd – VD]</b> Trong HTML5, xét tính đúng/sai của các nhận định sau về thẻ và thuộc tính định dạng phông chữ, màu sắc:",
+        "items": [
+          {
+            "key": "a",
+            "text": "HTML5 hỗ trợ thẻ `<big>` để làm chữ to hơn.",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "text": "Thuộc tính `color` trong `style` dùng để thay đổi màu sắc của văn bản.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "text": "Thuộc tính `font-family` trong `style` dùng để thay đổi phông chữ của văn bản.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "Thuộc tính `font-size` có thể dùng đơn vị `px` hoặc từ khóa như `small`, `medium`, `large` để chỉ định kích thước chữ.",
+            "answer": true
+          }
+        ],
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "<b>Đáp án chuẩn:</b> a)S, b)Đ, c)Đ, d)Đ<br>• <b>a) Sai:</b> HTML5 không còn hỗ trợ thẻ `<big>`, nên dùng CSS `font-size` thay thế"
+      },
+      {
+        "id": 54,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 4 | Bài 8 – Sưu tầm trên mạng – Kênh giáo viên / Scribd – VD]</b> Thuộc tính của thẻ HTML (như `style`, `id`, ...) có tác dụng bổ sung thông tin, làm rõ các điều khiển được thẻ chỉ định. Xét tính đúng/sai của các phát biểu sau khi viết mã HTML:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Mỗi thẻ HTML đều bắt buộc phải có thuộc tính.",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "text": "Cú pháp để xác định thuộc tính là: `tên_thuộc_tính=\"giá trị\"`.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "text": "Thuộc tính có thể được đặt bên trong thẻ kết thúc (thẻ đóng).",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "text": "Trong trường hợp thẻ có nhiều hơn một thuộc tính thì các thuộc tính được ngăn cách bởi dấu cách (khoảng trắng).",
+            "answer": true
+          }
+        ],
+        "hint": "Lưu ý thẻ định dạng: <h1>–<h6> (tiêu đề), <p> (đoạn), <br> (xuống dòng), <hr> (đường kẻ ngang), <sup> (mũ trên), <sub> (chỉ số dưới), <mark> (tô sáng).",
+        "clue": "Lồng thẻ đúng phải theo nguyên tắc: thẻ mở sau phải đóng trước (LIFO). Thuộc tính style đặt trong thẻ mở.",
+        "explain": "<b>Đáp án chuẩn:</b> a)S, b)Đ, c)S, d)Đ<br>• <b>a) Sai:</b> nhiều thẻ như `<p>`, `<br>`, `<b>` có thể dùng mà không cần thuộc tính<br>• <b>c) Sai:</b> thuộc tính chỉ được khai báo trong thẻ mở hoặc thẻ đơn"
+      },
+      {
+        "id": 55,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 5 | Bài 9 – Đề mẫu – TH]</b> Quan sát đoạn mã HTML tạo danh sách sau:<br>`<ol type=\"A\" start=\"3\">`<br>`<li>Toán học</li>`<br>`<li>Tin học</li>`<br>`</ol>`<br>Xét tính đúng/sai của các nhận định về kết quả hiển thị của đoạn mã trên:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Đoạn mã tạo ra một danh sách không có thứ tự (hiển thị dấu chấm tròn đầu dòng).",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "text": "Mục \"Toán học\" sẽ được đánh ký hiệu đầu dòng là `C`.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "text": "Mục \"Tin học\" sẽ được đánh ký hiệu đầu dòng là `D`.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "Nếu thay thẻ `<ol>` thành `<ul>`, danh sách vẫn giữ nguyên thứ tự chữ cái `C`, `D`.",
+            "answer": false
+          }
+        ],
+        "hint": "Danh sách: <ol> (có thứ tự), <ul> (không thứ tự), <dl> (mô tả: <dt> + <dd>), <li> (mục). Bảng: <table>, <tr> (hàng), <th> (ô tiêu đề), <td> (ô dữ liệu).",
+        "clue": "Gộp cột dùng colspan, gộp hàng dùng rowspan.",
+        "explain": "<b>Đáp án chuẩn:</b> a)S, b)Đ, c)Đ, d)S<br>• <b>a) Sai:</b> `<ol>` là danh sách có thứ tự<br>• <b>d) Sai:</b> `<ul>` hiển thị dấu chấm tròn đầu dòng"
+      },
+      {
+        "id": 56,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 6 | Bài 9 – Sưu tầm trên mạng – VietJack – TH]</b> Xét tính đúng/sai của các phát biểu sau về danh sách trong HTML:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Thẻ `<ol>` được sử dụng để tạo danh sách có thứ tự.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Thẻ `<ul>` không hỗ trợ thay đổi kí tự đầu dòng.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "text": "Thuộc tính `list-style-type` được sử dụng để thay đổi kiểu kí tự đầu dòng trong danh sách không có thứ tự.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "Thẻ `<dl>` được sử dụng để tạo danh sách có thứ tự.",
+            "answer": false
+          }
+        ],
+        "hint": "Danh sách: <ol> (có thứ tự), <ul> (không thứ tự), <dl> (mô tả: <dt> + <dd>), <li> (mục). Bảng: <table>, <tr> (hàng), <th> (ô tiêu đề), <td> (ô dữ liệu).",
+        "clue": "Gộp cột dùng colspan, gộp hàng dùng rowspan.",
+        "explain": "<b>Đáp án chuẩn:</b> a)Đ, b)S, c)Đ, d)S<br>• <b>b) Sai:</b> có thể thay đổi bằng thuộc tính CSS `list-style-type`<br>• <b>d) Sai:</b> `<dl>` tạo danh sách mô tả, không phải danh sách có thứ tự"
+      },
+      {
+        "id": 57,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 7 | Bài 9 – Sưu tầm trên mạng – VietJack – TH]</b> Xét tính đúng/sai của các phát biểu sau về bảng trong HTML:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Thẻ `<caption>` được sử dụng để thêm tiêu đề cho bảng.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Thuộc tính `colspan` được sử dụng để gộp các hàng trong bảng.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "text": "Thuộc tính `width` và `height` được sử dụng để điều chỉnh kích thước của bảng.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "Thẻ `<tr>` được sử dụng để tạo ô trong bảng.",
+            "answer": false
+          }
+        ],
+        "hint": "Danh sách: <ol> (có thứ tự), <ul> (không thứ tự), <dl> (mô tả: <dt> + <dd>), <li> (mục). Bảng: <table>, <tr> (hàng), <th> (ô tiêu đề), <td> (ô dữ liệu).",
+        "clue": "Gộp cột dùng colspan, gộp hàng dùng rowspan.",
+        "explain": "<b>Đáp án chuẩn:</b> a)Đ, b)S, c)Đ, d)S<br>• <b>b) Sai:</b> `colspan` gộp các cột; `rowspan` mới gộp các hàng<br>• <b>d) Sai:</b> `<tr>` tạo hàng; ô được tạo bằng `<td>` hoặc `<th>`"
+      },
+      {
+        "id": 58,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 8 | Bài 9 – Sưu tầm trên mạng – SBT Tin học 12 KNTT / Studocu – TH]</b> Cho đoạn mã HTML như sau:<br>`<ol start=\"10\">`<br>`<li>Khoa học tự nhiên</li>`<br>`<li>Khoa học xã hội</li>`<br>`</ol>`<br>Xét tính đúng/sai của các phát biểu sau:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Câu lệnh tạo một danh sách có thứ tự gồm 2 phần tử.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Kiểu đánh số là `i, ii, iii`.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "text": "Các phần tử được đánh số `10` và `11`.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "Đoạn mã trên chưa đúng cú pháp.",
+            "answer": true
+          }
+        ],
+        "hint": "Danh sách: <ol> (có thứ tự), <ul> (không thứ tự), <dl> (mô tả: <dt> + <dd>), <li> (mục). Bảng: <table>, <tr> (hàng), <th> (ô tiêu đề), <td> (ô dữ liệu).",
+        "clue": "Gộp cột dùng colspan, gộp hàng dùng rowspan.",
+        "explain": "<b>Đáp án chuẩn:</b> a)Đ, b)S, c)Đ, d)Đ<br>• <b>b) Sai:</b> mặc định của `<ol>` là số nguyên `1, 2, 3, ...`<br>• <b>d) Đúng:</b> đoạn mã viết hoàn toàn đúng cú pháp HTML"
+      },
+      {
+        "id": 59,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 9 | Bài 13 – Đề mẫu – NB]</b> Một học sinh tìm hiểu về khái niệm và vai trò của CSS trong thiết kế web và đưa ra các nhận định sau:",
+        "items": [
+          {
+            "key": "a",
+            "text": "CSS là viết tắt của Cascading Style Sheets, dùng để định dạng và trang trí giao diện cho trang web.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Việc sử dụng CSS giúp tách biệt phần nội dung (HTML) và phần trình bày, giúp dễ bảo trì và tái sử dụng mã nguồn.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "text": "Một quy tắc CSS chuẩn có cú pháp là: `thuộc_tính { bộ_chọn: giá_trị; }`.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "CSS nội tuyến (Inline CSS) được viết trực tiếp bên trong thuộc tính `style` của thẻ HTML mở.",
+            "answer": true
+          }
+        ],
+        "hint": "CSS = Cascading Style Sheets. Cú pháp: bộ_chọn { thuộc_tính: giá_trị; }. Có 3 cách: ngoài (<link>), trong (<style>), nội tuyến (style=\"...\").",
+        "clue": "Ghi nhớ: đặt đúng tên thuộc tính trước dấu hai chấm (:), giá trị sau dấu hai chấm, kết thúc bằng dấu chấm phẩy (;).",
+        "explain": "<b>Đáp án chuẩn:</b> a)Đ, b)Đ, c)Đ, d)Đ<br>• <b>c) Đúng:</b> cú pháp đúng là `bộ_chọn { thuộc_tính: giá_trị; }`"
+      },
+      {
+        "id": 60,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 10 | Bài 13 – Sưu tầm trên mạng – VietJack / Scribd – NB]</b> Xác định tính đúng/sai của các phát biểu sau về CSS:",
+        "items": [
+          {
+            "key": "a",
+            "text": "CSS là viết tắt của \"Cascading Style Sheets\", là một ngôn ngữ độc lập với HTML để thiết lập các mẫu định dạng cho trang web.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Cấu trúc tổng quát của một mẫu định dạng CSS bao gồm bộ chọn và vùng mô tả, với vùng mô tả chứa ít nhất một quy định.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "text": "CSS chỉ có thể được thiết lập qua tệp CSS ngoài, không thể được sử dụng nội tuyến trong các thẻ HTML.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "text": "Một tệp CSS có thể được áp dụng cho nhiều trang web, giúp đồng bộ hóa định dạng và tiết kiệm thời gian chỉnh sửa.",
+            "answer": true
+          }
+        ],
+        "hint": "CSS = Cascading Style Sheets. Cú pháp: bộ_chọn { thuộc_tính: giá_trị; }. Có 3 cách: ngoài (<link>), trong (<style>), nội tuyến (style=\"...\").",
+        "clue": "Ghi nhớ: đặt đúng tên thuộc tính trước dấu hai chấm (:), giá trị sau dấu hai chấm, kết thúc bằng dấu chấm phẩy (;).",
+        "explain": "<b>Đáp án chuẩn:</b> a)Đ, b)Đ, c)S, d)Đ<br>• <b>c) Sai:</b> CSS có thể thiết lập bằng cả 3 cách: CSS ngoài, CSS trong và CSS nội tuyến"
+      },
+      {
+        "id": 61,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 11 | Bài 13 – Sưu tầm trên mạng – VietJack / Scribd – NB]</b> Xác định tính đúng/sai của các phát biểu sau về các cách thiết lập CSS:",
+        "items": [
+          {
+            "key": "a",
+            "text": "CSS nội tuyến là cách thiết lập CSS trực tiếp trong thẻ HTML bằng thuộc tính `style`.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Để kết nối tệp CSS ngoài với tệp HTML, bạn có thể sử dụng thẻ `<link>` hoặc lệnh `@import`.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "text": "Cấu trúc CSS đơn giản nhất chỉ bao gồm bộ chọn mà không cần vùng mô tả.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "text": "CSS trong là cách đưa toàn bộ mẫu định dạng vào bên trong thẻ `<style>` và đặt trong phần `<head>` của tệp HTML.",
+            "answer": true
+          }
+        ],
+        "hint": "CSS = Cascading Style Sheets. Cú pháp: bộ_chọn { thuộc_tính: giá_trị; }. Có 3 cách: ngoài (<link>), trong (<style>), nội tuyến (style=\"...\").",
+        "clue": "Ghi nhớ: đặt đúng tên thuộc tính trước dấu hai chấm (:), giá trị sau dấu hai chấm, kết thúc bằng dấu chấm phẩy (;).",
+        "explain": "<b>Đáp án chuẩn:</b> a)Đ, b)Đ, c)S, d)Đ<br>• <b>c) Sai:</b> bắt buộc phải có cả bộ chọn và vùng mô tả `{ ... }`"
+      },
+      {
+        "id": 62,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 12 | Bài 13 – Sưu tầm trên mạng – Scribd – NB]</b> Bộ chọn (selector) trong CSS có thể áp dụng cho nhiều thẻ HTML bằng cách liệt kê các thẻ cần định dạng và phân tách bằng dấu phẩy. Hãy xác định tính đúng/sai cho các nhận định sau:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Bộ chọn có thể áp dụng cho nhiều thẻ HTML cùng lúc.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Các thẻ HTML trong bộ chọn được phân tách bằng dấu phẩy.",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "text": "Mỗi bộ chọn CSS chỉ áp dụng cho một thẻ HTML duy nhất.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "text": "Việc liệt kê nhiều thẻ HTML trong bộ chọn giúp tiết kiệm thời gian.",
+            "answer": true
+          }
+        ],
+        "hint": "CSS = Cascading Style Sheets. Cú pháp: bộ_chọn { thuộc_tính: giá_trị; }. Có 3 cách: ngoài (<link>), trong (<style>), nội tuyến (style=\"...\").",
+        "clue": "Ghi nhớ: đặt đúng tên thuộc tính trước dấu hai chấm (:), giá trị sau dấu hai chấm, kết thúc bằng dấu chấm phẩy (;).",
+        "explain": "<b>Đáp án chuẩn:</b> a)Đ, b)Đ, c)S, d)Đ<br>• <b>c) Sai:</b> có thể nhóm nhiều thẻ bằng dấu phẩy, ví dụ `h1, h2, p`"
+      },
+      {
+        "id": 63,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 13 | Bài 14 – Đề mẫu – NB]</b> Cho đoạn mã CSS định dạng văn bản như sau:<br>`p.intro {`<br>`color: #0000FF;`<br>`font-size: 18px;`<br>`font-weight: bold;`<br>`text-decoration: none;`<br>`}`<br>Xét tính đúng/sai của các phát biểu sau về đoạn mã trên:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Quy tắc trên áp dụng cho tất cả các thẻ `<p>` có thuộc tính `id=\"intro\"`.",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "text": "Văn bản thuộc phạm vi áp dụng sẽ hiển thị màu xanh dương (`#0000FF`).",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "text": "Cỡ chữ được thiết lập là 18 pixel và kiểu chữ in đậm.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "Thuộc tính `text-decoration: none;` làm văn bản có đường gạch chân bên dưới.",
+            "answer": false
+          }
+        ],
+        "hint": "CSS định dạng văn bản: color (màu chữ), background-color (màu nền), font-family (phông), font-style: italic (nghiêng), font-weight (đậm), text-align (căn lề).",
+        "clue": "Bộ chọn bắt đầu bằng dấu chấm (.) là class; bắt đầu bằng dấu thăng (#) là id.",
+        "explain": "<b>Đáp án chuẩn:</b> a)S, b)Đ, c)Đ, d)S<br>• <b>a) Sai:</b> `.intro` là bộ chọn lớp `class`, không phải `id`<br>• <b>d) Sai:</b> `none` là bỏ trang trí/gạch chân; gạch chân là `underline`"
+      },
+      {
+        "id": 64,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 14 | Bài 14 – Sưu tầm trên mạng – VietJack / VnDoc – NB]</b> Đánh dấu Đúng hoặc Sai cho các phát biểu sau về định dạng phông chữ và màu sắc bằng CSS:",
+        "items": [
+          {
+            "key": "a",
+            "text": "CSS có thể định dạng phông chữ bằng cách sử dụng thuộc tính `font-family`.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Phông chữ `Monospace` trong CSS có chiều rộng các ký tự khác nhau.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "text": "Thuộc tính `color` trong CSS có thể được sử dụng để thiết lập màu nền của phần tử.",
+            "answer": false
+          },
+          {
+            "key": "d",
+            "text": "CSS cho phép thiết lập độ dày nét chữ bằng thuộc tính `font-weight`.",
+            "answer": true
+          }
+        ],
+        "hint": "CSS định dạng văn bản: color (màu chữ), background-color (màu nền), font-family (phông), font-style: italic (nghiêng), font-weight (đậm), text-align (căn lề).",
+        "clue": "Bộ chọn bắt đầu bằng dấu chấm (.) là class; bắt đầu bằng dấu thăng (#) là id.",
+        "explain": "<b>Đáp án chuẩn:</b> a)Đ, b)S, c)S, d)Đ<br>• <b>b) Sai:</b> tất cả ký tự trong phông `Monospace` có chiều rộng bằng nhau<br>• <b>c) Sai:</b> `color` đặt màu chữ; màu nền dùng `background-color`"
+      },
+      {
+        "id": 65,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 15 | Bài 14 – Sưu tầm trên mạng – VietJack / Scribd – NB]</b> Đánh dấu Đúng hoặc Sai cho các phát biểu sau về định dạng đoạn văn và thứ tự ưu tiên trong CSS:",
+        "items": [
+          {
+            "key": "a",
+            "text": "Trong CSS, thuộc tính `line-height` dùng để thiết lập khoảng cách giữa các đường cơ sở của các dòng văn bản.",
+            "answer": true
+          },
+          {
+            "key": "b",
+            "text": "Thuộc tính `text-indent` được sử dụng để căn giữa văn bản.",
+            "answer": false
+          },
+          {
+            "key": "c",
+            "text": "Khi nhiều mẫu định dạng CSS áp dụng cho một phần tử HTML (cùng độ ưu tiên), thuộc tính được viết sau cùng sẽ được ưu tiên áp dụng.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "Ký hiệu `!important` trong CSS giúp tăng độ ưu tiên của một thuộc tính, bất kể thứ tự của nó trong tệp CSS.",
+            "answer": true
+          }
+        ],
+        "hint": "CSS định dạng văn bản: color (màu chữ), background-color (màu nền), font-family (phông), font-style: italic (nghiêng), font-weight (đậm), text-align (căn lề).",
+        "clue": "Bộ chọn bắt đầu bằng dấu chấm (.) là class; bắt đầu bằng dấu thăng (#) là id.",
+        "explain": "<b>Đáp án chuẩn:</b> a)Đ, b)S, c)Đ, d)Đ<br>• <b>b) Sai:</b> `text-indent` dùng thụt lề dòng đầu tiên; căn giữa dùng `text-align: center`"
+      },
+      {
+        "id": 66,
+        "type": "ds",
+        "passage": "",
+        "question": "<b>[Phần II – Câu 16 | Bài 14 – Sưu tầm trên mạng – Kênh giáo viên / Scribd – NB]</b> Xét tính đúng/sai của các phát biểu sau về khả năng định dạng của CSS:",
+        "items": [
+          {
+            "key": "a",
+            "text": "CSS chỉ dùng để thay đổi màu sắc và font chữ của văn bản.",
+            "answer": false
+          },
+          {
+            "key": "b",
+            "text": "Để thay đổi màu sắc của một đoạn văn, bạn cần thêm một thuộc tính vào thẻ `<p>` (hoặc khai báo thuộc tính `color` cho thẻ `<p>`).",
+            "answer": true
+          },
+          {
+            "key": "c",
+            "text": "CSS có thể sử dụng để tạo các hiệu ứng chuyển động cho văn bản.",
+            "answer": true
+          },
+          {
+            "key": "d",
+            "text": "Để áp dụng một kiểu định dạng cho nhiều phần tử khác nhau, bạn phải lặp lại các thuộc tính CSS cho từng phần tử đó.",
+            "answer": false
+          }
+        ],
+        "hint": "CSS định dạng văn bản: color (màu chữ), background-color (màu nền), font-family (phông), font-style: italic (nghiêng), font-weight (đậm), text-align (căn lề).",
+        "clue": "Bộ chọn bắt đầu bằng dấu chấm (.) là class; bắt đầu bằng dấu thăng (#) là id.",
+        "explain": "<b>Đáp án chuẩn:</b> a)S, b)Đ, c)Đ, d)S<br>• <b>a) Sai:</b> CSS còn định dạng bố cục, kích thước, căn lề, khoảng cách, hiệu ứng, ...<br>• <b>d) Sai:</b> có thể dùng bộ chọn nhóm, bộ chọn lớp `class` hoặc tên thẻ để áp dụng chung một quy tắc"
+      }
+    ]
+  }
+}

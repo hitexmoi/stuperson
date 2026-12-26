@@ -1,0 +1,102 @@
+[
+  {
+    "id": "builtin_vat_li_12",
+    "title": "Ôn tập Vật lí 12 — Đề cương Cuối kì I",
+    "grade": "Lớp 12",
+    "subject": "Vật lí",
+    "topic": "",
+    "level": "",
+    "questionCount": 55,
+    "file": "builtin_vat_li_12.json"
+  },
+  {
+    "id": "builtin_lich_su_12",
+    "title": "Đề Thi Cuối Kì 1 Môn Lịch Sử",
+    "grade": "Lớp 12",
+    "subject": "Lịch sử",
+    "topic": "",
+    "level": "",
+    "questionCount": 75,
+    "file": "builtin_lich_su_12.json"
+  },
+  {
+    "id": "builtin_tieng_anh_12",
+    "title": "Ôn Thi Cuối Kì 1 Tiếng Anh (Đề 1 & Đề 2)",
+    "grade": "Lớp 12",
+    "subject": "Tiếng Anh",
+    "topic": "",
+    "level": "",
+    "questionCount": 112,
+    "file": "builtin_tieng_anh_12.json"
+  },
+  {
+    "id": "builtin_sinh_hoc_12",
+    "title": "Ôn thi Sinh học — Di truyền học quần thể (Câu 41–87)",
+    "grade": "Lớp 12",
+    "subject": "Sinh học",
+    "topic": "",
+    "level": "",
+    "questionCount": 47,
+    "file": "builtin_sinh_hoc_12.json"
+  },
+  {
+    "id": "builtin_tin_hoc_12",
+    "title": "Đề ôn tập Tin học cuối kì I",
+    "grade": "Lớp 12",
+    "subject": "Tin học",
+    "topic": "",
+    "level": "",
+    "questionCount": 45,
+    "file": "builtin_tin_hoc_12.json"
+  },
+  {
+    "id": "builtin_sinh_hoc_12_decuong",
+    "title": "Đề cương ôn tập Cuối kì I — Sinh học 12 (54 câu)",
+    "grade": "Lớp 12",
+    "subject": "Sinh học",
+    "topic": "",
+    "level": "",
+    "questionCount": 54,
+    "file": "builtin_sinh_hoc_12_decuong.json"
+  },
+  {
+    "id": "builtin_sinh_hoc_12_thithu_hk1",
+    "title": "Đề thi thử Cuối kì I — Sinh học 12 (Theo ma trận 2026–2027, 45 phút)",
+    "grade": "Lớp 12",
+    "subject": "Sinh học",
+    "topic": "",
+    "level": "",
+    "questionCount": 21,
+    "file": "builtin_sinh_hoc_12_thithu_hk1.json"
+  },
+  {
+    "id": "builtin_tin_hoc_12_tnds",
+    "title": "Luyện đề Tin học 12 — Trắc nghiệm & Đúng/Sai (66 câu: 50 TN + 16 ĐS)",
+    "grade": "Lớp 12",
+    "subject": "Tin học",
+    "topic": "",
+    "level": "",
+    "questionCount": 66,
+    "file": "builtin_tin_hoc_12_tnds.json"
+  },
+  {
+    "id": "builtin_vat_ly_12_6ngay",
+    "title": "6 Ngày Chinh Phục Vật Lý 12 – Cuối Kì I (+ Kiểm tra đổi số)",
+    "grade": "Lớp 12",
+    "subject": "Vật lí",
+    "topic": "Nhiệt nóng chảy, Định luật Boyle",
+    "level": "Ngày 1, Ngày 2 · 🔁 Ôn Ngày 1, Ngày 2, Ngày 3 · 🔁 Ôn Ngày 1, Ngày 3 · 🔁 Ôn Ngày 2, Ngày 3, Ngày 4 · 🔁 Ôn Ngày 2, Ngày 4 · 🔁 Ôn Ngày 3, Ngày 4, Ngày 5 · 🔁 Ôn Ngày 2, Ngày 5 · 🔁 Ôn Ngày 4, Ngày 5, Ngày 6 · 🔁 Ôn Ngày 3, Ngày 6 · 🔁 Ôn Ngày 5, Ngày 6, 🧪 Kiểm tra",
+    "questionCount": 88,
+    "file": "builtin_vat_ly_12_6ngay.json"
+  },
+  {
+    "id": "builtin_toan_12_6ngay",
+    "title": "Ôn tập Toán 12 — Lộ trình 6 ngày Cuối kì I (225 câu)",
+    "grade": "Lớp 12",
+    "subject": "Toán",
+    "topic": "Tiệm cận, Đơn điệu",
+    "level": "Ngày 1, Ngày 2, Ngày 3, Ngày 4, Ngày 5, Ngày 6",
+    "questionCount": 225,
+    "file": "builtin_toan_12_6ngay.json"
+  }
+]
