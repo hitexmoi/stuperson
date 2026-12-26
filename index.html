@@ -3698,8 +3698,467 @@
     .toast { z-index: 10000 !important; }
     .tutor-panel { z-index: 1350 !important; }
 
-  </style>
+  
+/* ==================== LƯỢT 1: DRIVE STATUS & SHARE SHEET ==================== */
+.plt-drive-lib-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.plt-drive-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s, border-color .15s, background .15s;
+}
+.plt-drive-chip:hover { border-color: var(--primary); }
+.plt-drive-chip:disabled { opacity: 0.65; cursor: wait; }
+.plt-drive-chip.st-synced { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.45); color: #047857; }
+[data-theme="dark"] .plt-drive-chip.st-synced { color: #6ee7b7; }
+.plt-drive-chip.st-disabled_or_skipped { background: rgba(100,116,139,.12); border-color: rgba(100,116,139,.4); color: var(--text-muted); }
+.plt-drive-chip.st-expired { background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.5); color: #b45309; }
+[data-theme="dark"] .plt-drive-chip.st-expired { color: #fcd34d; }
+.plt-drive-chip.st-error { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.45); color: #b91c1c; }
+[data-theme="dark"] .plt-drive-chip.st-error { color: #fca5a5; }
+.plt-drive-chip.st-syncing { background: rgba(59,130,246,.12); border-color: rgba(59,130,246,.45); color: #1d4ed8; }
+[data-theme="dark"] .plt-drive-chip.st-syncing { color: #93c5fd; }
+
+.plt-drive-ctrl-card {
+  background: var(--card-muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plt-drive-ctrl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.plt-conflict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.plt-conflict-box {
+  border: 1px solid var(--border);
+  background: var(--card-muted);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.plt-conflict-box h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.plt-conflict-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plt-conflict-actions .btn {
+  width: 100%;
+  justify-content: center;
+  padding: 10px 12px;
+  font-weight: 600;
+}
+
+.btn-share {
+  background: rgba(59,130,246,.1);
+  border-color: rgba(59,130,246,.35);
+  color: #1d4ed8;
+}
+[data-theme="dark"] .btn-share { color: #93c5fd; }
+.btn-share:hover { background: rgba(59,130,246,.18); }
+
+.exam-tag-meta {
+  background: rgba(59,130,246,.1);
+  color: #1d4ed8;
+  border-color: rgba(59,130,246,.28);
+}
+[data-theme="dark"] .exam-tag-meta { color: #93c5fd; }
+
+.plt-share-backdrop .modal {
+  max-width: 560px;
+  width: 100%;
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 16px 16px 104px;
+  text-align: left;
+}
+.plt-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 4px;
+}
+.plt-meta-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: all .12s;
+}
+.plt-meta-chip:hover { border-color: var(--primary); }
+.plt-meta-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+.plt-share-req {
+  color: var(--danger);
+  font-weight: 700;
+}
+.plt-share-err {
+  display: none;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(239,68,68,.12);
+  border: 1px solid rgba(239,68,68,.35);
+  color: #b91c1c;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+[data-theme="dark"] .plt-share-err { color: #fca5a5; }
+.plt-share-err.show { display: block; }
+.plt-share-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+.plt-share-actions .btn {
+  width: 100%;
+  justify-content: center;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.plt-share-note-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.plt-author-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.plt-anon-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-muted);
+  user-select: none;
+}
+@media (max-width: 960px) {
+  .plt-conflict-grid { grid-template-columns: 1fr; }
+  .plt-share-backdrop {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+  .plt-share-backdrop .modal {
+    border-radius: 18px 18px 0 0 !important;
+    max-width: 100% !important;
+    max-height: 92dvh !important;
+    padding: 16px 14px 108px !important;
+    margin: 0 !important;
+  }
+  .plt-meta-chip {
+    padding: 8px 13px;
+    font-size: 13.5px;
+  }
+}
+/* ==================== /LƯỢT 1 ==================== */
+
+/* ==================== LƯỢT 2: KHO CỘNG ĐỒNG (FIRESTORE) ==================== */
+.lib-mode-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 6px;
+}
+.lib-mode-tabs::-webkit-scrollbar { display: none; }
+.lib-mode-tab {
+  white-space: nowrap;
+  flex: 1 0 auto;
+}
+#lib-panel-community {
+  padding-bottom: 96px;
+}
+.plt-comm-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.plt-comm-search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.plt-comm-search-row input {
+  flex: 1;
+  min-width: 180px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 13.5px;
+}
+.plt-comm-search-row select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+}
+.plt-comm-filter-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  background: var(--card-muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.plt-comm-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.plt-comm-chip-row::-webkit-scrollbar { display: none; }
+.plt-comm-chip-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 44px;
+}
+.plt-comm-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.plt-comm-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+.plt-comm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 10px;
+}
+.plt-comm-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform .12s, border-color .15s, box-shadow .15s;
+}
+.plt-comm-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+.plt-comm-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+}
+.plt-comm-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+.plt-comm-mine-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16,185,129,.15);
+  color: #047857;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .plt-comm-mine-badge { color: #6ee7b7; }
+.plt-comm-warn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #b45309;
+  background: rgba(245,158,11,.14);
+  border-radius: 8px;
+  padding: 3px 8px;
+  align-self: flex-start;
+}
+[data-theme="dark"] .plt-comm-warn-badge { color: #fcd34d; }
+.plt-comm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.plt-comm-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--card-muted);
+  border-radius: 8px;
+  padding: 6px 8px;
+  line-height: 1.4;
+}
+.plt-comm-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+.plt-comm-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.plt-comm-actions .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+  font-size: 12px;
+  padding: 7px 8px;
+}
+.plt-comm-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.plt-comm-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+.plt-prev-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.plt-prev-q {
+  background: var(--card-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+}
+.plt-report-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 12px;
+}
+.plt-report-chip {
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.plt-report-chip.active {
+  background: rgba(239,68,68,.12);
+  border-color: rgba(239,68,68,.55);
+  color: #b91c1c;
+  font-weight: 700;
+}
+[data-theme="dark"] .plt-report-chip.active { color: #fca5a5; }
+@media (max-width: 960px) {
+  .plt-comm-grid { grid-template-columns: 1fr; }
+  .lib-mode-tab { font-size: 12.5px; padding: 8px 10px; }
+  #lib-panel-community { padding-bottom: 110px; }
+}
+/* ==================== /LƯỢT 2 ==================== */
+</style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <!-- Firebase Compat SDK CDN cho Kho đề cộng đồng (Lượt 2) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
 </head>
 <body>
   <div class="container">
@@ -3789,9 +4248,17 @@
         <div class="lib-mode-tabs" role="tablist" aria-label="Phân loại kho đề">
           <button type="button" class="lib-mode-tab active" id="tab-lib-my" onclick="switchLibMainTab('my')">📚 Kho đề của tôi</button>
           <button type="button" class="lib-mode-tab" id="tab-lib-catalog" onclick="switchLibMainTab('catalog')">🌐 Kho đề chuẩn (Tải theo nhu cầu)</button>
+          <button type="button" class="lib-mode-tab" id="tab-lib-community" onclick="switchLibMainTab('community')">🌍 Kho cộng đồng</button>
         </div>
 
         <div id="lib-panel-my">
+          <div class="plt-drive-lib-strip v4-drive-only" id="plt-drive-lib-strip">
+            <button type="button" class="plt-drive-chip st-disabled_or_skipped" id="plt-drive-lib-chip" onclick="v4EnableOrSyncDrive()" title="Trạng thái &amp; đồng bộ Google Drive">
+              <span id="plt-drive-lib-icon">☁️</span>
+              <span id="plt-drive-lib-text">Chưa bật Drive</span>
+            </button>
+            <span id="plt-drive-lib-hint" style="font-size:11.5px;color:var(--text-muted);">Chạm để bật hoặc đồng bộ ngay</span>
+          </div>
           <div class="wrong-bank-bar" id="wrong-bank-bar">
             <button type="button" class="wrong-bank-btn v4-guest-lockable" id="btn-open-wrong-bank" onclick="openWrongBankModal()">🎯 Ôn lại câu sai toàn kho (0 câu)</button>
             <select id="wrong-bank-subject" onchange="updateWrongBankBadge()" style="padding:6px 9px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12.5px;">
@@ -3837,6 +4304,29 @@
             </select>
           </div>
           <div class="catalog-grid" id="catalog-grid"></div>
+        </div>
+        <div id="lib-panel-community" style="display:none;">
+          <div class="plt-comm-toolbar">
+            <span style="font-size:13px;font-weight:600;color:var(--text-muted);" id="plt-comm-status">Chạm để tải kho đề cộng đồng...</span>
+            <button type="button" class="btn btn-xs" id="plt-comm-refresh" onclick="pltLoadCommunityExams(true)">🔄 Làm mới</button>
+          </div>
+          <div class="plt-comm-search-row">
+            <input type="search" id="plt-comm-search" placeholder="🔍 Tìm tên đề, ghi chú, người đăng..." oninput="pltResetCommPageAndRender()">
+            <select id="plt-comm-sort" onchange="pltResetCommPageAndRender()">
+              <option value="newest">Mới nhất</option>
+              <option value="popular">Tải nhiều nhất</option>
+            </select>
+          </div>
+          <div class="plt-comm-filter-block">
+            <div class="plt-comm-chip-row" id="plt-comm-chips-grade"></div>
+            <div class="plt-comm-chip-row" id="plt-comm-chips-subject"></div>
+            <div class="plt-comm-chip-row" id="plt-comm-chips-term"></div>
+            <div class="plt-comm-chip-row" id="plt-comm-chips-type"></div>
+          </div>
+          <div class="plt-comm-grid" id="plt-comm-grid"></div>
+          <div class="plt-comm-more-wrap" id="plt-comm-more-wrap" style="display:none;">
+            <button type="button" class="btn btn-sm" id="plt-comm-more-btn" onclick="pltLoadMoreCommunity()">Xem thêm</button>
+          </div>
         </div>
       </div>
 
@@ -5483,6 +5973,7 @@
           <div class="progress-mini"><span style="width:${pct}%"></span></div>
           <div class="exam-item-actions" onclick="event.stopPropagation()">
             <button class="btn btn-xs v4-guest-lockable" onclick="openExamMetaModal('${e.id}')" title="Đổi tên / Chuyển lớp hoặc môn">✏️ Đổi tên / Môn</button>
+            <button class="btn btn-xs btn-share" onclick="openShareExamModal('${e.id}')" title="Phân loại &amp; chia sẻ file .json">📤 Chia sẻ</button>
             <button class="btn btn-xs btn-reset-strong" onclick="resetExamById('${e.id}')" title="Làm lại đề này">↺</button>
             <button class="btn btn-xs btn-danger" onclick="deleteExam('${e.id}')" title="Xóa đề">🗑</button>
           </div>
@@ -6105,28 +6596,55 @@
         return;
       }
 
-      let questions = [], title = "Đề thi mới", subject = "Chung";
+      let questions = [], title = "Đề thi mới", subject = "Chung", importedMeta = null, incomingId = null;
       if (Array.isArray(obj)) {
         questions = obj;
       } else if (obj && Array.isArray(obj.questions)) {
         questions = obj.questions;
         if (obj.title) title = obj.title;
         if (obj.subject) subject = obj.subject;
+        if (obj.id) incomingId = String(obj.id);
+        if (obj.shareMeta && typeof obj.shareMeta === "object") {
+          importedMeta = {
+            grade: String(obj.shareMeta.grade || "").trim(),
+            subject: String(obj.shareMeta.subject || "").trim(),
+            examTerm: String(obj.shareMeta.examTerm || "").trim(),
+            examType: String(obj.shareMeta.examType || "").trim(),
+            note: String(obj.shareMeta.note || "").trim().slice(0, 120),
+            authorName: String(obj.shareMeta.authorName || "Ẩn danh").trim(),
+            sharedAt: obj.shareMeta.sharedAt || "",
+            appVersion: obj.shareMeta.appVersion || "v4.1"
+          };
+          if (importedMeta.subject) subject = importedMeta.subject;
+        }
       } else {
         throw new Error("Không tìm thấy mảng 'questions' trong file JSON.");
       }
 
       const norm = normalizeQuestions(questions);
+      const metaGrade = (importedMeta && ["Lớp 10", "Lớp 11", "Lớp 12"].includes(importedMeta.grade))
+        ? importedMeta.grade
+        : db.activeGrade;
       const targetFolder = ensureFolder(
-        forcedFolder || (db.activeFolder !== "ALL" && parseFolderParts(db.activeFolder).grade === db.activeGrade
-          ? db.activeFolder
-          : formatFolderName(db.activeGrade, subject))
+        forcedFolder || (importedMeta && importedMeta.subject
+          ? formatFolderName(metaGrade, importedMeta.subject)
+          : (db.activeFolder !== "ALL" && parseFolderParts(db.activeFolder).grade === db.activeGrade
+              ? db.activeFolder
+              : formatFolderName(db.activeGrade, subject)))
       );
-      const id = uid();
+      const existingIds = new Set(db.exams.map(e => e && e.id).filter(Boolean));
+      const randPart = Math.random().toString(36).slice(2, 7);
+      const id = (incomingId && !existingIds.has(incomingId))
+        ? incomingId
+        : `imp_${Date.now()}_${randPart}`;
+      const examPayload = { title, subject, questions: norm, updatedAt: Date.now() };
+      if (importedMeta) examPayload.shareMeta = importedMeta;
       db.exams.push({
         id,
         folder: targetFolder,
-        exam: { title, subject, questions: norm },
+        exam: examPayload,
+        shareMeta: importedMeta || undefined,
+        updatedAt: Date.now(),
         progress: makeDefaultProgress(norm)
       });
       db.activeExamId = id;
@@ -6148,7 +6666,7 @@
           const obj = JSON.parse(reader.result);
           ingestObject(obj, null);
         } catch (err) {
-          alert(`File "${file.name}" lỗi JSON: ${err.message}`);
+          if (typeof showToast === "function") showToast(`⚠ File "${file.name}" lỗi JSON: ${err.message}`);
         }
       };
       reader.readAsText(file, "UTF-8");
@@ -6181,7 +6699,7 @@
         document.getElementById("paste-new-folder").value = "";
         document.getElementById("paste-area").classList.remove("open");
       } catch (err) {
-        alert("Nội dung JSON lỗi: " + err.message);
+        if (typeof showToast === "function") showToast("⚠ Nội dung JSON lỗi: " + err.message);
       }
     }
 
@@ -10927,7 +11445,12 @@ YÊU CẦU:
         const { subject } = parseFolderParts(e.folder);
         const eTopic = e.exam && e.exam.topic ? String(e.exam.topic).trim() : "";
         const eLevels = getExamLevels(e).slice(0, 4);
+        const sMeta = (e.exam && e.exam.shareMeta) || e.shareMeta || null;
         const tagParts = [];
+        if (sMeta && sMeta.grade) tagParts.push(`<span class="exam-tag exam-tag-meta">${escapeHtml(sMeta.grade)}</span>`);
+        if (sMeta && sMeta.subject) tagParts.push(`<span class="exam-tag exam-tag-meta">${escapeHtml(sMeta.subject)}</span>`);
+        if (sMeta && sMeta.examTerm) tagParts.push(`<span class="exam-tag exam-tag-meta">${escapeHtml(sMeta.examTerm)}</span>`);
+        if (sMeta && sMeta.examType) tagParts.push(`<span class="exam-tag exam-tag-meta">${escapeHtml(sMeta.examType)}</span>`);
         if (eTopic) tagParts.push(`<span class="exam-tag">${escapeHtml(eTopic)}</span>`);
         if (st.tl > 0) tagParts.push(`<span class="exam-tag">${st.tl} TL</span>`);
         eLevels.forEach(lv => tagParts.push(`<span class="exam-tag ${levelBadgeClass(lv)}">${escapeHtml(lv)}</span>`));
@@ -10945,6 +11468,7 @@ YÊU CẦU:
           <div class="progress-mini"><span style="width:${pct}%"></span></div>
           <div class="exam-item-actions" onclick="event.stopPropagation()">
             <button class="btn btn-xs v4-guest-lockable" onclick="openExamMetaModal('${e.id}')" title="Chỉnh sửa tên, lớp, môn, chuyên đề, mức độ">✏️ Sửa đề</button>
+            <button class="btn btn-xs btn-share" onclick="openShareExamModal('${e.id}')" title="Phân loại &amp; chia sẻ file .json">📤 Chia sẻ</button>
             <button class="btn btn-xs btn-dup" onclick="duplicateExam('${e.id}')" title="Nhân bản đề này">📋 Nhân bản</button>
             <button class="btn btn-xs btn-reset-strong" onclick="resetExamById('${e.id}')" title="Làm lại đề này">↺</button>
             <button class="btn btn-xs btn-danger" onclick="deleteExam('${e.id}')" title="Xóa đề">🗑</button>
@@ -16419,6 +16943,10 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   let isCloudHydrated = false; // Khóa chống đồng bộ ngược lên Drive khi chưa đọc xong Drive của tài khoản hiện tại
   let tokenExpired = false;
   let isGuestMode = false;
+  let driveSyncState = 'disabled_or_skipped'; // synced | disabled_or_skipped | expired | error | syncing
+  let lastSyncedHHMM = '';
+  let pendingManualDriveConnect = false;
+  let pendingDriveConflict = null;
   let pendingGuestMerge = null; // { examsData, stateData, examCount, answeredCount, createdByGuest }
   const GUEST_EXAMS_KEY = window._pltIso.GUEST_EXAMS_KEY;
   const GUEST_STATE_KEY = window._pltIso.GUEST_STATE_KEY;
@@ -16466,6 +16994,10 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     isCloudHydrated = false;
     isSyncing = false;
     isGuestMode = false;
+    driveSyncState = 'disabled_or_skipped';
+    lastSyncedHHMM = '';
+    pendingManualDriveConnect = false;
+    pendingDriveConflict = null;
     pendingGuestMerge = null;
     driveFileIds = { exams: null, state: null };
     syncIsoSession();
@@ -16534,12 +17066,67 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
 
   function setCloudStatus(text, level) {
     const el = document.getElementById('v4-cloud-status');
-    if (!el) return;
-    el.textContent = text;
-    el.classList.remove('ok', 'warn', 'guest');
-    if (level === 'ok') el.classList.add('ok');
-    if (level === 'warn') el.classList.add('warn');
-    if (level === 'guest') el.classList.add('guest');
+    if (el) {
+      el.textContent = text;
+      el.classList.remove('ok', 'warn', 'guest');
+      if (level === 'ok') el.classList.add('ok');
+      if (level === 'warn') el.classList.add('warn');
+      if (level === 'guest') el.classList.add('guest');
+    }
+    syncDriveStatusUI();
+  }
+
+  function setDriveSyncState(state, hhmm) {
+    driveSyncState = state;
+    if (hhmm) lastSyncedHHMM = hhmm;
+    if (state === 'synced') {
+      const t = lastSyncedHHMM || formatHHMM();
+      lastSyncedHHMM = t;
+      setCloudStatus(`☁️ Đã đồng bộ ${t}`, 'ok');
+    } else if (state === 'syncing') {
+      setCloudStatus('☁️ Đang đồng bộ...', 'warn');
+    } else if (state === 'expired') {
+      setCloudStatus('⚠ Hết hạn phiên Drive', 'warn');
+    } else if (state === 'error') {
+      setCloudStatus('⚠ Lỗi mạng/Đồng bộ', 'warn');
+    } else {
+      setCloudStatus(isGuestMode ? '👤 Chế độ Khách (Lưu tạm trên máy)' : '☁️ Chưa bật Drive', isGuestMode ? 'guest' : '');
+    }
+    syncDriveStatusUI();
+  }
+
+  function syncDriveStatusUI() {
+    const meta = {
+      synced: { icon: '✅', label: `Đã đồng bộ${lastSyncedHHMM ? ' ' + lastSyncedHHMM : ''}`, hint: 'Chạm để đồng bộ lại ngay', desc: 'Dữ liệu học tập đang được sao lưu riêng trên Google Drive (appDataFolder).', btn: '☁️ Đồng bộ Drive ngay', disabled: false },
+      disabled_or_skipped: { icon: '☁️', label: 'Chưa bật Drive', hint: 'Chạm để bật đồng bộ không cần đăng xuất', desc: 'Bạn đã bỏ qua cấp quyền Drive trước đó. Bấm nút bên dưới để bật lại bất cứ lúc nào.', btn: '☁️ Bật Drive ngay', disabled: false },
+      expired: { icon: '⏳', label: 'Hết hạn phiên Drive', hint: 'Chạm để gia hạn phiên (không mất bài)', desc: 'Phiên cấp quyền Google Drive đã hết hạn sau ~1 giờ. Bấm để làm mới quyền.', btn: '🔄 Gia hạn & Đồng bộ Drive', disabled: false },
+      error: { icon: '⚠️', label: 'Lỗi mạng/Đồng bộ', hint: 'Chạm để thử lại', desc: 'Không thể kết nối Google Drive lúc này. Dữ liệu vẫn an toàn trên máy bạn.', btn: '🔄 Thử đồng bộ lại', disabled: false },
+      syncing: { icon: '🔄', label: 'Đang đồng bộ...', hint: 'Vui lòng chờ giây lát', desc: 'Đang kiểm tra và đồng bộ dữ liệu với Google Drive...', btn: '⏳ Đang đồng bộ...', disabled: true }
+    };
+    const m = meta[driveSyncState] || meta.disabled_or_skipped;
+    const cls = `plt-drive-chip st-${driveSyncState}`;
+
+    const libChip = document.getElementById('plt-drive-lib-chip');
+    if (libChip) { libChip.className = cls; libChip.disabled = m.disabled; }
+    const libIcon = document.getElementById('plt-drive-lib-icon');
+    if (libIcon) libIcon.textContent = m.icon;
+    const libText = document.getElementById('plt-drive-lib-text');
+    if (libText) libText.textContent = m.label;
+    const libHint = document.getElementById('plt-drive-lib-hint');
+    if (libHint) libHint.textContent = m.hint;
+
+    const setBadge = document.getElementById('plt-drive-set-badge');
+    if (setBadge) setBadge.className = `plt-drive-chip st-${driveSyncState}`;
+    const setIcon = document.getElementById('plt-drive-set-icon');
+    if (setIcon) setIcon.textContent = m.icon;
+    const setStatus = document.getElementById('plt-drive-set-status');
+    if (setStatus) setStatus.textContent = m.label;
+    const setTime = document.getElementById('plt-drive-set-time');
+    if (setTime) setTime.textContent = lastSyncedHHMM ? `Gần nhất: ${lastSyncedHHMM}` : '';
+    const setDesc = document.getElementById('plt-drive-set-desc');
+    if (setDesc) setDesc.innerHTML = m.desc;
+    const setBtn = document.getElementById('plt-drive-set-btn');
+    if (setBtn) { setBtn.textContent = m.btn; setBtn.disabled = m.disabled; }
   }
 
   function updateAccountUI() {
@@ -16723,10 +17310,10 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   async function driveFetch(url, opts) {
     const headers = Object.assign({ Authorization: `Bearer ${accessToken}` }, (opts && opts.headers) || {});
     const res = await fetch(url, Object.assign({}, opts, { headers }));
-    if (res.status === 401) {
+    if (res.status === 401 || res.status === 403) {
       tokenExpired = true;
       syncIsoSession();
-      setCloudStatus('⚠ Phiên Google hết hạn — Bấm đồng bộ lại', 'warn');
+      setDriveSyncState('expired');
       throw new Error('TOKEN_EXPIRED_401');
     }
     return res;
@@ -16843,20 +17430,238 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   }
 
   // Chốt chặn 3: Chống đồng bộ ngược khi tài khoản mới chưa có file trên Drive
-  async function initialSyncAfterLogin() {
+  function countAnsweredMap(progMap) {
+    let n = 0;
+    if (!progMap || typeof progMap !== 'object') return 0;
+    Object.values(progMap).forEach(p => {
+      if (p && p.answers && typeof p.answers === 'object') n += Object.keys(p.answers).length;
+    });
+    return n;
+  }
+
+  function summarizeSide(examsData, stateData, updatedAtFallback) {
+    const examsArr = (examsData && Array.isArray(examsData.exams)) ? examsData.exams : [];
+    const progMap = (stateData && stateData.progress && typeof stateData.progress === 'object') ? stateData.progress : {};
+    const streakObj = (stateData && stateData.streakState && typeof stateData.streakState === 'object') ? stateData.streakState : {};
+    const histArr = (stateData && Array.isArray(stateData.examHistory)) ? stateData.examHistory : [];
+    const ts = Math.max(
+      Number(examsData && examsData.updatedAt) || 0,
+      Number(stateData && stateData.updatedAt) || 0,
+      Number(updatedAtFallback) || 0
+    );
+    return {
+      examCount: examsArr.length,
+      answeredCount: countAnsweredMap(progMap),
+      bestStreak: Number(streakObj.bestStreak) || 0,
+      streak: Number(streakObj.streak) || 0,
+      historyCount: histArr.length,
+      updatedAt: ts,
+      examIds: examsArr.map(e => e && e.id).filter(Boolean).sort().join(',')
+    };
+  }
+
+  function hasMeaningfulConflict(localSum, remoteSum, localDirty) {
+    const localHas = localSum.examCount > 0 || localSum.answeredCount > 0 || localSum.bestStreak > 0 || localSum.historyCount > 0;
+    const remoteHas = remoteSum.examCount > 0 || remoteSum.answeredCount > 0 || remoteSum.bestStreak > 0 || remoteSum.historyCount > 0;
+    if (!localHas || !remoteHas) return false;
+    if (localSum.examCount !== remoteSum.examCount) return true;
+    if (localSum.examIds !== remoteSum.examIds) return true;
+    if (localSum.answeredCount !== remoteSum.answeredCount) return true;
+    if (localSum.bestStreak !== remoteSum.bestStreak) return true;
+    if (localSum.historyCount !== remoteSum.historyCount) return true;
+    if (localDirty && localSum.updatedAt && remoteSum.updatedAt && Math.abs(localSum.updatedAt - remoteSum.updatedAt) > 2000) return true;
+    return false;
+  }
+
+  function formatTsShort(ts) {
+    if (!ts) return 'Chưa rõ';
+    try {
+      const d = new Date(ts);
+      return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')} ${formatHHMM(d)}`;
+    } catch (_) { return 'Chưa rõ'; }
+  }
+
+  function openDriveConflictModal(conflict) {
+    pendingDriveConflict = conflict;
+    const ls = conflict.localSum;
+    const rs = conflict.remoteSum;
+    const lEl = document.getElementById('plt-conflict-local-info');
+    const rEl = document.getElementById('plt-conflict-remote-info');
+    if (lEl) {
+      lEl.innerHTML = `
+        <div>• Đề thi: <strong>${ls.examCount}</strong></div>
+        <div>• Đã trả lời: <strong>${ls.answeredCount}</strong> câu</div>
+        <div>• Streak cao nhất: <strong>${ls.bestStreak}</strong></div>
+        <div>• Lịch sử thi: <strong>${ls.historyCount}</strong> lần</div>
+        <div style="color:var(--text-muted);font-size:11.5px;margin-top:4px;">Cập nhật: ${formatTsShort(ls.updatedAt)}</div>
+      `;
+    }
+    if (rEl) {
+      rEl.innerHTML = `
+        <div>• Đề thi: <strong>${rs.examCount}</strong></div>
+        <div>• Đã trả lời: <strong>${rs.answeredCount}</strong> câu</div>
+        <div>• Streak cao nhất: <strong>${rs.bestStreak}</strong></div>
+        <div>• Lịch sử thi: <strong>${rs.historyCount}</strong> lần</div>
+        <div style="color:var(--text-muted);font-size:11.5px;margin-top:4px;">Cập nhật: ${formatTsShort(rs.updatedAt)}</div>
+      `;
+    }
+    document.getElementById('plt-drive-conflict-modal')?.classList.add('open');
+  }
+
+  function mergeExamsData(localE, remoteE, forEmail) {
+    const map = new Map();
+    const put = (entry) => {
+      if (!entry || !entry.id) return;
+      const prev = map.get(entry.id);
+      if (!prev) {
+        map.set(entry.id, JSON.parse(JSON.stringify(entry)));
+        return;
+      }
+      const pTs = Number(prev.updatedAt || (prev.exam && prev.exam.updatedAt) || 0);
+      const nTs = Number(entry.updatedAt || (entry.exam && entry.exam.updatedAt) || 0);
+      if (nTs >= pTs) {
+        map.set(entry.id, JSON.parse(JSON.stringify(entry)));
+      }
+    };
+    ((remoteE && Array.isArray(remoteE.exams)) ? remoteE.exams : []).forEach(put);
+    ((localE && Array.isArray(localE.exams)) ? localE.exams : []).forEach(put);
+    const mergedAppended = Object.assign({}, (remoteE && remoteE.appended) || {}, (localE && localE.appended) || {});
+    return {
+      version: '1.0',
+      updatedAt: Date.now(),
+      ownerEmail: normalizeEmail(forEmail),
+      exams: Array.from(map.values()),
+      appended: mergedAppended
+    };
+  }
+
+  function mergeStateData(localS, remoteS, forEmail) {
+    const l = localS || {};
+    const r = remoteS || {};
+    const mergedProg = {};
+    const allIds = new Set([...Object.keys(r.progress || {}), ...Object.keys(l.progress || {})]);
+    allIds.forEach(eid => {
+      const rp = (r.progress && r.progress[eid]) || null;
+      const lp = (l.progress && l.progress[eid]) || null;
+      if (rp && !lp) mergedProg[eid] = JSON.parse(JSON.stringify(rp));
+      else if (!rp && lp) mergedProg[eid] = JSON.parse(JSON.stringify(lp));
+      else {
+        const base = JSON.parse(JSON.stringify(rp));
+        base.answers = Object.assign({}, rp.answers || {}, lp.answers || {});
+        base.bookmarks = Array.from(new Set([...(rp.bookmarks || []), ...(lp.bookmarks || [])]));
+        mergedProg[eid] = base;
+      }
+    });
+    const ls = l.streakState || {};
+    const rs = r.streakState || {};
+    const mergedStreak = {
+      streak: Math.max(Number(ls.streak) || 0, Number(rs.streak) || 0),
+      bestStreak: Math.max(Number(ls.bestStreak) || 0, Number(rs.bestStreak) || 0),
+      shields: Math.max(Number(ls.shields) || 0, Number(rs.shields) || 0),
+      hintCredits: Math.max(Number(ls.hintCredits) || 0, Number(rs.hintCredits) || 0),
+      soundOn: ls.soundOn !== false,
+      streakSkippedCount: Math.min(Number(ls.streakSkippedCount) || 0, Number(rs.streakSkippedCount) || 0)
+    };
+    const histMap = new Map();
+    [...(r.examHistory || []), ...(l.examHistory || [])].forEach(h => {
+      if (!h) return;
+      const key = `${h.examId || ''}_${h.date || h.finishedAt || ''}_${h.score || ''}`;
+      if (!histMap.has(key)) histMap.set(key, h);
+    });
+    const mergedHist = Array.from(histMap.values())
+      .sort((a, b) => (Number(b.finishedAt || b.ts || 0) - Number(a.finishedAt || a.ts || 0)))
+      .slice(0, 10);
+
+    return {
+      version: '1.0',
+      updatedAt: Date.now(),
+      ownerEmail: normalizeEmail(forEmail),
+      edits: Object.assign({}, r.edits || {}, l.edits || {}),
+      progress: mergedProg,
+      streakState: mergedStreak,
+      profile: (l.profile && l.profile.configured) ? l.profile : (r.profile || l.profile || {}),
+      examHistory: mergedHist,
+      mastery: Object.assign({}, r.mastery || {}, l.mastery || {}),
+      appended: Object.assign({}, r.appended || {}, l.appended || {}),
+      theory: Object.assign({}, r.theory || {}, l.theory || {}),
+      theoryProg: Object.assign({}, r.theoryProg || {}, l.theoryProg || {}),
+      arPassages: (Array.isArray(l.arPassages) && l.arPassages.length >= (Array.isArray(r.arPassages) ? r.arPassages.length : 0)) ? l.arPassages : (r.arPassages || []),
+      pomo: l.pomo || r.pomo || {},
+      goal: l.goal || r.goal || 30,
+      notes: (String(l.notes || '').length >= String(r.notes || '').length) ? (l.notes || '') : (r.notes || ''),
+      spText: Object.assign({}, r.spText || {}, l.spText || {})
+    };
+  }
+
+  async function v4ResolveDriveConflict(choice) {
+    document.getElementById('plt-drive-conflict-modal')?.classList.remove('open');
+    const c = pendingDriveConflict;
+    pendingDriveConflict = null;
+    if (!c) return;
+    const expectedEmail = c.expectedEmail;
+    if (normalizeEmail(currentUser && currentUser.email) !== expectedEmail) {
+      if (typeof showToast === 'function') showToast('⚠ Tài khoản đã thay đổi — đã hủy xử lý xung đột.');
+      return;
+    }
+    isSyncing = true;
+    setDriveSyncState('syncing');
+    try {
+      let chosenE, chosenS;
+      if (choice === 'remote') {
+        chosenE = c.remoteExams || buildEmptyExamsPayload(expectedEmail);
+        chosenS = c.remoteState || buildEmptyStatePayload(expectedEmail);
+      } else if (choice === 'local') {
+        chosenE = c.localExams || buildEmptyExamsPayload(expectedEmail);
+        chosenS = c.localState || buildEmptyStatePayload(expectedEmail);
+      } else {
+        chosenE = mergeExamsData(c.localExams, c.remoteExams, expectedEmail);
+        chosenS = mergeStateData(c.localState, c.remoteState, expectedEmail);
+      }
+      applyCloudStateToApp(chosenE, chosenS, expectedEmail);
+      ownerEmail = expectedEmail;
+      isCloudHydrated = true;
+      syncIsoSession();
+      if (!window._pltIso.assertOwnershipBeforeWrite()) {
+        setDriveSyncState('error');
+        return;
+      }
+      if (choice === 'local' || choice === 'merge') {
+        await Promise.all([
+          driveUpsertJSON(DRIVE_EXAMS_FILE, 'exams', chosenE),
+          driveUpsertJSON(DRIVE_STATE_FILE, 'state', chosenS)
+        ]);
+      }
+      writeLocalCache(chosenE, chosenS, false);
+      tokenExpired = false;
+      syncIsoSession();
+      setDriveSyncState('synced', formatHHMM());
+      if (typeof showToast === 'function') {
+        showToast(choice === 'merge' ? '✅ Đã gộp dữ liệu máy & Drive thành công!' : (choice === 'remote' ? '☁️ Đã tải bản trên Google Drive!' : '📱 Đã đẩy bản trên máy lên Google Drive!'));
+      }
+    } catch (err) {
+      if (String(err.message || '').includes('TOKEN_EXPIRED_401')) return;
+      setDriveSyncState('error');
+    } finally {
+      isSyncing = false;
+    }
+  }
+
+  // Chốt chặn 3: Chống đồng bộ ngược khi tài khoản mới chưa có file trên Drive + D3 Phát hiện xung đột
+  async function initialSyncAfterLogin(opts) {
     if (!accessToken || !currentEmailHash || !currentUser || !currentUser.email) return;
+    if (isSyncing) return;
+    const allowConflict = Boolean(opts && opts.allowConflictModal);
     const expectedEmail = normalizeEmail(currentUser.email);
     const expectedHash = currentEmailHash;
     isCloudHydrated = false;
     isSyncing = true;
     syncIsoSession();
-    setCloudStatus('☁️ Đang đồng bộ...', 'warn');
+    setDriveSyncState('syncing');
     try {
       const [eMeta, sMeta] = await Promise.all([
         driveFindFile(DRIVE_EXAMS_FILE),
         driveFindFile(DRIVE_STATE_FILE)
       ]);
-      // Chặn race condition nếu người dùng đã đổi tài khoản/đăng xuất giữa chừng
       if (currentEmailHash !== expectedHash || normalizeEmail(currentUser && currentUser.email) !== expectedEmail) {
         return;
       }
@@ -16874,6 +17679,26 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       const localExams = readLocalCache(cacheKeyExams(), expectedEmail);
       const localState = readLocalCache(cacheKeyState(), expectedEmail);
 
+      // D3: Kiểm tra xung đột giữa local & Drive khi bật lại quyền Drive hoặc cả 2 đều có dữ liệu khác nhau
+      const localDirty = Boolean((localExams && localExams.dirty) || (localState && localState.dirty));
+      const localSum = summarizeSide(localExams && localExams.data, localState && localState.data, Math.max((localExams && localExams.updatedAt) || 0, (localState && localState.updatedAt) || 0));
+      const remoteSum = summarizeSide(remoteExams, remoteState, 0);
+
+      if ((allowConflict || localDirty) && hasMeaningfulConflict(localSum, remoteSum, localDirty)) {
+        isSyncing = false;
+        setDriveSyncState('error');
+        openDriveConflictModal({
+          expectedEmail,
+          localExams: localExams ? localExams.data : buildEmptyExamsPayload(expectedEmail),
+          localState: localState ? localState.data : buildEmptyStatePayload(expectedEmail),
+          remoteExams,
+          remoteState,
+          localSum,
+          remoteSum
+        });
+        return;
+      }
+
       const useLocalExams = Boolean(
         localExams && localExams.dirty && (!remoteExams || (localExams.updatedAt || 0) >= (remoteExams.updatedAt || 0))
       );
@@ -16881,7 +17706,6 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
         localState && localState.dirty && (!remoteState || (localState.updatedAt || 0) >= (remoteState.updatedAt || 0))
       );
 
-      // Nếu Drive KHÔNG có file cho tài khoản B: chỉ lấy cache riêng của B (nếu có), còn lại khởi tạo RỖNG SẠCH
       const finalExams = useLocalExams
         ? localExams.data
         : (remoteExams || (localExams && localExams.data) || buildEmptyExamsPayload(expectedEmail));
@@ -16891,7 +17715,6 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
 
       applyCloudStateToApp(finalExams, finalState, expectedEmail);
 
-      // Chỉ bật isCloudHydrated = true sau khi đã đọc/khởi tạo xong cho tài khoản hiện tại
       ownerEmail = expectedEmail;
       isCloudHydrated = true;
       syncIsoSession();
@@ -16907,17 +17730,39 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
 
       tokenExpired = false;
       syncIsoSession();
-      setCloudStatus(`☁️ Đã đồng bộ ${formatHHMM()}`, 'ok');
+      setDriveSyncState('synced', formatHHMM());
     } catch (err) {
       if (String(err.message || '').includes('TOKEN_EXPIRED_401')) return;
       if (String(err.message || '').includes('OWNERSHIP_MISMATCH_BLOCKED')) {
-        setCloudStatus('⚠ Đã chặn ghi do lệch tài khoản', 'warn');
+        setDriveSyncState('error');
         return;
       }
-      setCloudStatus('⚠ Lỗi đồng bộ — đang giữ bản đệm cục bộ', 'warn');
+      setDriveSyncState('error');
     } finally {
       isSyncing = false;
     }
+  }
+
+  function v4EnableOrSyncDrive() {
+    if (isGuestMode) {
+      v4UpgradeFromGuest();
+      return;
+    }
+    if (isSyncing || driveSyncState === 'syncing') return;
+    if (!currentUser || !currentUser.email) {
+      v4GoogleSignIn();
+      return;
+    }
+    if (!accessToken || tokenExpired || driveSyncState === 'disabled_or_skipped' || driveSyncState === 'expired') {
+      if (!checkPreconditions()) {
+        setDriveSyncState('error');
+        return;
+      }
+      pendingManualDriveConnect = true;
+      ensureTokenClient().requestAccessToken({ prompt: tokenExpired ? '' : 'consent' });
+      return;
+    }
+    initialSyncAfterLogin({ allowConflictModal: true });
   }
 
   async function pushToDriveNow() {
@@ -16939,12 +17784,12 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       return;
     }
     isSyncing = true;
-    setCloudStatus('☁️ Đang đồng bộ...', 'warn');
+    setDriveSyncState('syncing');
     try {
       const ePayload = await buildExamsPayload();
       const sPayload = buildStatePayload();
       if (!writeLocalCache(ePayload, sPayload, true)) {
-        setCloudStatus('⚠ Đã chặn ghi do lệch tài khoản', 'warn');
+        setDriveSyncState('error');
         return;
       }
       await Promise.all([
@@ -16954,10 +17799,10 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       writeLocalCache(ePayload, sPayload, false);
       tokenExpired = false;
       syncIsoSession();
-      setCloudStatus(`☁️ Đã đồng bộ ${formatHHMM()}`, 'ok');
+      setDriveSyncState('synced', formatHHMM());
     } catch (err) {
       if (String(err.message || '').includes('TOKEN_EXPIRED_401')) return;
-      setCloudStatus('⚠ Chưa đẩy được lên Drive (đã lưu cục bộ)', 'warn');
+      setDriveSyncState('error');
     } finally {
       isSyncing = false;
     }
@@ -17014,9 +17859,24 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       scope: GOOGLE_SCOPES,
       callback: async (resp) => {
         if (!resp || resp.error || !resp.access_token) {
-          showAuthMsg(`Đăng nhập chưa hoàn tất: ${escapeHtml((resp && resp.error) || 'Không nhận được token.')}`, true);
+          const errName = String((resp && resp.error) || '');
+          const isCancel = /access_denied|popup_closed|interaction_required|user_cancel/i.test(errName);
+          if (pendingManualDriveConnect) {
+            pendingManualDriveConnect = false;
+            setDriveSyncState('disabled_or_skipped');
+            if (typeof showToast === 'function') {
+              showToast('☁️ Bạn chưa bật quyền Drive. Có thể bật lại bất cứ lúc nào trong Kho đề hoặc Cài đặt.');
+            }
+            return;
+          }
+          if (isCancel) {
+            setDriveSyncState('disabled_or_skipped');
+          }
+          showAuthMsg(`Đăng nhập chưa hoàn tất: ${escapeHtml(errName || 'Không nhận được token.')}`, true);
           return;
         }
+        const isManualReconnect = pendingManualDriveConnect;
+        pendingManualDriveConnect = false;
         const newAccessToken = resp.access_token;
         clearAuthMsg();
         try {
@@ -17051,7 +17911,7 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
 
           updateAccountUI();
           document.getElementById('v4-auth-gate')?.classList.add('hidden');
-          await initialSyncAfterLogin();
+          await initialSyncAfterLogin({ allowConflictModal: isManualReconnect });
 
           // Chốt chặn 4: Chỉ hỏi gộp dữ liệu Khách khi thực sự đi từ chế độ Khách sang Google trong phiên này
           if (wasGuest && guestSnapshot && guestSnapshot.createdByGuest) {
@@ -17358,6 +18218,9 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
   });
 
   window.resetRuntimeSessionState = resetRuntimeSessionState;
+  window.v4EnableOrSyncDrive = v4EnableOrSyncDrive;
+  window.v4ResolveDriveConflict = v4ResolveDriveConflict;
+  window.v4GetCurrentGoogleName = () => (!isGuestMode && currentUser && currentUser.name) ? currentUser.name : '';
   window.v4IsGuestMode = () => isGuestMode;
   window.v4EnterGuestMode = v4EnterGuestMode;
   window.v4UpgradeFromGuest = v4UpgradeFromGuest;
@@ -17620,13 +18483,19 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
 
   function switchLibMainTab(tab) {
     const isMy = tab === "my";
+    const isCat = tab === "catalog";
+    const isComm = tab === "community";
     document.getElementById("tab-lib-my")?.classList.toggle("active", isMy);
-    document.getElementById("tab-lib-catalog")?.classList.toggle("active", !isMy);
+    document.getElementById("tab-lib-catalog")?.classList.toggle("active", isCat);
+    document.getElementById("tab-lib-community")?.classList.toggle("active", isComm);
     const pMy = document.getElementById("lib-panel-my");
     const pCat = document.getElementById("lib-panel-catalog");
+    const pComm = document.getElementById("lib-panel-community");
     if (pMy) pMy.style.display = isMy ? "block" : "none";
-    if (pCat) pCat.style.display = isMy ? "none" : "block";
-    if (!isMy) loadCatalogIfNeeded();
+    if (pCat) pCat.style.display = isCat ? "block" : "none";
+    if (pComm) pComm.style.display = isComm ? "block" : "none";
+    if (isCat) loadCatalogIfNeeded();
+    else if (isComm && typeof window.pltLoadCommunityExams === "function") window.pltLoadCommunityExams(false);
     else updateWrongBankBadge();
   }
 
@@ -17869,6 +18738,25 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
         <span id="v4-set-prof-summary" style="font-size:13px;font-weight:600;color:var(--text);">Học sinh • Lớp 12</span>
         <button type="button" class="btn btn-sm" onclick="closeSettingsModal();openProfileModal()">✏️ Sửa hồ sơ</button>
+      </div>
+    </div>
+
+    <div class="field v4-drive-only" style="border-top:1px solid var(--border);padding-top:10px;margin-top:8px;">
+      <label>Đồng bộ Google Drive (appDataFolder)</label>
+      <div class="plt-drive-ctrl-card">
+        <div class="plt-drive-ctrl-head">
+          <span class="plt-drive-chip st-disabled_or_skipped" id="plt-drive-set-badge" style="cursor:default;">
+            <span id="plt-drive-set-icon">☁️</span>
+            <span id="plt-drive-set-status">Chưa bật Drive</span>
+          </span>
+          <span id="plt-drive-set-time" style="font-size:11.5px;color:var(--text-muted);"></span>
+        </div>
+        <div id="plt-drive-set-desc" style="font-size:12px;color:var(--text-muted);line-height:1.45;">
+          Chỉ dùng quyền tối thiểu <code>drive.appdata</code> để lưu riêng dữ liệu học tập trên Google Drive của bạn.
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="plt-drive-set-btn" onclick="v4EnableOrSyncDrive()" style="width:100%;justify-content:center;">
+          ☁️ Bật / Đồng bộ Drive ngay
+        </button>
       </div>
     </div>
   </div>
@@ -21507,5 +22395,1103 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
 </script>
 <!-- ==================== /HỌC LƯỚT (SWIPE STUDY MODE) ==================== -->
 
+
+<!-- ==================== LƯỢT 1: MODAL XUNG ĐỘT DRIVE (D3) ==================== -->
+<div class="modal-backdrop" id="plt-drive-conflict-modal" role="dialog" aria-modal="true" aria-label="Phát hiện dữ liệu khác nhau giữa máy và Google Drive" style="z-index:26800;">
+  <div class="modal" style="max-width:480px;text-align:center;">
+    <div style="font-size:32px;margin-bottom:4px;">⚖️</div>
+    <h3 style="margin:0 0 6px;">Phát hiện dữ liệu khác nhau</h3>
+    <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.5;">
+      Cả dữ liệu trên máy và trên Google Drive đều có bài học khác nhau. Chọn cách xử lý an toàn bên dưới:
+    </p>
+    <div class="plt-conflict-grid">
+      <div class="plt-conflict-box">
+        <h4>📱 Trên máy này</h4>
+        <div id="plt-conflict-local-info"></div>
+      </div>
+      <div class="plt-conflict-box">
+        <h4>☁️ Trên Google Drive</h4>
+        <div id="plt-conflict-remote-info"></div>
+      </div>
+    </div>
+    <div class="plt-conflict-actions">
+      <button type="button" class="btn btn-primary" onclick="v4ResolveDriveConflict('merge')">🔀 Gộp cả 2 (Khuyên dùng)</button>
+      <button type="button" class="btn" onclick="v4ResolveDriveConflict('remote')">☁️ Lấy bản trên Drive</button>
+      <button type="button" class="btn" onclick="v4ResolveDriveConflict('local')">📱 Đẩy bản trên máy lên Drive</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LƯỢT 1: MODAL / BOTTOM SHEET PHÂN LOẠI & CHIA SẺ .JSON (S1, S2, S4) ==================== -->
+<div class="modal-backdrop plt-share-backdrop" id="plt-share-modal" role="dialog" aria-modal="true" aria-label="Phân loại và chia sẻ đề thi" style="z-index:26900;">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+      <h3 style="margin:0;">📤 Phân loại &amp; Chia sẻ đề</h3>
+      <button type="button" class="btn btn-xs" onclick="closeShareExamModal()">✕</button>
+    </div>
+
+    <div class="field">
+      <label for="plt-share-title">Tên đề hiển thị <span class="plt-share-req">*</span></label>
+      <input type="text" id="plt-share-title" maxlength="100" placeholder="Ví dụ: Đề ôn tập giữa kì 1 Toán 12" style="width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:14px;">
+    </div>
+
+    <div class="field">
+      <label>Lớp <span class="plt-share-req">*</span></label>
+      <div class="plt-chip-group" id="plt-share-grades"></div>
+    </div>
+
+    <div class="field">
+      <label>Môn học <span class="plt-share-req">*</span></label>
+      <div class="plt-chip-group" id="plt-share-subjects"></div>
+    </div>
+
+    <div class="field">
+      <label>Kì thi / Mục đích <span class="plt-share-req">*</span></label>
+      <div class="plt-chip-group" id="plt-share-terms"></div>
+    </div>
+
+    <div class="field">
+      <label>Loại đề <span class="plt-share-req">*</span></label>
+      <div class="plt-chip-group" id="plt-share-types"></div>
+    </div>
+
+    <div class="field">
+      <label for="plt-share-note">Ghi chú / Trường / Nguồn (tùy chọn)</label>
+      <input type="text" id="plt-share-note" maxlength="120" placeholder="Ví dụ: Đề trường THPT Chuyên... hoặc mã đề 101" oninput="updateShareNoteCount()" style="width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:14px;">
+      <div class="plt-share-note-row">
+        <span>Tối đa 120 ký tự</span>
+        <span id="plt-share-note-count">0/120</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="plt-share-author">Tên người chia sẻ</label>
+      <div class="plt-author-row">
+        <input type="text" id="plt-share-author" maxlength="50" placeholder="Ẩn danh" style="flex:1;min-width:160px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:14px;">
+        <label class="plt-anon-toggle">
+          <input type="checkbox" id="plt-share-anon" onchange="toggleShareAnon()"> Ẩn tên
+        </label>
+      </div>
+    </div>
+
+    <div id="plt-share-err" class="plt-share-err"></div>
+
+    <div class="plt-share-actions">
+      <button type="button" class="btn btn-primary" onclick="pltShareExamNative()">📤 Gửi nhanh (Zalo / Messenger / Khác)</button>
+      <button type="button" class="btn" onclick="pltDownloadLabeledExam()">⬇️ Tải file .json đã gắn nhãn</button>
+      <button type="button" class="btn" id="plt-btn-community-publish" onclick="pltPublishToCommunity()" style="border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.1);color:#047857;">🌍 Đăng lên Kho cộng đồng</button>
+    </div>
+  </div>
+</div>
+
+<script id="plt-turn1-share-script">
+(function () {
+  const GRADES = ['Lớp 10', 'Lớp 11', 'Lớp 12'];
+  const SUBJECTS = ['Toán', 'Vật lý', 'Hóa học', 'Sinh học', 'Tiếng Anh', 'Ngữ văn', 'Lịch sử', 'Địa lý', 'Tin học', 'GDKT&PL', 'Khác'];
+  const TERMS = ['Giữa kì 1', 'Cuối kì 1', 'Giữa kì 2', 'Cuối kì 2', 'Ôn THPTQG', 'Khác'];
+  const TYPES = ['Trắc nghiệm', 'Hỗn hợp 2025+ (TN/ĐS/TLN)', 'Kiểm tra nhanh', 'Tự luận / TLN'];
+
+  let activeShareExamId = null;
+  let draftMeta = { grade: '', subject: '', examTerm: '', examType: '' };
+  let lastNonAnonAuthor = '';
+
+  function stripVN(s) {
+    return String(s || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+      .replace(/[^a-zA-Z0-9]+/g, '')
+      .trim();
+  }
+
+  function buildShareFilename(meta, title) {
+    const g = stripVN(meta.grade) || 'THPT';
+    const s = stripVN(meta.subject) || 'Chung';
+    const t = stripVN(meta.examTerm) || 'OnTap';
+    const n = stripVN(title).slice(0, 32) || 'DeThi';
+    return `${g}_${s}_${t}_${n}.json`;
+  }
+
+  function renderChipGroup(containerId, items, selectedVal, fieldKey) {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    box.innerHTML = items.map(val => {
+      const act = selectedVal === val ? 'active' : '';
+      const safe = val.replace(/'/g, "\\'");
+      return `<button type="button" class="plt-meta-chip ${act}" onclick="pltPickShareChip('${fieldKey}','${safe}')">${val}</button>`;
+    }).join('');
+  }
+
+  window.pltPickShareChip = function (fieldKey, val) {
+    draftMeta[fieldKey] = val;
+    if (fieldKey === 'grade') renderChipGroup('plt-share-grades', GRADES, draftMeta.grade, 'grade');
+    if (fieldKey === 'subject') renderChipGroup('plt-share-subjects', SUBJECTS, draftMeta.subject, 'subject');
+    if (fieldKey === 'examTerm') renderChipGroup('plt-share-terms', TERMS, draftMeta.examTerm, 'examTerm');
+    if (fieldKey === 'examType') renderChipGroup('plt-share-types', TYPES, draftMeta.examType, 'examType');
+    hideShareErr();
+  };
+
+  function showShareErr(msg) {
+    const el = document.getElementById('plt-share-err');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+  }
+  function hideShareErr() {
+    const el = document.getElementById('plt-share-err');
+    if (el) el.classList.remove('show');
+  }
+
+  window.updateShareNoteCount = function () {
+    const inp = document.getElementById('plt-share-note');
+    const c = document.getElementById('plt-share-note-count');
+    if (inp && c) c.textContent = `${inp.value.length}/120`;
+  };
+
+  window.toggleShareAnon = function () {
+    const chk = document.getElementById('plt-share-anon');
+    const inp = document.getElementById('plt-share-author');
+    if (!chk || !inp) return;
+    if (chk.checked) {
+      if (inp.value && inp.value !== 'Ẩn danh') lastNonAnonAuthor = inp.value;
+      inp.value = 'Ẩn danh';
+      inp.disabled = true;
+    } else {
+      inp.disabled = false;
+      inp.value = lastNonAnonAuthor || (typeof window.v4GetCurrentGoogleName === 'function' ? window.v4GetCurrentGoogleName() : '') || '';
+    }
+  };
+
+  function normalizeSubjectGuess(rawSubj) {
+    const s = String(rawSubj || '').toLowerCase();
+    if (s.includes('toán')) return 'Toán';
+    if (s.includes('lí') || s.includes('lý')) return 'Vật lý';
+    if (s.includes('hóa') || s.includes('hoá')) return 'Hóa học';
+    if (s.includes('sinh')) return 'Sinh học';
+    if (s.includes('anh')) return 'Tiếng Anh';
+    if (s.includes('văn')) return 'Ngữ văn';
+    if (s.includes('sử')) return 'Lịch sử';
+    if (s.includes('địa')) return 'Địa lý';
+    if (s.includes('tin')) return 'Tin học';
+    if (s.includes('gdkt') || s.includes('pháp luật') || s.includes('công dân')) return 'GDKT&PL';
+    return '';
+  }
+
+  function validateExamForShare(entry) {
+    if (!entry || !entry.exam) return { ok: false, reason: 'Không tìm thấy dữ liệu đề thi.' };
+    const qs = entry.exam.questions;
+    if (!Array.isArray(qs) || qs.length < 1) {
+      return { ok: false, reason: 'Đề thi phải có ít nhất 1 câu hỏi trước khi chia sẻ.' };
+    }
+    try {
+      JSON.stringify(entry.exam);
+    } catch (e) {
+      return { ok: false, reason: 'Cấu trúc JSON của đề bị lỗi, không thể đóng gói.' };
+    }
+    const validCount = qs.filter(q => q && typeof q === 'object' && String(q.question || q.q || '').trim().length > 0).length;
+    if (validCount < 1) {
+      return { ok: false, reason: 'Các câu hỏi trong đề đang trống nội dung.' };
+    }
+    return { ok: true };
+  }
+
+  window.openShareExamModal = function (examId) {
+    const entry = (typeof db !== 'undefined' && Array.isArray(db.exams))
+      ? db.exams.find(e => e && e.id === examId)
+      : null;
+    const check = validateExamForShare(entry);
+    if (!check.ok) {
+      if (typeof showToast === 'function') showToast(`⚠ Không thể chia sẻ: ${check.reason}`);
+      return;
+    }
+
+    activeShareExamId = examId;
+    hideShareErr();
+    const saved = (entry.exam && entry.exam.shareMeta) || entry.shareMeta || {};
+    const parsedFolder = (typeof parseFolderParts === 'function') ? parseFolderParts(entry.folder) : { grade: '', subject: '' };
+
+    draftMeta = {
+      grade: GRADES.includes(saved.grade) ? saved.grade : (GRADES.includes(parsedFolder.grade) ? parsedFolder.grade : ''),
+      subject: SUBJECTS.includes(saved.subject) ? saved.subject : normalizeSubjectGuess(parsedFolder.subject || entry.exam.subject),
+      examTerm: TERMS.includes(saved.examTerm) ? saved.examTerm : '',
+      examType: TYPES.includes(saved.examType) ? saved.examType : ''
+    };
+
+    const titleInp = document.getElementById('plt-share-title');
+    if (titleInp) titleInp.value = String(entry.exam.title || 'Đề thi').trim();
+
+    const noteInp = document.getElementById('plt-share-note');
+    if (noteInp) noteInp.value = String(saved.note || '').slice(0, 120);
+    updateShareNoteCount();
+
+    const defaultGoogleName = (typeof window.v4GetCurrentGoogleName === 'function') ? window.v4GetCurrentGoogleName() : '';
+    const authorVal = String(saved.authorName || defaultGoogleName || 'Ẩn danh').trim();
+    const anonChk = document.getElementById('plt-share-anon');
+    const authorInp = document.getElementById('plt-share-author');
+    lastNonAnonAuthor = authorVal === 'Ẩn danh' ? defaultGoogleName : authorVal;
+    if (anonChk && authorInp) {
+      const isAnon = authorVal === 'Ẩn danh';
+      anonChk.checked = isAnon;
+      authorInp.value = isAnon ? 'Ẩn danh' : authorVal;
+      authorInp.disabled = isAnon;
+    }
+
+    renderChipGroup('plt-share-grades', GRADES, draftMeta.grade, 'grade');
+    renderChipGroup('plt-share-subjects', SUBJECTS, draftMeta.subject, 'subject');
+    renderChipGroup('plt-share-terms', TERMS, draftMeta.examTerm, 'examTerm');
+    renderChipGroup('plt-share-types', TYPES, draftMeta.examType, 'examType');
+
+    document.getElementById('plt-share-modal')?.classList.add('open');
+  };
+
+  window.closeShareExamModal = function () {
+    document.getElementById('plt-share-modal')?.classList.remove('open');
+  };
+
+  document.getElementById('plt-share-modal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'plt-share-modal') closeShareExamModal();
+  });
+
+  function collectAndSaveSharePackage() {
+    const entry = (typeof db !== 'undefined' && Array.isArray(db.exams))
+      ? db.exams.find(e => e && e.id === activeShareExamId)
+      : null;
+    const check = validateExamForShare(entry);
+    if (!check.ok) {
+      showShareErr(check.reason);
+      return null;
+    }
+    const title = String((document.getElementById('plt-share-title') || {}).value || '').trim();
+    const note = String((document.getElementById('plt-share-note') || {}).value || '').trim().slice(0, 120);
+    const isAnon = Boolean((document.getElementById('plt-share-anon') || {}).checked);
+    const rawAuthor = String((document.getElementById('plt-share-author') || {}).value || '').trim();
+    const authorName = isAnon ? 'Ẩn danh' : (rawAuthor || 'Ẩn danh');
+
+    const missing = [];
+    if (!title) missing.push('Tên đề hiển thị');
+    if (!draftMeta.grade) missing.push('Lớp');
+    if (!draftMeta.subject) missing.push('Môn học');
+    if (!draftMeta.examTerm) missing.push('Kì thi / Mục đích');
+    if (!draftMeta.examType) missing.push('Loại đề');
+    if (missing.length) {
+      showShareErr(`Vui lòng chọn/nhập đủ: ${missing.join(', ')}.`);
+      return null;
+    }
+    hideShareErr();
+
+    const shareMeta = {
+      grade: draftMeta.grade,
+      subject: draftMeta.subject,
+      examTerm: draftMeta.examTerm,
+      examType: draftMeta.examType,
+      note,
+      authorName,
+      sharedAt: new Date().toISOString(),
+      appVersion: 'v4.1'
+    };
+
+    // Lưu metadata vào chính đề để lần sau không phải chọn lại
+    entry.exam.title = title;
+    entry.exam.shareMeta = shareMeta;
+    entry.shareMeta = shareMeta;
+    entry.updatedAt = Date.now();
+    if (typeof saveDB === 'function') saveDB();
+    if (typeof render === 'function') render();
+
+    const cleanQuestions = JSON.parse(JSON.stringify(entry.exam.questions));
+    const exportObj = {
+      title,
+      subject: shareMeta.subject,
+      questionCount: cleanQuestions.length,
+      shareMeta,
+      questions: cleanQuestions
+    };
+    const filename = buildShareFilename(shareMeta, title);
+    const summaryText = `📚 Đề thi: ${title}\n🏷 ${shareMeta.grade} • ${shareMeta.subject} • ${shareMeta.examTerm} • ${shareMeta.examType}\n📝 ${cleanQuestions.length} câu hỏi${note ? ' • ' + note : ''}\n👤 Chia sẻ bởi: ${authorName}`;
+    return { exportObj, filename, title, summaryText };
+  }
+
+  function triggerDownloadFile(jsonStr, filename) {
+    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 600);
+  }
+
+  window.pltDownloadLabeledExam = function () {
+    const pkg = collectAndSaveSharePackage();
+    if (!pkg) return;
+    triggerDownloadFile(JSON.stringify(pkg.exportObj, null, 2), pkg.filename);
+    if (typeof showToast === 'function') showToast(`⬇️ Đã tải file "${pkg.filename}"!`);
+  };
+
+  window.pltShareExamNative = async function () {
+    const pkg = collectAndSaveSharePackage();
+    if (!pkg) return;
+    const jsonStr = JSON.stringify(pkg.exportObj, null, 2);
+    const file = new File([jsonStr], pkg.filename, { type: 'application/json' });
+
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: pkg.title,
+          text: pkg.summaryText
+        });
+        if (typeof showToast === 'function') showToast('✅ Đã mở bảng chia sẻ đề thi!');
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    // Fallback an toàn: tải file + copy mô tả ngắn
+    triggerDownloadFile(jsonStr, pkg.filename);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(pkg.summaryText); } catch (_) {}
+    }
+    if (typeof showToast === 'function') {
+      showToast(`📤 Thiết bị chưa hỗ trợ gửi file trực tiếp — đã tải "${pkg.filename}" & sao chép mô tả để bạn gửi qua Zalo/Messenger!`);
+    }
+  };
+
+  window._pltCollectSharePackage = collectAndSaveSharePackage;
+  window.pltCommunityPlaceholder = function () {
+    if (typeof window.pltPublishToCommunity === 'function') window.pltPublishToCommunity();
+  };
+})();
+</script>
+
+<!-- ==================== LƯỢT 2: CÁC MODAL CỘNG ĐỒNG ==================== -->
+<div class="modal-backdrop" id="plt-comm-preview-modal" role="dialog" aria-modal="true" aria-label="Xem trước đề cộng đồng" style="z-index:27000;">
+  <div class="modal" style="max-width:560px;max-height:88dvh;display:flex;flex-direction:column;text-align:left;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <h3 style="margin:0;font-size:16px;" id="plt-prev-title">👁️ Xem trước đề</h3>
+      <button type="button" class="btn btn-xs" onclick="pltClosePreviewModal()">✕</button>
+    </div>
+    <div class="plt-prev-stats" id="plt-prev-stats"></div>
+    <div id="plt-prev-body" style="overflow-y:auto;flex:1;padding-right:2px;"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button type="button" class="btn btn-sm" onclick="pltClosePreviewModal()">Đóng</button>
+      <button type="button" class="btn btn-primary btn-sm" id="plt-prev-dl-btn" style="flex:1;justify-content:center;">⬇️ Tải về kho của tôi</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="plt-comm-report-modal" role="dialog" aria-modal="true" aria-label="Báo lỗi đề cộng đồng" style="z-index:27050;">
+  <div class="modal" style="max-width:420px;text-align:left;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <h3 style="margin:0;font-size:16px;">🚩 Báo lỗi đề</h3>
+      <button type="button" class="btn btn-xs" onclick="pltCloseReportModal()">✕</button>
+    </div>
+    <div style="font-size:12.5px;color:var(--text-muted);" id="plt-report-exam-name"></div>
+    <div class="plt-report-chips" id="plt-report-reasons"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="btn btn-sm" onclick="pltCloseReportModal()">Hủy</button>
+      <button type="button" class="btn btn-danger btn-sm" id="plt-report-submit-btn" onclick="pltSubmitCommunityReport()">Gửi báo lỗi</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="plt-comm-oversize-modal" role="dialog" aria-modal="true" aria-label="Đề vượt quá giới hạn 700 KB" style="z-index:27100;">
+  <div class="modal" style="max-width:440px;text-align:center;">
+    <div style="font-size:32px;margin-bottom:4px;">📦</div>
+    <h3 style="margin:0 0 6px;">Đề vượt quá giới hạn 700 KB</h3>
+    <p id="plt-oversize-msg" style="margin:0 0 14px;font-size:13px;color:var(--text-muted);line-height:1.55;"></p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="btn btn-primary" onclick="pltOversizePublishNoImages()" style="justify-content:center;">🪄 Đăng bản lược bỏ ảnh nặng</button>
+      <button type="button" class="btn" onclick="pltOversizeSwitchToJson()" style="justify-content:center;">📤 Chuyển sang chia sẻ file .json</button>
+      <button type="button" class="btn btn-xs" onclick="document.getElementById('plt-comm-oversize-modal')?.classList.remove('open')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="plt-comm-dup-modal" role="dialog" aria-modal="true" aria-label="Đề đã có trong Kho của bạn" style="z-index:27120;">
+  <div class="modal" style="max-width:420px;text-align:center;">
+    <div style="font-size:30px;margin-bottom:4px;">📚</div>
+    <h3 style="margin:0 0 6px;">Đề này đã có trong Kho của tôi</h3>
+    <p style="margin:0 0 14px;font-size:13px;color:var(--text-muted);line-height:1.5;">
+      Bạn muốn cập nhật lại bản mới từ Kho cộng đồng hay mở ngay bản hiện có để làm tiếp?
+    </p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="btn btn-primary" id="plt-dup-open-btn" style="justify-content:center;">▶️ Mở làm ngay</button>
+      <button type="button" class="btn" id="plt-dup-update-btn" style="justify-content:center;">🔄 Cập nhật lại bản mới</button>
+      <button type="button" class="btn btn-xs" onclick="document.getElementById('plt-comm-dup-modal')?.classList.remove('open')">Hủy</button>
+    </div>
+  </div>
+</div>
+
+<script id="plt-turn2-community-script">
+const COMMUNITY_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDzTudAkwcvtsWaEhQ_bMSLLHm1TMjJywQ",
+  authDomain: "stuperson-d5bb7.firebaseapp.com",
+  projectId: "stuperson-d5bb7",
+  storageBucket: "stuperson-d5bb7.firebasestorage.app",
+  messagingSenderId: "937460600105",
+  appId: "1:937460600105:web:e0faf2310ef71a1e9efb38"
+};
+
+(function () {
+  const META_COLLECTION = "community_exams_meta";
+  const DATA_COLLECTION = "community_exams_data";
+  const MAX_PAYLOAD_BYTES = 700 * 1024;
+  const CACHE_TTL_MS = 5 * 60 * 1000;
+  const PAGE_SIZE = 15;
+  const COOLDOWN_MS = 60 * 1000;
+  const LS_COOLDOWN_KEY = "plt_comm_last_publish_ts";
+  const LS_REPORTED_KEY = "plt_comm_reported_ids_v1";
+
+  const FILTER_GRADES = ["Tất cả", "Lớp 10", "Lớp 11", "Lớp 12"];
+  const FILTER_SUBJECTS = ["Tất cả", "Toán", "Vật lý", "Hóa học", "Sinh học", "Tiếng Anh", "Ngữ văn", "Lịch sử", "Địa lý", "Tin học", "GDKT&PL", "Khác"];
+  const FILTER_TERMS = ["Tất cả", "Giữa kì 1", "Cuối kì 1", "Giữa kì 2", "Cuối kì 2", "Ôn THPTQG", "Khác"];
+  const FILTER_TYPES = ["Tất cả", "Trắc nghiệm", "Hỗn hợp 2025+ (TN/ĐS/TLN)", "Kiểm tra nhanh", "Tự luận / TLN"];
+  const REPORT_REASONS = ["Sai đáp án", "Lỗi hiển thị/thiếu câu", "Gắn sai môn/kì", "Nội dung rác"];
+
+  let firestoreDb = null;
+  let firebaseInitFailed = false;
+  let metaItems = [];
+  let lastFetchMs = 0;
+  let isLoading = false;
+  let isPublishing = false;
+  let visibleLimit = PAGE_SIZE;
+  const dataCache = new Map(); // docId -> parsed questions array
+  const busyIds = new Set();
+
+  let activeFilters = { grade: "Tất cả", subject: "Tất cả", examTerm: "Tất cả", examType: "Tất cả" };
+  let pendingOversizePkg = null;
+  let pendingReportDocId = null;
+  let selectedReportReason = REPORT_REASONS[0];
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function stripTags(s) {
+    return String(s || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function byteLenUTF8(str) {
+    try { return new TextEncoder().encode(str).length; }
+    catch (_) { return String(str || "").length * 2; }
+  }
+
+  function getPublishedIds() {
+    try {
+      const arr = window._pltIso ? window._pltIso.getStateField("publishedCommIds", []) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+
+  function addPublishedId(docId) {
+    try {
+      if (!window._pltIso) return;
+      const arr = getPublishedIds();
+      if (!arr.includes(docId)) {
+        arr.push(docId);
+        window._pltIso.setStateField("publishedCommIds", arr.slice(-100), false);
+      }
+    } catch (_) {}
+  }
+
+  function getReportedIds() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(LS_REPORTED_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+
+  function markReportedId(docId) {
+    try {
+      const arr = getReportedIds();
+      if (!arr.includes(docId)) {
+        arr.push(docId);
+        localStorage.setItem(LS_REPORTED_KEY, JSON.stringify(arr.slice(-300)));
+      }
+    } catch (_) {}
+  }
+
+  function ensureFirestore() {
+    if (firestoreDb) return firestoreDb;
+    if (firebaseInitFailed) return null;
+    if (typeof firebase === "undefined" || !firebase.initializeApp || !firebase.firestore) {
+      return null;
+    }
+    try {
+      const app = (firebase.apps && firebase.apps.length)
+        ? firebase.apps[0]
+        : firebase.initializeApp(COMMUNITY_FIREBASE_CONFIG);
+      firestoreDb = firebase.firestore(app);
+      return firestoreDb;
+    } catch (e) {
+      firebaseInitFailed = true;
+      console.error("[COMMUNITY] Lỗi khởi tạo Firebase:", e);
+      return null;
+    }
+  }
+
+  function setStatus(msg) {
+    const el = document.getElementById("plt-comm-status");
+    if (el) el.textContent = msg;
+  }
+
+  function formatDateVN(tsMs) {
+    if (!tsMs) return "";
+    try {
+      const d = new Date(tsMs);
+      return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+    } catch (_) { return ""; }
+  }
+
+  function renderChipRow(containerId, label, items, activeVal, filterKey) {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+    box.innerHTML = `<span class="plt-comm-chip-label">${label}</span>` + items.map(val => {
+      const act = val === activeVal ? "active" : "";
+      const safe = val.replace(/'/g, "\\'");
+      return `<button type="button" class="plt-comm-chip ${act}" onclick="pltPickCommFilter('${filterKey}','${safe}')">${esc(val)}</button>`;
+    }).join("");
+  }
+
+  function renderAllFilterChips() {
+    renderChipRow("plt-comm-chips-grade", "Lớp:", FILTER_GRADES, activeFilters.grade, "grade");
+    renderChipRow("plt-comm-chips-subject", "Môn:", FILTER_SUBJECTS, activeFilters.subject, "subject");
+    renderChipRow("plt-comm-chips-term", "Kì thi:", FILTER_TERMS, activeFilters.examTerm, "examTerm");
+    renderChipRow("plt-comm-chips-type", "Loại:", FILTER_TYPES, activeFilters.examType, "examType");
+  }
+
+  window.pltPickCommFilter = function (key, val) {
+    activeFilters[key] = val;
+    visibleLimit = PAGE_SIZE;
+    renderAllFilterChips();
+    window.pltRenderCommunityGrid();
+  };
+
+  window.pltResetCommPageAndRender = function () {
+    visibleLimit = PAGE_SIZE;
+    window.pltRenderCommunityGrid();
+  };
+
+  window.pltLoadMoreCommunity = function () {
+    visibleLimit += PAGE_SIZE;
+    window.pltRenderCommunityGrid();
+  };
+
+  window.pltRenderCommunityGrid = function () {
+    const grid = document.getElementById("plt-comm-grid");
+    const moreWrap = document.getElementById("plt-comm-more-wrap");
+    if (!grid) return;
+
+    const q = String((document.getElementById("plt-comm-search") || {}).value || "").trim().toLowerCase();
+    const sortBy = String((document.getElementById("plt-comm-sort") || {}).value || "newest");
+    const myIds = new Set(getPublishedIds());
+
+    let list = metaItems.filter(item => {
+      if (item.status && item.status !== "active") return false;
+      const sm = item.shareMeta || {};
+      if (activeFilters.grade !== "Tất cả" && sm.grade !== activeFilters.grade) return false;
+      if (activeFilters.subject !== "Tất cả" && sm.subject !== activeFilters.subject) return false;
+      if (activeFilters.examTerm !== "Tất cả" && sm.examTerm !== activeFilters.examTerm) return false;
+      if (activeFilters.examType !== "Tất cả" && sm.examType !== activeFilters.examType) return false;
+      if (q) {
+        const hay = `${item.title || ""} ${sm.note || ""} ${item.authorName || ""} ${sm.subject || ""} ${sm.examTerm || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sortBy === "popular") {
+      list.sort((a, b) => (Number(b.downloads) || 0) - (Number(a.downloads) || 0) || (b.createdAtMs - a.createdAtMs));
+    } else {
+      list.sort((a, b) => b.createdAtMs - a.createdAtMs);
+    }
+
+    if (!list.length) {
+      if (moreWrap) moreWrap.style.display = "none";
+      grid.innerHTML = `<div class="plt-comm-empty">${
+        metaItems.length
+          ? "Không tìm thấy đề cộng đồng khớp bộ lọc hiện tại."
+          : "Chưa có đề nào trong Kho cộng đồng. Hãy chia sẻ đề đầu tiên từ mục <strong>📚 Kho đề của tôi → 📤 Chia sẻ</strong>!"
+      }</div>`;
+      return;
+    }
+
+    const shown = list.slice(0, visibleLimit);
+    if (moreWrap) moreWrap.style.display = list.length > visibleLimit ? "flex" : "none";
+
+    grid.innerHTML = shown.map(item => {
+      const sm = item.shareMeta || {};
+      const chips = [sm.grade, sm.subject, sm.examTerm, sm.examType].filter(Boolean)
+        .map(c => `<span class="exam-tag exam-tag-meta">${esc(c)}</span>`).join("");
+      const isMine = myIds.has(item.id);
+      const isBusy = busyIds.has(item.id);
+      const reports = Number(item.reports) || 0;
+      const dl = Number(item.downloads) || 0;
+      return `<div class="plt-comm-card">
+        <div class="plt-comm-title-row">
+          <div class="plt-comm-title">${esc(item.title || "Đề thi cộng đồng")}</div>
+          ${isMine ? '<span class="plt-comm-mine-badge">Đề của bạn</span>' : ''}
+        </div>
+        <div class="plt-comm-chips">${chips}</div>
+        ${reports >= 3 ? '<div class="plt-comm-warn-badge">⚠️ Có người báo lỗi</div>' : ''}
+        ${sm.note ? `<div class="plt-comm-note">${esc(sm.note)}</div>` : ''}
+        <div class="plt-comm-meta">
+          <span>👤 ${esc(item.authorName || "Ẩn danh")}</span>
+          <span>📝 ${Number(item.questionCount) || 0} câu · ⬇️ ${dl}${item.createdAtMs ? " · " + formatDateVN(item.createdAtMs) : ""}</span>
+        </div>
+        <div class="plt-comm-actions">
+          <button type="button" class="btn btn-xs" ${isBusy ? "disabled" : ""} onclick="pltPreviewCommunityExam('${esc(item.id)}')">👁️ Xem trước</button>
+          <button type="button" class="btn btn-primary btn-xs" ${isBusy ? "disabled" : ""} onclick="pltDownloadCommunityExam('${esc(item.id)}')">${isBusy ? "⏳..." : "⬇️ Tải về kho"}</button>
+          <button type="button" class="btn btn-xs" onclick="pltOpenReportModal('${esc(item.id)}')" title="Báo lỗi đề">🚩</button>
+        </div>
+      </div>`;
+    }).join("");
+  };
+
+  window.pltLoadCommunityExams = async function (forceRefresh) {
+    renderAllFilterChips();
+    const now = Date.now();
+    if (isLoading) return;
+    if (!forceRefresh && lastFetchMs && (now - lastFetchMs < CACHE_TTL_MS)) {
+      window.pltRenderCommunityGrid();
+      return;
+    }
+
+    const dbRef = ensureFirestore();
+    const grid = document.getElementById("plt-comm-grid");
+    if (!dbRef) {
+      setStatus("⚠ Không kết nối được Firebase CDN (chế độ offline hoặc bị chặn).");
+      if (grid) {
+        grid.innerHTML = `<div class="plt-comm-empty">Chưa tải được Kho cộng đồng lúc này. Các tab <strong>📚 Kho đề của tôi</strong>, <strong>🌐 Kho đề chuẩn</strong> và chia sẻ file <code>.json</code> vẫn hoạt động bình thường.</div>`;
+      }
+      return;
+    }
+
+    isLoading = true;
+    const btn = document.getElementById("plt-comm-refresh");
+    if (btn) btn.disabled = true;
+    setStatus("🌍 Đang tải kho đề cộng đồng...");
+
+    try {
+      // Chỉ truy vấn đơn giản 1 trường để tuyệt đối không cần Composite Index
+      const snap = await dbRef.collection(META_COLLECTION)
+        .orderBy("createdAt", "desc")
+        .limit(100)
+        .get();
+
+      metaItems = snap.docs.map(doc => {
+        const d = doc.data() || {};
+        const tsMs = (d.createdAt && typeof d.createdAt.toMillis === "function")
+          ? d.createdAt.toMillis()
+          : (Number(d.createdAtMs) || 0);
+        return {
+          id: doc.id,
+          title: d.title || "Đề thi cộng đồng",
+          shareMeta: d.shareMeta || {},
+          questionCount: Number(d.questionCount) || 0,
+          downloads: Number(d.downloads) || 0,
+          reports: Number(d.reports) || 0,
+          authorHash: d.authorHash || "",
+          authorName: d.authorName || "Ẩn danh",
+          payloadSizeKB: Number(d.payloadSizeKB) || 0,
+          status: d.status || "active",
+          createdAtMs: tsMs
+        };
+      });
+      lastFetchMs = Date.now();
+      const activeCount = metaItems.filter(x => x.status === "active").length;
+      setStatus(`🌍 ${activeCount} đề cộng đồng (cache 5 phút)`);
+      window.pltRenderCommunityGrid();
+    } catch (err) {
+      console.error("[COMMUNITY] Lỗi tải danh sách meta:", err);
+      const code = String((err && err.code) || "");
+      const msg = code.includes("permission-denied")
+        ? "⚠ Firestore chưa mở quyền đọc (kiểm tra Security Rules cho community_exams_meta)."
+        : "⚠ Không kết nối được Kho cộng đồng. Bấm Làm mới để thử lại.";
+      setStatus(msg);
+      if (grid) grid.innerHTML = `<div class="plt-comm-empty">${esc(msg)}</div>`;
+    } finally {
+      isLoading = false;
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  async function fetchExamQuestions(docId) {
+    if (dataCache.has(docId)) return dataCache.get(docId);
+    const dbRef = ensureFirestore();
+    if (!dbRef) throw new Error("Không kết nối được Firebase.");
+    const doc = await dbRef.collection(DATA_COLLECTION).doc(docId).get();
+    if (!doc.exists) throw new Error("Không tìm thấy dữ liệu đề thi này.");
+    const d = doc.data() || {};
+    let qs = [];
+    if (typeof d.questionsJson === "string" && d.questionsJson.trim()) {
+      qs = JSON.parse(d.questionsJson);
+    } else if (Array.isArray(d.questions)) {
+      qs = d.questions;
+    }
+    if (!Array.isArray(qs) || !qs.length) throw new Error("Dữ liệu câu hỏi trống hoặc lỗi.");
+    dataCache.set(docId, qs);
+    return qs;
+  }
+
+  window.pltPreviewCommunityExam = async function (docId) {
+    const item = metaItems.find(x => x.id === docId);
+    if (!item) return;
+    busyIds.add(docId);
+    window.pltRenderCommunityGrid();
+    try {
+      const qs = await fetchExamQuestions(docId);
+      let cTn = 0, cDs = 0, cTln = 0, cOther = 0;
+      qs.forEach(q => {
+        const t = String((q && q.type) || "tn").toLowerCase();
+        if (t === "tn") cTn++;
+        else if (t === "ds") cDs++;
+        else if (t === "tln") cTln++;
+        else cOther++;
+      });
+      document.getElementById("plt-prev-title").textContent = `👁️ ${item.title}`;
+      const stats = [
+        `Tổng: ${qs.length} câu`,
+        cTn ? `${cTn} TN` : "",
+        cDs ? `${cDs} Đ/S` : "",
+        cTln ? `${cTln} TLN` : "",
+        cOther ? `${cOther} khác` : ""
+      ].filter(Boolean);
+      document.getElementById("plt-prev-stats").innerHTML = stats.map(s => `<span class="exam-tag exam-tag-meta">${esc(s)}</span>`).join("");
+
+      const previewSlice = qs.slice(0, 3);
+      document.getElementById("plt-prev-body").innerHTML = previewSlice.map((q, idx) => {
+        const txt = stripTags(q.question || q.q || "").slice(0, 260);
+        const typeLabel = String(q.type || "tn").toUpperCase();
+        return `<div class="plt-prev-q">
+          <div style="font-size:11px;font-weight:700;color:var(--primary);margin-bottom:3px;">Câu ${idx + 1} (${esc(typeLabel)})</div>
+          <div>${esc(txt)}${txt.length >= 260 ? "…" : ""}</div>
+        </div>`;
+      }).join("") + (qs.length > 3 ? `<div style="font-size:12px;color:var(--text-muted);text-align:center;">…và ${qs.length - 3} câu hỏi khác.</div>` : "");
+
+      const dlBtn = document.getElementById("plt-prev-dl-btn");
+      if (dlBtn) {
+        dlBtn.onclick = () => {
+          window.pltClosePreviewModal();
+          window.pltDownloadCommunityExam(docId);
+        };
+      }
+      document.getElementById("plt-comm-preview-modal")?.classList.add("open");
+    } catch (err) {
+      if (typeof showToast === "function") showToast(`⚠ Không xem trước được: ${err.message || err}`);
+    } finally {
+      busyIds.delete(docId);
+      window.pltRenderCommunityGrid();
+    }
+  };
+
+  window.pltClosePreviewModal = function () {
+    document.getElementById("plt-comm-preview-modal")?.classList.remove("open");
+  };
+
+  async function applyCommunityImport(item, qs, forceUpdateExisting) {
+    const commId = `comm_${item.id}`;
+    const existingIdx = (typeof db !== "undefined" && Array.isArray(db.exams))
+      ? db.exams.findIndex(e => e && e.id === commId)
+      : -1;
+    const sm = item.shareMeta || {};
+    const norm = typeof normalizeQuestions === "function" ? normalizeQuestions(qs) : qs;
+    const grade = ["Lớp 10", "Lớp 11", "Lớp 12"].includes(sm.grade) ? sm.grade : "Lớp 12";
+    const subject = sm.subject || "Khác";
+    const targetFolder = typeof ensureFolder === "function" && typeof formatFolderName === "function"
+      ? ensureFolder(formatFolderName(grade, subject))
+      : `${grade} / ${subject}`;
+
+    const entryObj = {
+      id: commId,
+      folder: targetFolder,
+      exam: {
+        title: item.title || "Đề thi cộng đồng",
+        subject,
+        shareMeta: sm,
+        questions: norm,
+        updatedAt: Date.now()
+      },
+      shareMeta: sm,
+      updatedAt: Date.now(),
+      progress: (existingIdx >= 0 && !forceUpdateExisting)
+        ? db.exams[existingIdx].progress
+        : (typeof makeDefaultProgress === "function" ? makeDefaultProgress(norm) : { answers: {} })
+    };
+
+    if (existingIdx >= 0) db.exams[existingIdx] = entryObj;
+    else db.exams.push(entryObj);
+    db.activeExamId = commId;
+
+    if (typeof saveDB === "function") saveDB(); // Lưu đúng plt_local_${emailHash}_exams hoặc guest + debounce Drive
+    if (typeof render === "function") render();
+    if (typeof showToast === "function") showToast(`✅ Đã tải "${item.title}" vào Kho đề của tôi!`);
+
+    // Tăng lượt tải (+1) trên community_exams_meta
+    const dbRef = ensureFirestore();
+    if (dbRef) {
+      try {
+        await dbRef.collection(META_COLLECTION).doc(item.id).update({
+          downloads: firebase.firestore.FieldValue.increment(1)
+        });
+        item.downloads = (Number(item.downloads) || 0) + 1;
+      } catch (_) {}
+    }
+    if (typeof window.switchLibMainTab === "function") window.switchLibMainTab("my");
+  }
+
+  window.pltDownloadCommunityExam = async function (docId) {
+    const item = metaItems.find(x => x.id === docId);
+    if (!item || busyIds.has(docId)) return;
+    const commId = `comm_${docId}`;
+    const alreadyExists = (typeof db !== "undefined" && Array.isArray(db.exams))
+      ? db.exams.some(e => e && e.id === commId)
+      : false;
+
+    const doFetchAndSave = async (forceUpdate) => {
+      busyIds.add(docId);
+      window.pltRenderCommunityGrid();
+      try {
+        const qs = await fetchExamQuestions(docId);
+        await applyCommunityImport(item, qs, forceUpdate);
+      } catch (err) {
+        if (typeof showToast === "function") showToast(`⚠ Lỗi tải đề: ${err.message || err}`);
+      } finally {
+        busyIds.delete(docId);
+        window.pltRenderCommunityGrid();
+      }
+    };
+
+    if (alreadyExists) {
+      const openBtn = document.getElementById("plt-dup-open-btn");
+      const updBtn = document.getElementById("plt-dup-update-btn");
+      const modal = document.getElementById("plt-comm-dup-modal");
+      if (openBtn) {
+        openBtn.onclick = () => {
+          modal?.classList.remove("open");
+          if (typeof window.switchLibMainTab === "function") window.switchLibMainTab("my");
+          if (typeof selectExam === "function") selectExam(commId);
+        };
+      }
+      if (updBtn) {
+        updBtn.onclick = () => {
+          modal?.classList.remove("open");
+          doFetchAndSave(true);
+        };
+      }
+      modal?.classList.add("open");
+      return;
+    }
+
+    await doFetchAndSave(true);
+  };
+
+  window.pltOpenReportModal = function (docId) {
+    const reported = getReportedIds();
+    if (reported.includes(docId)) {
+      if (typeof showToast === "function") showToast("Bạn đã báo lỗi đề thi này rồi. Cảm ơn bạn!");
+      return;
+    }
+    const item = metaItems.find(x => x.id === docId);
+    pendingReportDocId = docId;
+    selectedReportReason = REPORT_REASONS[0];
+    const nameEl = document.getElementById("plt-report-exam-name");
+    if (nameEl) nameEl.textContent = item ? `Đề: ${item.title}` : "";
+    const box = document.getElementById("plt-report-reasons");
+    if (box) {
+      box.innerHTML = REPORT_REASONS.map(r => {
+        const safe = r.replace(/'/g, "\\'");
+        return `<button type="button" class="plt-report-chip ${r === selectedReportReason ? "active" : ""}" onclick="pltPickReportReason('${safe}')">${esc(r)}</button>`;
+      }).join("");
+    }
+    document.getElementById("plt-comm-report-modal")?.classList.add("open");
+  };
+
+  window.pltPickReportReason = function (reason) {
+    selectedReportReason = reason;
+    document.querySelectorAll("#plt-report-reasons .plt-report-chip").forEach(btn => {
+      btn.classList.toggle("active", btn.textContent === reason);
+    });
+  };
+
+  window.pltCloseReportModal = function () {
+    document.getElementById("plt-comm-report-modal")?.classList.remove("open");
+    pendingReportDocId = null;
+  };
+
+  window.pltSubmitCommunityReport = async function () {
+    const docId = pendingReportDocId;
+    if (!docId) return;
+    if (getReportedIds().includes(docId)) {
+      window.pltCloseReportModal();
+      return;
+    }
+    const dbRef = ensureFirestore();
+    if (!dbRef) {
+      if (typeof showToast === "function") showToast("⚠ Không kết nối được Firebase để gửi báo lỗi.");
+      return;
+    }
+    const btn = document.getElementById("plt-report-submit-btn");
+    if (btn) btn.disabled = true;
+    try {
+      await dbRef.collection(META_COLLECTION).doc(docId).update({
+        reports: firebase.firestore.FieldValue.increment(1)
+      });
+      markReportedId(docId);
+      const localItem = metaItems.find(x => x.id === docId);
+      if (localItem) localItem.reports = (Number(localItem.reports) || 0) + 1;
+      window.pltCloseReportModal();
+      window.pltRenderCommunityGrid();
+      if (typeof showToast === "function") showToast("✓ Đã gửi báo lỗi đề. Cảm ơn bạn đã góp ý!");
+    } catch (err) {
+      if (typeof showToast === "function") showToast("⚠ Không gửi được báo lỗi lúc này.");
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  function stripBase64Images(questions) {
+    return (questions || []).map(q => {
+      const c = JSON.parse(JSON.stringify(q));
+      if (c && typeof c.image === "string" && /^data:image\//i.test(c.image)) {
+        delete c.image;
+      }
+      return c;
+    });
+  }
+
+  async function writeCommunityBatch(pkg, questionsArr) {
+    const dbRef = ensureFirestore();
+    if (!dbRef) {
+      if (typeof showToast === "function") showToast("⚠ Không kết nối được Firebase Firestore.");
+      return false;
+    }
+    const questionsJson = JSON.stringify(questionsArr || []);
+    const bytes = byteLenUTF8(questionsJson);
+    const payloadSizeKB = Math.max(1, Math.ceil(bytes / 1024));
+    if (bytes > MAX_PAYLOAD_BYTES) {
+      pendingOversizePkg = pkg;
+      const msgEl = document.getElementById("plt-oversize-msg");
+      if (msgEl) {
+        msgEl.textContent = `Dung lượng câu hỏi hiện là ${payloadSizeKB} KB (vượt giới hạn 700 KB của Firestore, thường do ảnh base64 nặng). Bạn muốn lược bỏ ảnh nặng để đăng hay chuyển sang chia sẻ file .json?`;
+      }
+      document.getElementById("plt-comm-oversize-modal")?.classList.add("open");
+      return false;
+    }
+
+    const lastPub = Number(localStorage.getItem(LS_COOLDOWN_KEY) || "0");
+    const elapsed = Date.now() - lastPub;
+    if (lastPub && elapsed < COOLDOWN_MS) {
+      const waitSec = Math.ceil((COOLDOWN_MS - elapsed) / 1000);
+      if (typeof showToast === "function") showToast(`⏳ Vui lòng chờ ${waitSec} giây trước khi đăng đề tiếp theo.`);
+      return false;
+    }
+
+    isPublishing = true;
+    const btn = document.getElementById("plt-btn-community-publish");
+    const oldTxt = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ Đang đăng..."; }
+
+    try {
+      const metaRef = dbRef.collection(META_COLLECTION).doc();
+      const docId = metaRef.id;
+      const dataRef = dbRef.collection(DATA_COLLECTION).doc(docId);
+      const m = pkg.exportObj.shareMeta;
+      const authorHash = (window._pltIso && window._pltIso.session && window._pltIso.session.currentEmailHash) || "unknown";
+      const nowServer = firebase.firestore.FieldValue.serverTimestamp();
+
+      const batch = dbRef.batch();
+      batch.set(metaRef, {
+        title: String(pkg.title).slice(0, 100),
+        shareMeta: {
+          grade: m.grade,
+          subject: m.subject,
+          examTerm: m.examTerm,
+          examType: m.examType,
+          note: String(m.note || "").slice(0, 120),
+          authorName: String(m.authorName || "Ẩn danh").slice(0, 50),
+          sharedAt: m.sharedAt,
+          appVersion: m.appVersion || "v4.1"
+        },
+        questionCount: questionsArr.length,
+        downloads: 0,
+        reports: 0,
+        authorHash: String(authorHash).slice(0, 40),
+        authorName: String(m.authorName || "Ẩn danh").slice(0, 50),
+        payloadSizeKB,
+        status: "active",
+        createdAt: nowServer
+      });
+      batch.set(dataRef, {
+        questionsJson,
+        payloadSizeKB,
+        createdAt: nowServer
+      });
+      await batch.commit();
+
+      try { localStorage.setItem(LS_COOLDOWN_KEY, String(Date.now())); } catch (_) {}
+      addPublishedId(docId);
+      dataCache.set(docId, questionsArr);
+      lastFetchMs = 0;
+
+      if (typeof window.closeShareExamModal === "function") window.closeShareExamModal();
+      if (typeof showToast === "function") showToast(`✅ Đã đăng "${pkg.title}" lên Kho cộng đồng!`);
+      if (typeof window.switchLibMainTab === "function") window.switchLibMainTab("community");
+      return true;
+    } catch (err) {
+      console.error("[COMMUNITY] Lỗi đăng writeBatch:", err);
+      const code = String((err && err.code) || "");
+      const msg = code.includes("permission-denied")
+        ? "⚠ Firestore từ chối ghi (kiểm tra Security Rules cho community_exams_meta / community_exams_data)."
+        : "⚠ Không đăng được lên Kho cộng đồng. Hãy thử lại hoặc gửi file .json trực tiếp.";
+      if (typeof showToast === "function") showToast(msg);
+      return false;
+    } finally {
+      isPublishing = false;
+      if (btn) { btn.disabled = false; btn.textContent = oldTxt || "🌍 Đăng lên Kho cộng đồng"; }
+    }
+  }
+
+  window.pltOversizePublishNoImages = async function () {
+    document.getElementById("plt-comm-oversize-modal")?.classList.remove("open");
+    const pkg = pendingOversizePkg;
+    pendingOversizePkg = null;
+    if (!pkg) return;
+    const stripped = stripBase64Images(pkg.exportObj.questions || []);
+    await writeCommunityBatch(pkg, stripped);
+  };
+
+  window.pltOversizeSwitchToJson = function () {
+    document.getElementById("plt-comm-oversize-modal")?.classList.remove("open");
+    pendingOversizePkg = null;
+    if (typeof window.pltDownloadLabeledExam === "function") window.pltDownloadLabeledExam();
+  };
+
+  window.pltPublishToCommunity = async function () {
+    if (isPublishing) return;
+    // Phân quyền S4: Khách chưa đăng nhập Google -> mở modal mời đăng nhập
+    if (typeof window.v4IsGuestMode === "function" && window.v4IsGuestMode()) {
+      if (typeof window.v4CheckGuestLock === "function") window.v4CheckGuestLock("Đăng lên Kho cộng đồng");
+      return;
+    }
+    if (!window._pltIso || !window._pltIso.session || !window._pltIso.session.currentUser || !window._pltIso.session.currentUser.email) {
+      if (typeof window.v4CheckGuestLock === "function") window.v4CheckGuestLock("Đăng lên Kho cộng đồng");
+      return;
+    }
+    if (typeof window._pltCollectSharePackage !== "function") {
+      if (typeof showToast === "function") showToast("⚠ Chưa sẵn sàng biểu mẫu chia sẻ.");
+      return;
+    }
+    const pkg = window._pltCollectSharePackage();
+    if (!pkg) return;
+    await writeCommunityBatch(pkg, pkg.exportObj.questions || []);
+  };
+})();
+</script>
 </body>
 </html>
