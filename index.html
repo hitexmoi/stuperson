@@ -4418,6 +4418,46 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
   .plt-hc-sw-btn { padding: 4px 8px; font-size: 11px; }
 }
 /* ==================== /V5 LƯỢT 2 ==================== */
+
+  /* Nút Trang chủ trong Học lướt (luôn hiện cả ở Hardcore mode) */
+  .tt-home-btn {
+    background: rgba(59, 130, 246, 0.22) !important;
+    border-color: rgba(96, 165, 250, 0.55) !important;
+    color: #dbeafe !important;
+    font-weight: 700 !important;
+    white-space: nowrap;
+  }
+  .tt-home-btn:hover { background: rgba(59, 130, 246, 0.38) !important; }
+  /* Ẩn triệt để mọi gợi ý/giải thích tĩnh còn sót */
+  .hint-ladder, .q-hint-box, .tt-box.hint, .tt-box.explain, .callout.clue, .th-hint-btn, .th-hint-box {
+    display: none !important;
+  }
+  /* Nút gạch chân AI */
+  .btn-ai-underline {
+    border-color: rgba(245, 158, 11, 0.5) !important;
+    background: rgba(245, 158, 11, 0.12) !important;
+    color: #b45309 !important;
+  }
+  [data-theme="dark"] .btn-ai-underline { color: #fcd34d !important; }
+  .jg-underline-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px dashed rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.06);
+    font-size: 12px;
+  }
+  .jg-underline-box label {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+
 </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <!-- Firebase Compat SDK CDN cho Kho đề cộng đồng (Lượt 2) -->
@@ -4705,6 +4745,7 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
             <option value="VDC">Vận dụng cao</option>
           </select>
           <button class="btn btn-sm v4-guest-lockable" id="btn-add-q-inline" onclick="openAddQuestionModal(db.activeExamId)" title="Thêm câu hỏi mới vào đề đang mở">➕ Câu</button>
+          <button class="btn btn-sm btn-ai-underline v4-guest-lockable" id="btn-toolbar-reunderline" onclick="aiUnderlineAllQuestions()" title="Dùng AI gạch chân lại từ/cụm từ phù hợp đáp án cho toàn bộ câu trong đề đang mở">✍️ AI gạch chân</button>
           <button class="btn btn-sm" id="btn-reset-wrong" onclick="resetWrongOnly()" style="display:none;">↺ Làm lại câu sai</button>
         </div>
         <div class="exam-result-summary" id="exam-result-summary" aria-live="polite"></div>
@@ -4744,7 +4785,7 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
       <h3>Chỉnh sửa câu hỏi</h3>
       <div class="edit-ai-bar">
         <span style="font-size:11.5px;font-weight:700;color:var(--text-muted);">Trợ lý AI:</span>
-        <button type="button" class="btn-ai-mini" id="btn-edit-ai-fill" onclick="aiFillEditFields()">✨ Tự viết Gợi ý &amp; Giải thích</button>
+        <button type="button" class="btn-ai-mini" id="btn-edit-ai-fill" style="display:none;" onclick="aiFillEditFields()">✨ AI hỗ trợ</button>
         <button type="button" class="btn-ai-mini" id="btn-edit-ai-check" onclick="aiCheckEditAnswer()">🔎 Kiểm tra đáp án</button>
         <span id="edit-ai-status" style="font-size:11.5px;color:var(--text-muted);"></span>
       </div>
@@ -4757,14 +4798,8 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
         <textarea id="edit-passage"></textarea>
       </div>
       <div id="edit-options-wrap"></div>
-      <div class="field">
-        <label>Gợi ý (Hint)</label>
-        <input id="edit-hint" type="text">
-      </div>
-      <div class="field">
-        <label>Dấu hiệu nhận biết</label>
-        <input id="edit-clue" type="text">
-      </div>
+      <input id="edit-hint" type="hidden" value="">
+      <input id="edit-clue" type="hidden" value="">
       <div class="jg-gd3-row">
         <div class="field" style="margin-bottom:0;">
           <label>Chương / Chuyên đề</label>
@@ -4781,10 +4816,7 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
           </select>
         </div>
       </div>
-      <div class="field" style="margin-top:8px;">
-        <label>Giải thích chi tiết / Hướng dẫn chấm</label>
-        <textarea id="edit-explain"></textarea>
-      </div>
+      <textarea id="edit-explain" style="display:none;" aria-hidden="true"></textarea>
       <div class="modal-actions" style="justify-content:space-between;">
         <button class="btn btn-sm btn-danger" type="button" onclick="deleteEditingQuestion()">🗑 Xóa câu này</button>
         <div style="display:flex;gap:8px;">
@@ -5084,7 +5116,17 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
       </div>
 
       <div class="jg-opts-row">
-        <label><input type="checkbox" id="jg-fast-mode" checked> ⚡ Chế độ nhanh (chỉ trích đề + đáp án + gợi ý ngắn; dùng <strong>✨ AI giải</strong> khi cần chi tiết)</label>
+        <label><input type="checkbox" id="jg-fast-mode" checked> ⚡ File JSON siêu gọn (KHÔNG tạo <code>hint</code> / <code>clue</code> / <code>explain</code> để tiết kiệm dung lượng)</label>
+      </div>
+      <div class="jg-underline-box">
+        <label>
+          <input type="checkbox" id="jg-underline-match">
+          <span>✍️ <strong>Gạch chân từ/cụm từ phù hợp đáp án</strong> (tự bọc <code>&lt;u&gt;...&lt;/u&gt;</code> vào đúng từ khóa ăn khớp đáp án trong câu hỏi)</span>
+        </label>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <button type="button" class="btn btn-xs btn-ai-underline" id="btn-jg-reunderline" onclick="aiUnderlineAllQuestions()">✍️ AI gạch chân lại tất cả (đề đang mở)</button>
+          <span id="jg-reunderline-status" style="font-size:11.5px;color:var(--text-muted);"></span>
+        </div>
       </div>
 
       <div class="jg-plan-box" id="jg-plan-box">
@@ -5323,14 +5365,8 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
         <textarea id="aq-passage" style="min-height:56px;"></textarea>
       </div>
       <div id="aq-type-fields"></div>
-      <div class="field">
-        <label>Gợi ý (Hint)</label>
-        <input id="aq-hint" type="text">
-      </div>
-      <div class="field">
-        <label>Giải thích chi tiết / Hướng dẫn chấm</label>
-        <textarea id="aq-explain" style="min-height:70px;"></textarea>
-      </div>
+      <input id="aq-hint" type="hidden" value="">
+      <textarea id="aq-explain" style="display:none;" aria-hidden="true"></textarea>
       <div class="modal-actions">
         <button class="btn btn-sm" onclick="closeAddQuestionModal()">Hủy</button>
         <button class="btn btn-primary btn-sm" onclick="submitAddQuestionModal()">Lưu câu hỏi</button>
@@ -6271,19 +6307,7 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
         </div>`;
       }).join("");
     }
-    function render() {
-      renderLibrary();
-      const entry = getActiveEntry();
-      if (!entry) return;
-      const qs = entry.exam.questions;
-      const p = entry.progress;
-      if (!Array.isArray(p.order) || p.order.length !== qs.length) {
-        p.order = qs.map((_, i) => i);
-      }
-
-      document.getElementById("exam-title").textContent = entry.exam.title || "Đề thi từ JSON";
-  
-    function formatHeaderExamSubject(entry) {
+    window.formatHeaderExamSubject = function formatHeaderExamSubject(entry) {
       if (!entry || !entry.exam) return "";
       const normCmp = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/[^a-z0-9]/g, "");
       const folder = String(entry.folder || "").trim();
@@ -6296,8 +6320,20 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
         if (!nf || !nf.includes(ns)) parts.push(subj);
       }
       return parts.join(" · ") || "📁 Kho đề cá nhân";
-    }
-    document.getElementById("exam-subject").textContent = formatHeaderExamSubject(entry);
+    };
+
+    function render() {
+      renderLibrary();
+      const entry = getActiveEntry();
+      if (!entry) return;
+      const qs = entry.exam.questions;
+      const p = entry.progress;
+      if (!Array.isArray(p.order) || p.order.length !== qs.length) {
+        p.order = qs.map((_, i) => i);
+      }
+
+      document.getElementById("exam-title").textContent = entry.exam.title || "Đề thi từ JSON";
+      document.getElementById("exam-subject").textContent = window.formatHeaderExamSubject(entry);
 
       const st = computeStats(entry);
       const graded = isGraded(entry);
@@ -6385,7 +6421,7 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
         }
         if (searchQuery) {
           const hay = [
-            q.question, q.passage, q.hint, q.clue, q.explain,
+            q.question, q.passage,
             q.options ? Object.values(q.options).join(" ") : "",
             Array.isArray(q.items) ? q.items.map(it => it.text).join(" ") : ""
           ].join(" ").toLowerCase();
@@ -6457,7 +6493,7 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
                 <button class="tf-btn${tCls}" ${itemLocked ? "disabled" : ""} onclick="selectDS(${q.id}, '${it.key}', true)">Đúng</button>
                 <button class="tf-btn${fCls}" ${itemLocked ? "disabled" : ""} onclick="selectDS(${q.id}, '${it.key}', false)">Sai</button>
               </div>
-              ${graded && hasVal ? `<div class="tf-exp"><strong>${ok ? "Đúng." : `Sai (Đáp án: ${it.answer ? "Đúng" : "Sai"}).`}</strong> ${sanitizeInlineHTML(it.explain || "")}</div>` : ""}
+              ${graded && hasVal ? `<div class="tf-exp"><strong>${ok ? "✓ Đúng" : `✗ Sai (Đáp án: ${it.answer ? "Đúng" : "Sai"})`}</strong></div>` : ""}
             </div>`;
           }).join("") + `</div>`;
         } else {
@@ -6469,12 +6505,11 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
           </div>`;
         }
 
-        const hintHtml = hintOpen ? renderHintLadderHTML(q, idx) : "";
-        const clueHtml = showResult && q.clue ? `<div class="callout clue"><div class="callout-title">Dấu hiệu nhận biết</div>${sanitizeInlineHTML(q.clue)}</div>` : "";
-        const expHtml = (showResult && q.type !== "ds" && (q.explain || q.answer))
+        const hintHtml = "";
+        const clueHtml = "";
+        const expHtml = (showResult && q.type !== "ds" && q.answer)
           ? `<div class="callout ${ev.status === "correct" ? "ok" : "bad"}">
-              <div class="callout-title">${ev.status === "correct" ? "Chính xác" : `Đáp án đúng: ${q.answer}`}</div>
-              ${sanitizeInlineHTML(q.explain || "")}
+              <div class="callout-title">${ev.status === "correct" ? "✓ Chính xác" : `✗ Đáp án đúng: ${q.answer}`}</div>
             </div>`
           : "";
 
@@ -6508,7 +6543,7 @@ body.plt-exam-mode-active #plt-exam-lb-btn { display: inline-flex; }
           ${q.image && /^data:image\//i.test(q.image) ? `<div class="q-image-wrap"><img class="q-image" src="${q.image}" loading="lazy" decoding="async" alt="Hình minh họa câu hỏi">${imgLabelsHtml}</div>` : ""}
           ${bodyHtml}
           <div class="q-footer-actions" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-            <button class="btn btn-xs" onclick="toggleHint(${q.id})">💡 ${hintOpen ? "Ẩn gợi ý" : "Gợi ý &amp; Mỏ neo"}${p.mode !== "exam" ? ` (<span class="js-hint-count">${window.HLStreak ? window.HLStreak.get().hintCredits : 3}</span>)` : ""}</button>
+            <!-- Đã bỏ nút Gợi ý tĩnh theo yêu cầu -->
             <button class="btn-spotlight ${spotOn ? "active" : ""}" onclick="toggleCardSpotlight(${q.id})" title="Bôi sáng từ khóa chốt và từ khóa bẫy trong câu">🔦 Soi từ khóa</button>
             <button class="btn btn-xs btn-ai-mini" onclick="aiGenerateMemoryAnchor(${idx})" title="AI tự tạo Từ khóa bẫy + Mẹo nhớ 1 câu + lưu vĩnh viễn">🧠 Mỏ neo AI</button>
             <button class="btn btn-xs btn-theory-link" onclick="openTheoryForQuestion(${idx})" title="Mở ô lý thuyết liên quan tới câu hỏi này">📖 Lý thuyết</button>
@@ -7711,7 +7746,7 @@ Yêu cầu bắt buộc để tương thích chức năng Lưu sửa & Gia sư A
           return `<div class="tutor-msg err">⚠️ ${escapeHtml(m.text)}</div>`;
         }
         const saveBtn = (tutorCurrentIdx !== null)
-          ? `<div class="tutor-msg-actions"><button class="btn btn-xs" onclick="saveAIMsgToExplain(${mi})">💾 Lưu làm giải thích câu này</button><button class="btn btn-xs" onclick="copyTextDirect(${mi})">📋 Copy</button></div>`
+          ? `<div class="tutor-msg-actions"><button class="btn btn-xs" onclick="copyTextDirect(${mi})">📋 Copy</button></div>`
           : "";
         return `<div class="tutor-msg ai">${renderMiniMarkdown(m.text)}${saveBtn}</div>`;
       }).join("");
@@ -8179,9 +8214,9 @@ ${ansInfo}
   "title": ${JSON.stringify(title)},
   "subject": ${JSON.stringify(subject)},
   "questions": [
-    { "id": 1, "type": "tn", "topic": "...", "level": "Nhận biết|Thông hiểu|Vận dụng|Vận dụng cao", "passage": "", "question": "...", "options": {"A":"...","B":"...","C":"...","D":"..."}, "answer": "A", "hint": "...", "clue": "...", "explain": "..." },
-    { "id": 2, "type": "ds", "topic": "...", "level": "...", "question": "...", "items": [{"key":"a","text":"...","answer":true,"explain":"..."}], "hint": "...", "clue": "...", "explain": "..." },
-    { "id": 3, "type": "tln", "topic": "...", "level": "...", "question": "...", "answer": "...", "hint": "...", "clue": "...", "explain": "..." }
+    { "id": 1, "type": "tn", "topic": "...", "level": "Nhận biết|Thông hiểu|Vận dụng|Vận dụng cao", "passage": "", "question": "...", "options": {"A":"...","B":"...","C":"...","D":"..."}, "answer": "A" },
+    { "id": 2, "type": "ds", "topic": "...", "level": "...", "question": "...", "items": [{"key":"a","text":"...","answer":true}] },
+    { "id": 3, "type": "tln", "topic": "...", "level": "...", "question": "...", "answer": "..." }
   ]
 }
 Yêu cầu: giữ nguyên văn mọi câu hỏi, tự đánh id tăng dần duy nhất (1,2,3...), nếu thiếu đáp án/gợi ý/giải thích thì tự giải chính xác. Nếu có thẻ đóng script trong chuỗi thì viết <\/script>.
@@ -8206,7 +8241,7 @@ Cấu trúc:
   "title": ${JSON.stringify(title)},
   "subject": ${JSON.stringify(subject)},
   "questions": [
-    { "id": 1, "type": "tn", "topic": "...", "level": "Nhận biết|Thông hiểu|Vận dụng|Vận dụng cao", "passage": "", "question": "...", "options": {"A":"...","B":"...","C":"...","D":"..."}, "answer": "A", "hint": "gợi ý ngắn không lộ đáp án", "clue": "dấu hiệu nhận biết", "explain": "giải thích chi tiết" }
+    { "id": 1, "type": "tn", "topic": "...", "level": "Nhận biết|Thông hiểu|Vận dụng|Vận dụng cao", "passage": "", "question": "...", "options": {"A":"...","B":"...","C":"...","D":"..."}, "answer": "A" }
   ]
 }
 Đánh "id" duy nhất tăng dần (1, 2, 3...).`;
@@ -8622,28 +8657,43 @@ Cấu trúc:
       return chunks;
     }
 
+    function stripHintExplainFields(obj) {
+      if (!obj || !Array.isArray(obj.questions)) return obj;
+      obj.questions.forEach(q => {
+        if (!q || typeof q !== "object") return;
+        delete q.hint;
+        delete q.clue;
+        delete q.explain;
+        if (Array.isArray(q.items)) {
+          q.items.forEach(it => {
+            if (it && typeof it === "object") delete it.explain;
+          });
+        }
+      });
+      return obj;
+    }
+
     function getStrictJsonRules() {
-      return `QUY TẮC BẮT BUỘC ĐỂ JSON KHÔNG LỖI & ĐỦ MỌI TÍNH NĂNG (AI, NHÁP, TRỘN CÂU, THI THỬ):
+      const wantUnderline = Boolean((document.getElementById("jg-underline-match") || {}).checked);
+      const underlineRule = wantUnderline
+        ? `\n10. GẠCH CHÂN TỪ PHÙ HỢP ĐÁP ÁN: Hãy bọc thẻ <u>...</u> quanh từ/cụm từ khóa quan trọng phù hợp với đáp án đúng trong trường "question" (hoặc trong "options" với câu phát âm/trọng âm/ngữ pháp Tiếng Anh). Tuyệt đối KHÔNG bọc <u> vào công thức toán LaTeX $...$ hay thẻ HTML Tin học trong backtick.`
+        : "";
+      return `QUY TẮC BẮT BUỘC ĐỂ JSON KHÔNG LỖI & SIÊU GỌN (TIẾT KIỆM DUNG LƯỢNG):
 1. Chỉ trả về DUY NHẤT 1 object JSON thuần, KHÔNG kèm lời chào, KHÔNG kèm giải thích ngoài JSON, KHÔNG bọc markdown.
 2. Mọi dấu ngoặc kép bên trong chuỗi phải escape thành \", không để xuống dòng thô trong chuỗi (dùng \n).
 3. KHÔNG được có dấu phẩy thừa ở phần tử cuối mảng hoặc object.
 4. Nếu có thẻ đóng script trong chuỗi thì viết thành <\/script>. Giữ nguyên thẻ HTML minh họa (VD: \`<body>\`, \`<head>\`) trong dấu backtick nếu là môn Tin học.
 5. Dùng ký hiệu Unicode thuần (→, ⇒, ≤, ≥, ≠, ×, ≈, ², ³, √) thay vì LaTeX thô; giữ thẻ <u>...</u> cho phần gạch chân Tiếng Anh.
-6. Mọi câu hỏi BẮT BUỘC có đủ các trường:
-   - "id": số nguyên duy nhất tăng dần (1, 2, 3...) — bắt buộc để lưu sửa, lưu bảng nháp riêng từng câu, đánh dấu sao và chat Gia sư AI.
-   - "type": "tn" | "ds" | "tln".
-   - "topic": chủ đề/chương ngắn gọn (để AI phân tích điểm yếu theo chuyên đề).
-   - "level": "Nhận biết" | "Thông hiểu" | "Vận dụng" | "Vận dụng cao".
-   - "passage": đoạn văn/tư liệu nếu có (không có thì để "").
+6. Mọi câu hỏi CHỈ chứa các trường cần thiết (TUYỆT ĐỐI KHÔNG tạo trường "hint", "clue", "explain" để giảm dung lượng file .json):
+   - "id": số nguyên duy nhất tăng dần (1, 2, 3...).
+   - "type": "tn" | "ds" | "tln" | "tl".
+   - "topic": chủ đề/chương ngắn gọn.
+   - "level": "NB" | "TH" | "VD" | "VDC".
+   - "passage": đoạn văn/tư liệu nếu có (không có thì bỏ qua hoặc để "").
    - "question": nội dung câu hỏi.
-   - "hint": gợi ý ngắn 1 câu KHÔNG lộ đáp án (dùng cho nút 💡 Gợi ý).
-   - "clue": từ khóa / dấu hiệu nhận biết nhanh.
-   - "explain": giải thích GỌN 2–4 dòng, đi thẳng vào lý do cốt lõi + mẹo nhớ, KHÔNG chào hỏi, KHÔNG dùng ### hay ---.
-   - "scratchTip": hướng dẫn nháp ngắn 1 câu (VD: "Lập hệ phương trình bảo toàn mol" hoặc "Vẽ trục tọa độ / bảng biến thiên") để hiện ngay trong bảng ✍️ Nháp.
-   - "needsDiagram": true nếu câu nên vẽ hình/đồ thị trên bảng nháp, ngược lại false.
 7. Với type "tn": có "options": {"A":"...","B":"...","C":"...","D":"..."} và "answer": "A"|"B"|"C"|"D".
-8. Với type "ds": có "items": [{"key":"a","text":"...","answer":true,"explain":"..."}, ...] đủ 4 ý a-d.
-9. Với type "tln": có "answer" là chuỗi đáp án ngắn (VD: "4" hoặc "2,5").`;
+8. Với type "ds": có "items": [{"key":"a","text":"...","answer":true}, ...] đủ 4 ý a-d (KHÔNG tạo "explain" từng ý).
+9. Với type "tln" / "tl": có "answer" là chuỗi đáp án ngắn / đáp án mẫu gọn.${underlineRule}`;
     }
 
     function copyCleanOutputJSON() {
@@ -11814,8 +11864,11 @@ YÊU CẦU:
       }
 
       document.getElementById("exam-title").textContent = entry.exam.title || "Đề thi từ JSON";
+      const _hdrSubj = (typeof window.formatHeaderExamSubject === "function")
+        ? window.formatHeaderExamSubject(entry)
+        : (entry.folder ? `📁 ${entry.folder}` : (entry.exam.subject || ""));
       document.getElementById("exam-subject").textContent =
-        `${formatHeaderExamSubject(entry)}${entry.exam.topic ? " · " + entry.exam.topic : ""}${entry.exam.level ? " · " + entry.exam.level : ""}`;
+        `${_hdrSubj}${entry.exam.topic ? " · " + entry.exam.topic : ""}${entry.exam.level ? " · " + entry.exam.level : ""}`;
 
       // Populate question-level topic filter dropdown
       const qtSel = document.getElementById("q-topic-filter");
@@ -11914,7 +11967,7 @@ YÊU CẦU:
         if (qLevelFilter && normLevelCode(q.level) !== qLevelFilter) return false;
         if (searchQuery) {
           const hay = [
-            q.question, q.passage, q.hint, q.clue, q.explain, q.topic, q.level,
+            q.question, q.passage, q.topic, q.level,
             q.options ? Object.values(q.options).join(" ") : "",
             Array.isArray(q.items) ? q.items.map(it => it.text).join(" ") : ""
           ].join(" ").toLowerCase();
@@ -11986,7 +12039,7 @@ YÊU CẦU:
                 <button class="tf-btn${tCls}" ${locked ? "disabled" : ""} onclick="selectDS(${q.id}, '${it.key}', true)">Đúng</button>
                 <button class="tf-btn${fCls}" ${locked ? "disabled" : ""} onclick="selectDS(${q.id}, '${it.key}', false)">Sai</button>
               </div>
-              ${graded && hasVal ? `<div class="tf-exp"><strong>${ok ? "Đúng." : `Sai (Đáp án: ${it.answer ? "Đúng" : "Sai"}).`}</strong> ${sanitizeInlineHTML(it.explain || "")}</div>` : ""}
+              ${graded && hasVal ? `<div class="tf-exp"><strong>${ok ? "✓ Đúng" : `✗ Sai (Đáp án: ${it.answer ? "Đúng" : "Sai"})`}</strong></div>` : ""}
             </div>`;
           }).join("") + `</div>`;
         } else if (q.type === "tl") {
@@ -12017,13 +12070,11 @@ YÊU CẦU:
           </div>`;
         }
 
-        const hintOpen = Boolean(p.hintsShown[q.id]);
-        const hintHtml = hintOpen && q.hint ? `<div class="callout"><div class="callout-title">Gợi ý</div>${sanitizeInlineHTML(q.hint)}</div>` : "";
-        const clueHtml = showResult && q.clue ? `<div class="callout clue"><div class="callout-title">Dấu hiệu nhận biết</div>${sanitizeInlineHTML(q.clue)}</div>` : "";
-        const expHtml = (showResult && q.type !== "ds" && q.type !== "tl" && (q.explain || q.answer))
+        const hintHtml = "";
+        const clueHtml = "";
+        const expHtml = (showResult && q.type !== "ds" && q.type !== "tl" && q.answer)
           ? `<div class="callout ${ev.status === "correct" ? "ok" : "bad"}">
-              <div class="callout-title">${ev.status === "correct" ? "Chính xác" : `Đáp án đúng: ${q.answer}`}</div>
-              ${sanitizeInlineHTML(q.explain || "")}
+              <div class="callout-title">${ev.status === "correct" ? "✓ Chính xác" : `✗ Đáp án đúng: ${q.answer}`}</div>
             </div>`
           : "";
 
@@ -12057,7 +12108,7 @@ YÊU CẦU:
           ${q.image && /^data:image\//i.test(q.image) ? `<div class="q-image-wrap"><img class="q-image" src="${q.image}" loading="lazy" decoding="async" alt="Hình minh họa câu hỏi">${imgLabelsHtml}</div>` : ""}
           ${bodyHtml}
           <div class="q-footer-actions">
-            ${q.hint ? `<button class="btn btn-xs" onclick="toggleHint(${q.id})">💡 ${hintOpen ? "Ẩn gợi ý" : "Gợi ý"}</button>` : ""}
+            <!-- Đã bỏ nút Gợi ý tĩnh theo yêu cầu -->
             <button class="btn btn-xs btn-theory-link" onclick="openTheoryForQuestion(${idx})" title="Mở ô lý thuyết liên quan tới câu hỏi này">📖 Lý thuyết</button>
           </div>
           ${hintHtml}
@@ -12570,14 +12621,14 @@ YÊU CẦU:
 YÊU CẦU CHẤT LƯỢNG:
 1. Mỗi câu PHẢI có đủ trường "topic" (chuyên đề ngắn gọn) và "level" ("NB" | "TH" | "VD" | "VDC").
 2. KHÔNG tạo câu hỏi trùng lặp ý hoặc trùng số liệu.
-3. Kiểm tra kỹ đáp án đúng và lời giải chi tiết chính xác, logic.
-4. Với câu "tl": ghi đáp án mẫu & thang điểm chấm ngắn gọn trong "answer" và lời giải chi tiết trong "explain".
+3. Kiểm tra kỹ đáp án đúng chính xác. TUYỆT ĐỐI KHÔNG tạo trường "hint", "clue", "explain" để file .json siêu gọn.
+4. Với câu "tl": ghi đáp án mẫu & thang điểm chấm ngắn gọn trong "answer".
 Trả về JSON thuần: { "title": ${JSON.stringify(metaTitle)}, "subject": ${JSON.stringify(metaSubject)}, "topic": ${JSON.stringify(topic)}, "questions": [ ... ] }.
 ${getStrictJsonRules()}`;
           const rawAns = await callGeminiJSON([{ role: "user", parts: [{ text: promptText }] }], "Bạn là giáo viên THPT Việt Nam tạo đề chuẩn JSON thuần hợp lệ.");
           const parsed = repairAndParseJSON(rawAns);
           const check = validateAndDedupeQuestions(parsed.questions || []);
-          const finalObj = savePartialOutput(metaTitle, metaSubject, check.questions);
+          const finalObj = stripHintExplainFields(savePartialOutput(metaTitle, metaSubject, check.questions));
           finalObj.topic = topic;
           document.getElementById("jg-output").value = JSON.stringify(finalObj, null, 2);
           setJgProgress(100);
@@ -12605,9 +12656,10 @@ ${getStrictJsonRules()}`;
           const obj = JSON.parse(outEl.value);
           if (obj && Array.isArray(obj.questions)) {
             const check = validateAndDedupeQuestions(obj.questions);
+            obj.questions = check.questions;
+            stripHintExplainFields(obj);
+            outEl.value = JSON.stringify(obj, null, 2);
             if (check.dupes > 0) {
-              obj.questions = check.questions;
-              outEl.value = JSON.stringify(obj, null, 2);
               const stEl = document.getElementById("jg-status");
               if (stEl) stEl.textContent += ` · Đã lọc ${check.dupes} câu trùng`;
             }
@@ -14516,10 +14568,7 @@ Quy tắc:
         `;
       }
 
-      const hintBtnHtml = item.hint
-        ? `<button class="th-hint-btn" onclick="toggleTheoryHint()">💡 ${thHintShown ? "Ẩn Bóng đèn gợi ý" : "Bóng đèn gợi ý"}</button>
-           ${thHintShown ? `<div class="th-hint-box">💡 <strong>Gợi ý:</strong> ${esc(item.hint)}</div>` : ""}`
-        : "";
+      const hintBtnHtml = "";
 
       area.innerHTML = `
         <div class="th-player-top">
@@ -21077,6 +21126,7 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       <button type="button" class="tt-icon-top" id="tt-sound-toggle" onclick="HLStreak.toggleSound()" title="Bật / tắt âm thanh phản hồi (offline)">🔊</button>
       <button type="button" class="tt-stat-pill tt-counter-btn" id="tt-counter" onclick="toggleTTJumpPopover()" title="Nhấn để nhảy nhanh tới câu bất kỳ">0 / 0</button>
       <button type="button" class="tt-icon-top" id="tt-order-action-btn" onclick="reshuffleTikTok()" title="Quay lại Câu 1">↩</button>
+      <button type="button" class="tt-pill-btn tt-home-btn" id="tt-home-btn" onclick="ttGoHome()" title="Quay về trang chủ">🏠 Trang chủ</button>
       <button type="button" class="tt-icon-top" onclick="closeTikTokMode()" title="Đóng (Esc)">✕</button>
     </div>
   </div>
@@ -21501,7 +21551,7 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
         const expected = Boolean(it.answer);
         const trueCls = hasVal ? (val === true ? (expected === true ? "is-correct" : "is-wrong") : (expected === true ? "is-correct" : "")) : "";
         const falseCls = hasVal ? (val === false ? (expected === false ? "is-correct" : "is-wrong") : (expected === false ? "is-correct" : "")) : "";
-        const expLine = hasVal && it.explain ? `<div class="tt-tf-exp"><strong>${val === expected ? "✓ Đúng." : "✕ Sai."}</strong> ${ttFormatText(it.explain)}</div>` : "";
+        const expLine = hasVal ? `<div class="tt-tf-exp"><strong>${val === expected ? "✓ Đúng" : `✕ Sai (Đáp án: ${expected ? "Đúng" : "Sai"})`}</strong></div>` : "";
         return `<div class="tt-tf-row" data-tf-row="${ttEscapeAttr(it.key)}">
           <div class="tt-tf-top">
             <div class="tt-tf-text"><strong>${ttEscapeAttr(it.key)})</strong> ${ttFormatText(it.text)}</div>
@@ -21518,7 +21568,7 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       let resHtml = "";
       if (savedVal.trim() !== "") {
         if (q.type === "tl") {
-          resHtml = `<div class="tt-tln-result ok">Đã lưu câu trả lời tự luận — bấm "Giải thích" để đối chiếu đáp án mẫu.</div>`;
+          resHtml = `<div class="tt-tln-result ok">Đã lưu câu trả lời tự luận! Bạn có thể bấm 🤖 Hỏi AI để kiểm tra.</div>`;
         } else {
           const norm = typeof normalizeText === "function" ? normalizeText : (s => String(s || "").trim().toLowerCase().replace(/,/g, "."));
           const ok = norm(savedVal) === norm(q.answer);
@@ -21562,17 +21612,7 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
         ${bodyHtml}
         <div class="tt-inline-actions">
           <button type="button" class="tt-mini-btn" data-tt-action="prev" data-pos="${pos}" ${pos === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>⏮ Câu trước</button>
-          <button type="button" class="tt-mini-btn" data-tt-action="toggle-hint" data-pos="${pos}">💡 Gợi ý (<span class="js-hint-count">${window.HLStreak ? window.HLStreak.get().hintCredits : 3}</span>)</button>
-          <button type="button" class="tt-mini-btn" data-tt-action="toggle-exp" data-pos="${pos}">📖 Giải thích</button>
           <button type="button" class="tt-mini-btn" data-tt-action="next" data-pos="${pos}">⏭ Câu tiếp</button>
-        </div>
-        <div class="tt-box hint" id="tt-hint-${pos}">
-          <div class="tt-box-title">💡 Gợi ý &amp; Dấu hiệu</div>
-          <div>${hintText || "Câu này chưa có gợi ý sẵn — bấm 🤖 Hỏi AI ở cột phải để AI gợi ý ngay!"}</div>
-        </div>
-        <div class="tt-box explain" id="tt-exp-${pos}">
-          <div class="tt-box-title">📖 Đáp án &amp; Giải thích</div>
-          <div>${explainBody || "Câu này chưa có giải thích chi tiết — bấm 🤖 Hỏi AI ở cột phải nhé."}</div>
         </div>
       </article>
       <div class="tt-rail" aria-label="Công cụ nhanh">
@@ -21580,14 +21620,7 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
           <button type="button" class="tt-rail-btn ${isStar ? "active" : ""}" id="tt-star-${pos}" data-tt-action="star" data-pos="${pos}" title="Đánh dấu câu này (S)">${isStar ? "⭐" : "☆"}</button>
           <span class="tt-rail-lbl">Lưu câu</span>
         </div>
-        <div class="tt-rail-item">
-          <button type="button" class="tt-rail-btn" data-tt-action="toggle-hint" data-pos="${pos}" title="Hiện / ẩn gợi ý (H)">💡</button>
-          <span class="tt-rail-lbl">Gợi ý</span>
-        </div>
-        <div class="tt-rail-item">
-          <button type="button" class="tt-rail-btn" data-tt-action="toggle-exp" data-pos="${pos}" title="Hiện / ẩn đáp án và giải thích (E)">📖</button>
-          <span class="tt-rail-lbl">Giải thích</span>
-        </div>
+
         <div class="tt-rail-item">
           <button type="button" class="tt-rail-btn" data-tt-action="scratchpad" data-pos="${pos}" title="Mở bảng Nháp AI cho câu này">✍️</button>
           <span class="tt-rail-lbl">Nháp AI</span>
@@ -22495,18 +22528,8 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
       if (typeof showToast === "function") {
         showToast(active ? "⭐ Đã lưu câu này vào Đánh dấu!" : "Đã bỏ đánh dấu câu này.");
       }
-    } else if (action === "toggle-hint") {
-      const hintEl = document.getElementById(`tt-hint-${pos}`);
-      if (hintEl) {
-        const willOpen = !hintEl.classList.contains("show");
-        if (willOpen && window.HLStreak) {
-          const qKey = `${item.examId}::${q.id}`;
-          if (!window.HLStreak.consumeHintForQuestion(qKey)) return;
-        }
-        hintEl.classList.toggle("show", willOpen);
-      }
-    } else if (action === "toggle-exp") {
-      document.getElementById(`tt-exp-${pos}`)?.classList.toggle("show");
+    } else if (action === "toggle-hint" || action === "toggle-exp") {
+      return;
     } else if (action === "scratchpad") {
       ttEnsureExamActive(item.examId);
       if (typeof openScratchpad === "function") openScratchpad(item.qIdx);
@@ -22595,19 +22618,8 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     } else if (e.key === "ArrowUp" || e.key === "k" || e.key === "K") {
       e.preventDefault();
       ttScrollToPos(ttState.currentPos - 1);
-    } else if (e.key === "h" || e.key === "H") {
-      const hintEl = document.getElementById(`tt-hint-${ttState.currentPos}`);
-      const curIt = ttState.queue[ttState.currentPos];
-      if (hintEl && curIt && curIt.kind === "question") {
-        const willOpen = !hintEl.classList.contains("show");
-        if (willOpen && window.HLStreak) {
-          const qKey = `${curIt.examId}::${curIt.qId}`;
-          if (!window.HLStreak.consumeHintForQuestion(qKey)) return;
-        }
-        hintEl.classList.toggle("show", willOpen);
-      }
-    } else if (e.key === "e" || e.key === "E") {
-      document.getElementById(`tt-exp-${ttState.currentPos}`)?.classList.toggle("show");
+    } else if (e.key === "h" || e.key === "H" || e.key === "e" || e.key === "E") {
+      // Đã gỡ phím tắt Gợi ý/Giải thích tĩnh theo yêu cầu
     } else if (e.key === "s" || e.key === "S") {
       const starBtn = document.getElementById(`tt-star-${ttState.currentPos}`);
       if (starBtn) starBtn.click();
@@ -22867,9 +22879,12 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
 
   function showShareErr(msg) {
     const el = document.getElementById('plt-share-err');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
+    if (el) {
+      el.textContent = msg;
+      el.classList.add('show');
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+    }
+    if (typeof showToast === 'function') showToast('⚠ ' + msg);
   }
   function hideShareErr() {
     const el = document.getElementById('plt-share-err');
@@ -23029,8 +23044,8 @@ const OFFICIAL_URL = 'https://hitexmoi.github.io/stuperson/';
     entry.exam.shareMeta = shareMeta;
     entry.shareMeta = shareMeta;
     entry.updatedAt = Date.now();
-    if (typeof saveDB === 'function') saveDB();
-    if (typeof render === 'function') render();
+    try { if (typeof saveDB === 'function') saveDB(); } catch (e) { console.warn('saveDB share err:', e); }
+    try { if (typeof render === 'function') render(); } catch (e) { console.warn('render share err:', e); }
 
     const cleanQuestions = JSON.parse(JSON.stringify(entry.exam.questions));
     const exportObj = {
@@ -24675,5 +24690,173 @@ const COMMUNITY_FIREBASE_CONFIG = {
   };
 })();
 </script>
+
+<script id="plt-turn3-fixes-script">
+(function () {
+  // 1. Nút 🏠 Trang chủ trong Học lướt
+  window.ttGoHome = function () {
+    try {
+      if (typeof closeTikTokMode === "function") closeTikTokMode();
+      else document.getElementById("tiktok-modal")?.classList.remove("open");
+    } catch (_) {}
+    document.body.classList.remove("plt-hardcore-active");
+    try {
+      if (typeof switchLibMainTab === "function") switchLibMainTab("my");
+    } catch (_) {}
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { window.scrollTo(0, 0); }
+    if (typeof showToast === "function") showToast("🏠 Đã quay về trang chủ.");
+  };
+
+  // 2. Chức năng AI gạch chân lại tất cả câu hỏi trong đề đang mở (an toàn, không làm hỏng ID/đáp án/ảnh/HTML Tin học)
+  let _reunderlineRunning = false;
+
+  function setReunderlineStatus(msg, isErr) {
+    const el = document.getElementById("jg-reunderline-status");
+    if (el) {
+      el.textContent = msg;
+      el.style.color = isErr ? "#ef4444" : "var(--text-muted)";
+    }
+    const tb = document.getElementById("btn-toolbar-reunderline");
+    if (tb) tb.textContent = _reunderlineRunning ? "⏳ Đang gạch chân..." : "✍️ AI gạch chân";
+    const jb = document.getElementById("btn-jg-reunderline");
+    if (jb) jb.disabled = _reunderlineRunning;
+    if (tb) tb.disabled = _reunderlineRunning;
+  }
+
+  function stripExistingUTags(s) {
+    return String(s || "").replace(/<\/?u\b[^>]*>/gi, "");
+  }
+
+  // Bảo vệ thẻ HTML Tin học trong backtick, không để AI phá hỏng text gốc
+  function applySafeUnderline(origText, suggestedText) {
+    const orig = String(origText || "");
+    const sug = String(suggestedText || "");
+    if (!sug || !/<u>.+?<\/u>/i.test(sug)) return orig;
+    const origClean = stripExistingUTags(orig).replace(/\s+/g, " ").trim();
+    const sugClean = stripExistingUTags(sug).replace(/\s+/g, " ").trim();
+    // Chỉ nhận nếu nội dung chữ sau khi bỏ <u> giống hệt bản gốc (tránh AI tự sửa đề hoặc lộ đáp án sai)
+    if (origClean !== sugClean) return orig;
+    return sug;
+  }
+
+  window.aiUnderlineAllQuestions = async function () {
+    if (_reunderlineRunning) return;
+    if (typeof getGeminiKey !== "function" || !getGeminiKey()) {
+      if (typeof closeJsonGenModal === "function") closeJsonGenModal();
+      if (typeof toggleTutorPanel === "function") toggleTutorPanel(true);
+      if (typeof toggleKeySettings === "function") toggleKeySettings(true);
+      if (typeof showToast === "function") showToast("Hãy dán Gemini API Key 1 lần để dùng AI gạch chân nhé!");
+      return;
+    }
+
+    const entry = (typeof getActiveEntry === "function") ? getActiveEntry() : null;
+    if (!entry || !entry.exam || !Array.isArray(entry.exam.questions) || !entry.exam.questions.length) {
+      if (typeof showToast === "function") showToast("⚠ Hãy mở một đề có câu hỏi trước khi chạy AI gạch chân!");
+      setReunderlineStatus("Chưa có đề nào đang mở.", true);
+      return;
+    }
+
+    const qs = entry.exam.questions;
+    const BATCH = 6;
+    const totalBatches = Math.ceil(qs.length / BATCH);
+    _reunderlineRunning = true;
+    let updatedCount = 0;
+    let failedBatches = 0;
+
+    setReunderlineStatus(`Đang xử lý 0/${qs.length} câu...`, false);
+    if (typeof showToast === "function") showToast(`✍️ Bắt đầu AI gạch chân ${qs.length} câu...`);
+
+    try {
+      for (let b = 0; b < totalBatches; b++) {
+        const start = b * BATCH;
+        const slice = qs.slice(start, start + BATCH);
+        setReunderlineStatus(`Đang xử lý đợt ${b + 1}/${totalBatches} (${start}/${qs.length} câu)...`, false);
+
+        const payload = slice.map(q => ({
+          id: q.id,
+          type: q.type,
+          question: String(q.question || ""),
+          options: (q.type === "tn" && q.options) ? q.options : undefined,
+          answer: q.type === "ds"
+            ? (q.items || []).map(it => ({ key: it.key, answer: it.answer }))
+            : q.answer
+        }));
+
+        const prompt = `Nhiệm vụ: CHỈ thêm thẻ <u>...</u> vào từ/cụm từ khóa phù hợp với đáp án đúng trong mỗi câu hỏi (hoặc trong options với câu phát âm/trọng âm/ngữ pháp Tiếng Anh).
+QUY TẮC NGHIÊM NGẶT:
+1. GIỮ NGUYÊN VĂN 100% mọi chữ cái, dấu câu, khoảng trắng, công thức toán $...$, thẻ HTML trong dấu backtick (\`<body>\`, \`<head>\`,...). TUYỆT ĐỐI KHÔNG sửa, thêm, bớt chữ hay đổi đáp án.
+2. CHỈ được chèn thẻ <u> và </u> quanh từ/cụm từ phù hợp đáp án.
+3. Nếu là câu hỏi không phù hợp để gạch chân, giữ nguyên chuỗi gốc.
+4. Trả về DUY NHẤT 1 mảng JSON thuần:
+[{"id": <id gốc>, "question": "<chuỗi gốc có thể kèm <u>...</u>>", "options": {"A":"...","B":"...","C":"...","D":"..."}}] (chỉ trả "options" nếu đầu vào có options).
+
+DỮ LIỆU ĐẦU VÀO:
+${JSON.stringify(payload)}`;
+
+        try {
+          const raw = (typeof callGeminiJSON === "function")
+            ? await callGeminiJSON([{ role: "user", parts: [{ text: prompt }] }], "Bạn là công cụ gắn thẻ <u> chính xác tuyệt đối. Không thay đổi nội dung gốc. Chỉ trả về mảng JSON thuần.")
+            : await callGeminiAPI([{ role: "user", parts: [{ text: prompt }] }], "Bạn là công cụ gắn thẻ <u> chính xác tuyệt đối. Chỉ trả về mảng JSON thuần.");
+
+          const m = String(raw || "").match(/\[[\s\S]*\]/);
+          if (!m) { failedBatches++; continue; }
+          const arr = JSON.parse(m[0]);
+          if (!Array.isArray(arr)) { failedBatches++; continue; }
+
+          const byId = new Map(arr.map(x => [String(x.id), x]));
+          slice.forEach(q => {
+            const res = byId.get(String(q.id));
+            if (!res) return;
+            let changed = false;
+            if (typeof res.question === "string") {
+              const nextQ = applySafeUnderline(q.question, res.question);
+              if (nextQ !== q.question) { q.question = nextQ; changed = true; }
+            }
+            if (q.type === "tn" && q.options && res.options && typeof res.options === "object") {
+              Object.keys(q.options).forEach(k => {
+                if (typeof res.options[k] === "string") {
+                  const nextOpt = applySafeUnderline(q.options[k], res.options[k]);
+                  if (nextOpt !== q.options[k]) { q.options[k] = nextOpt; changed = true; }
+                }
+              });
+            }
+            if (changed) updatedCount++;
+          });
+        } catch (batchErr) {
+          console.warn("Re-underline batch failed:", batchErr);
+          failedBatches++;
+        }
+      }
+
+      // Lưu và cập nhật giao diện
+      if (updatedCount > 0) {
+        entry.updatedAt = Date.now();
+        if (typeof saveDB === "function") saveDB();
+        if (typeof render === "function") render();
+        const jgOut = document.getElementById("jg-output");
+        if (jgOut && jgOut.value.trim()) {
+          try {
+            const parsedOut = JSON.parse(jgOut.value);
+            if (parsedOut && Array.isArray(parsedOut.questions) && parsedOut.title === entry.exam.title) {
+              jgOut.value = JSON.stringify(stripHintExplainFields(JSON.parse(JSON.stringify(entry.exam))), null, 2);
+            }
+          } catch (_) {}
+        }
+      }
+
+      const summary = `✓ Xong! Đã gạch chân ${updatedCount}/${qs.length} câu` + (failedBatches ? ` (${failedBatches} đợt lỗi — thử lại nếu cần)` : ".");
+      _reunderlineRunning = false;
+      setReunderlineStatus(summary, failedBatches > 0 && updatedCount === 0);
+      if (typeof showToast === "function") showToast(summary);
+    } catch (e) {
+      _reunderlineRunning = false;
+      const errMsg = "✗ Lỗi AI gạch chân: " + (e.message || e);
+      setReunderlineStatus(errMsg, true);
+      if (typeof showToast === "function") showToast(errMsg);
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
