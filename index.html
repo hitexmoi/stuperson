@@ -3475,7 +3475,12 @@
         }
 
         function buildCleanExamForApi(exam) {
-          const clean = App.Parser.normalizeExam(JSON.parse(JSON.stringify(exam)));
+          const rawCopy = JSON.parse(JSON.stringify(exam || {}));
+          const clean = App.Parser.normalizeExam(rawCopy) || {};
+          // Giữ lại questions/sections/items gốc nếu normalizeExam lược bỏ
+          if (!Array.isArray(clean.questions) && Array.isArray(rawCopy.questions)) clean.questions = rawCopy.questions;
+          if (!Array.isArray(clean.sections) && Array.isArray(rawCopy.sections)) clean.sections = rawCopy.sections;
+          if (!Array.isArray(clean.items) && Array.isArray(rawCopy.items)) clean.items = rawCopy.items;
           delete clean.rawText;
           delete clean._editRaw;
           delete clean._audit;
@@ -3523,14 +3528,16 @@
           }
 
           try {
+            const payload = {
+              id: existingId,
+              editKey: existingEditKey,
+              exam: cleanExam
+            };
+            console.log('[ShortLink payload check]', Object.keys(payload.exam || {}), (payload.exam.questions || []).length);
             const res = await fetch(apiUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                id: existingId,
-                editKey: existingEditKey,
-                exam: cleanExam
-              })
+              body: JSON.stringify(payload)
             });
             if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
             const data = await res.json();
