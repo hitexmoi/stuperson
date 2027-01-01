@@ -972,11 +972,13 @@
     </header>
 
     <div class="wizard-steps" id="wiz-steps">
-      <button class="step-chip active" data-step="1"><span class="step-num">1</span><span class="step-text">Thông tin &amp; Tải file</span></button>
+      <button class="step-chip active" data-step="1"><span class="step-num">1</span><span class="step-text">Thông tin cơ bản</span></button>
       <span style="opacity:0.4">→</span>
-      <button class="step-chip" data-step="2"><span class="step-num">2</span><span class="step-text">Soát câu hỏi &amp; Đáp án</span></button>
+      <button class="step-chip" data-step="2"><span class="step-num">2</span><span class="step-text">Nạp đề thi</span></button>
       <span style="opacity:0.4">→</span>
-      <button class="step-chip" data-step="3"><span class="step-num">3</span><span class="step-text">Cấu hình &amp; Xuất bản</span></button>
+      <button class="step-chip" data-step="3"><span class="step-num">3</span><span class="step-text">Soát &amp; Đáp án</span></button>
+      <span style="opacity:0.4">→</span>
+      <button class="step-chip" data-step="4"><span class="step-num">4</span><span class="step-text">Cấu hình &amp; Xuất bản</span></button>
     </div>
 
     <div class="wizard-body">
@@ -1879,7 +1881,7 @@
           const lines = clean.split('\n');
           const starts = [];
           let insideTable = false;
-          const qStartRe = /^\s*(?:\*\s*)?(?:Câu|Bài)\s*(\d{1,3})\s*(?:[.:)\-]|\s+)(?:\[(?:NB|TH|VD|VDC)\]\s*)?/i;
+          const qStartRe = /^\s*(?:\*\s*)?(?:Câu|Bài)\s*(\d+)[\s.:\)\-\]]*(?:\((?:NB|TH|VD|VDC|[^\)]+)\)|\[(?:NB|TH|VD|VDC|[^\]]+)\])?\s*[:.\-]?\s*/i;
 
           lines.forEach((line, idx) => {
             if (/<table\b/i.test(line)) insideTable = true;
@@ -2817,7 +2819,7 @@
       })();
 
       /* =========================================================
-         10. App.Creator (Wizard Tạo / Sửa Đề 3 bước kiểu Azota)
+         10. App.Creator (Wizard Tạo / Sửa Đề 4 bước kiểu Azota [U3])
          ========================================================= */
       App.Creator = (() => {
         const draft = {
@@ -2887,8 +2889,39 @@
           App.UI.toast('Đã xuất file .json!', 'success');
         }
 
+        function auditWarnings() {
+          const p = draft.parts;
+          let count = 0;
+          p.tn.forEach((q) => {
+            if (!q.text.trim() || q.options.some((o) => !String(o).trim())) {
+              q.warning = q.warning || 'Thiếu nội dung câu hoặc phương án';
+              count++;
+            } else {
+              q.warning = '';
+            }
+          });
+          p.ds.forEach((q) => {
+            const filled = (q.statements || []).filter((s) => s.text.trim() !== '').length;
+            if (filled < 4) {
+              q.warning = `Mới có ${filled}/4 ý a–d`;
+              count++;
+            } else {
+              q.warning = '';
+            }
+          });
+          p.tln.forEach((q) => {
+            if (!String(q.answer || '').trim()) {
+              q.warning = 'Chưa có đáp án';
+              count++;
+            } else {
+              q.warning = '';
+            }
+          });
+          return count;
+        }
+
         function updateHeaderAndFooter() {
-          document.getElementById('wiz-heading').textContent = draft.editingId ? 'Chỉnh sửa đề thi' : 'Tạo đề thi mới (Wizard 3 bước)';
+          document.getElementById('wiz-heading').textContent = draft.editingId ? 'Chỉnh sửa đề thi' : 'Tạo đề thi mới (Wizard 4 bước)';
           document.querySelectorAll('#wiz-steps .step-chip').forEach((chip) => {
             const s = Number(chip.dataset.step);
             chip.classList.toggle('active', s === draft.step);
@@ -2902,10 +2935,13 @@
 
           prev.style.visibility = draft.step === 1 ? 'hidden' : 'visible';
           if (draft.step === 1) {
-            next.textContent = draft.editingId && total > 0 && !draft.rawText.trim() ? 'Tiếp tục: Soát câu hỏi →' : 'Tiếp tục: Bốc tách câu hỏi →';
-            st.textContent = total ? `Đang có ${total} câu hỏi` : 'Nạp file .docx / .pdf / .json hoặc dán text';
+            next.textContent = 'Tiếp tục: Nạp đề thi →';
+            st.textContent = draft.title ? `Đề: ${draft.title}` : 'Bước 1/4: Nhập thông tin cơ bản';
           } else if (draft.step === 2) {
-            next.textContent = 'Tiếp tục: Cấu hình →';
+            next.textContent = draft.rawText.trim() ? 'Tiếp tục: Bốc tách câu hỏi →' : 'Tiếp tục: Soát câu hỏi →';
+            st.textContent = total ? `Đang có ${total} câu hỏi` : 'Nạp .docx / .pdf / .json hoặc dán text';
+          } else if (draft.step === 3) {
+            next.textContent = 'Tiếp tục: Cấu hình & Xuất bản →';
             st.textContent = `TN: ${draft.parts.tn.length} · Đ/S: ${draft.parts.ds.length} · TLN: ${draft.parts.tln.length}`;
           } else {
             next.textContent = '🚀 Xuất bản đề thi';
@@ -2913,12 +2949,13 @@
           }
         }
 
+        // BƯỚC 1: Thông tin cơ bản
         function renderStep1() {
           const esc = App.UI.escapeHtml;
           const db = App.Storage.getDb();
           content().innerHTML = `
-            <div class="wizard-card glass">
-              <h3 style="margin:0 0 12px">1. Thông tin đề thi</h3>
+            <div class="wizard-card glass" style="max-width:780px;margin:0 auto;width:100%">
+              <h3 style="margin:0 0 14px">Bước 1 · Thông tin cơ bản của đề thi</h3>
               <div class="wizard-grid-3">
                 <div class="field-group">
                   <label class="field-label">Khối lớp</label>
@@ -2947,28 +2984,12 @@
                 <input class="field-input" id="w-title" type="text" placeholder="Ví dụ: Đề thi thử THPT Quốc gia môn Toán lần 1..." value="${esc(draft.title)}" />
               </div>
             </div>
-
-            <div class="wizard-card glass">
-              <h3 style="margin:0 0 10px">2. Nạp file đề (.docx / .pdf / .json) hoặc dán văn bản</h3>
-              <div class="dropzone" id="w-dropzone">
-                <input type="file" id="w-file" accept=".docx,.pdf,.json,.txt" hidden />
-                <div class="dropzone-icon">📄</div>
-                <div class="dropzone-title">Kéo thả file vào đây hoặc bấm để chọn file</div>
-                <div class="dropzone-sub">Hỗ trợ .docx (Mammoth lazy-load), .pdf (PDF.js lazy-load), .json và .txt — xử lý 100% trên trình duyệt</div>
-              </div>
-
-              <div class="field-group" style="margin-top:14px;margin-bottom:0">
-                <label class="field-label">Hoặc dán trực tiếp văn bản thô (hỗ trợ PHẦN I / PHẦN II / PHẦN III, dấu * trước đáp án đúng hoặc Bảng đáp án cuối đề)</label>
-                <textarea class="field-textarea" id="w-raw" placeholder="PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn&#10;Câu 1. Đạo hàm của x² là:&#10;*A. 2x    B. x    C. x²    D. 2&#10;&#10;PHẦN II. Câu trắc nghiệm đúng sai&#10;Câu 1. Cho hàm số y = x²:&#10;*a) y' = 2x&#10;b) y' = 2&#10;&#10;PHẦN III. Câu trắc nghiệm trả lời ngắn&#10;Câu 1. Tính 2 + 3 = ?&#10;Đáp án: 5">${esc(draft.rawText)}</textarea>
-              </div>
-            </div>
           `;
 
           document.getElementById('w-grade').addEventListener('change', (e) => { draft.grade = e.target.value; });
           document.getElementById('w-subject').addEventListener('change', (e) => { draft.subject = e.target.value; });
           document.getElementById('w-type').addEventListener('change', (e) => { draft.examType = e.target.value; });
-          document.getElementById('w-title').addEventListener('input', (e) => { draft.title = e.target.value; });
-          document.getElementById('w-raw').addEventListener('input', (e) => { draft.rawText = e.target.value; });
+          document.getElementById('w-title').addEventListener('input', (e) => { draft.title = e.target.value; updateHeaderAndFooter(); });
 
           document.getElementById('w-add-sub').addEventListener('click', async () => {
             App.Sound.click();
@@ -2984,6 +3005,29 @@
             renderStep1();
             App.UI.toast(`Đã thêm môn "${name}"`, 'success');
           });
+        }
+
+        // BƯỚC 2: Nạp đề thi (.docx / .pdf / .json / dán text)
+        function renderStep2() {
+          const esc = App.UI.escapeHtml;
+          content().innerHTML = `
+            <div class="wizard-card glass">
+              <h3 style="margin:0 0 10px">Bước 2 · Nạp file đề (.docx / .pdf / .json) hoặc dán văn bản</h3>
+              <div class="dropzone" id="w-dropzone">
+                <input type="file" id="w-file" accept=".docx,.pdf,.json,.txt" hidden />
+                <div class="dropzone-icon">📄</div>
+                <div class="dropzone-title">Kéo thả file vào đây hoặc bấm để chọn file</div>
+                <div class="dropzone-sub">Hỗ trợ .docx (giữ Auto-Numbering, bảng &amp; màu đáp án), .pdf, .json và .txt — xử lý 100% trên trình duyệt</div>
+              </div>
+
+              <div class="field-group" style="margin-top:14px;margin-bottom:0">
+                <label class="field-label">Hoặc dán trực tiếp văn bản thô (hỗ trợ PHẦN I / II / III, tag Câu 1(NB): / [TH] / (Vận dụng), dấu * trước đáp án hoặc Bảng đáp án cuối đề)</label>
+                <textarea class="field-textarea" id="w-raw" style="min-height:240px" placeholder="PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn&#10;Câu 1 (NB). Đạo hàm của x² là:&#10;*A. 2x    B. x    C. x²    D. 2&#10;&#10;PHẦN II. Câu trắc nghiệm đúng sai&#10;Câu 1 [TH]. Cho hàm số y = x²:&#10;*a) y' = 2x&#10;b) y' = 2&#10;&#10;PHẦN III. Câu trắc nghiệm trả lời ngắn&#10;Câu 1 (VD). Tính 2 + 3 = ?&#10;Đáp án: 5">${esc(draft.rawText)}</textarea>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('w-raw').addEventListener('input', (e) => { draft.rawText = e.target.value; updateHeaderAndFooter(); });
 
           const dz = document.getElementById('w-dropzone');
           const fileInp = document.getElementById('w-file');
@@ -3017,16 +3061,17 @@
               draft.allowStudentShuffle = parsed.allowStudentShuffle;
               draft.parts = parsed.parts;
               App.UI.toast(`Đã nạp file JSON (${parsed.parts.tn.length} TN · ${parsed.parts.ds.length} Đ/S · ${parsed.parts.tln.length} TLN)!`, 'success');
-              draft.step = 2;
+              draft.step = 3;
               render();
               return;
             }
             if (name.endsWith('.docx')) {
-              App.UI.toast('Đang tải bộ đọc Word (.docx)...', 'info', 2200);
+              App.UI.toast('Đang giải nén & đọc XML file Word (.docx)...', 'info', 2400);
               const text = await App.Parser.readDocx(file);
               draft.rawText = text;
               if (!draft.title) draft.title = file.name.replace(/\.docx$/i, '');
-              renderStep1();
+              renderStep2();
+              updateHeaderAndFooter();
               App.UI.toast('Đã trích xuất văn bản từ .docx! Bấm "Tiếp tục" để bốc tách.', 'success');
               return;
             }
@@ -3035,14 +3080,16 @@
               const text = await App.Parser.readPdf(file);
               draft.rawText = text;
               if (!draft.title) draft.title = file.name.replace(/\.pdf$/i, '');
-              renderStep1();
+              renderStep2();
+              updateHeaderAndFooter();
               App.UI.toast('Đã trích xuất văn bản từ PDF! Bấm "Tiếp tục" để bốc tách.', 'success');
               return;
             }
             const txt = await file.text();
             draft.rawText = txt;
             if (!draft.title) draft.title = file.name.replace(/\.[^.]+$/, '');
-            renderStep1();
+            renderStep2();
+            updateHeaderAndFooter();
             App.UI.toast('Đã nạp văn bản!', 'success');
           } catch (err) {
             App.UI.modal({
@@ -3053,10 +3100,78 @@
           }
         }
 
-        function renderStep2() {
+        function openQuickAnswerModal() {
+          const p = draft.parts;
+          const active = draft.activePart;
+          const placeholder = active === 'tn'
+            ? 'Ví dụ: 1A 2B 3C 4D hoặc chuỗi liên tiếp: ABCDAB...'
+            : active === 'ds'
+              ? 'Ví dụ: 1: Đ-S-Đ-S  2: S-Đ-Đ-S'
+              : 'Ví dụ: 1: 5  2: 3.14';
+          App.UI.modal({
+            title: `⚡ Nhập đáp án siêu tốc (${active === 'tn' ? 'Phần I: TN' : active === 'ds' ? 'Phần II: Đ/S' : 'Phần III: TLN'})`,
+            html: `
+              <p style="margin:0 0 10px;font-size:0.86rem">Dán chuỗi đáp án để hệ thống tự điền hàng loạt vào các câu đang có:</p>
+              <textarea class="field-textarea" id="qa-bulk-input" style="min-height:120px" placeholder="${placeholder}"></textarea>
+            `,
+            actions: [
+              { label: 'Hủy', className: 'btn-secondary' },
+              {
+                label: 'Áp dụng ngay',
+                className: 'btn-primary',
+                onClick: (close) => {
+                  const raw = (document.getElementById('qa-bulk-input')?.value || '').trim();
+                  if (!raw) { close(); return; }
+                  let applied = 0;
+                  if (active === 'tn') {
+                    const numbered = [...raw.matchAll(/(\d{1,3})\s*[.\-:)]?\s*([A-Da-d])/g)];
+                    if (numbered.length >= 2) {
+                      numbered.forEach((m) => {
+                        const qi = parseInt(m[1], 10) - 1;
+                        const oi = ['A', 'B', 'C', 'D'].indexOf(m[2].toUpperCase());
+                        if (p.tn[qi] && oi >= 0) { p.tn[qi].answer = oi; applied++; }
+                      });
+                    } else {
+                      const letters = raw.toUpperCase().replace(/[^A-D]/g, '').split('');
+                      letters.forEach((ch, idx) => {
+                        if (p.tn[idx]) { p.tn[idx].answer = ['A', 'B', 'C', 'D'].indexOf(ch); applied++; }
+                      });
+                    }
+                  } else if (active === 'ds') {
+                    const rows = [...raw.matchAll(/(\d{1,3})\s*[.\-:]\s*([ĐDSđds])[\s\-,;]+([ĐDSđds])[\s\-,;]+([ĐDSđds])[\s\-,;]+([ĐDSđds])/g)];
+                    rows.forEach((m) => {
+                      const qi = parseInt(m[1], 10) - 1;
+                      if (p.ds[qi]) {
+                        [m[2], m[3], m[4], m[5]].forEach((tok, si) => {
+                          p.ds[qi].statements[si].answer = ['đ', 'd'].includes(tok.toLowerCase());
+                        });
+                        applied++;
+                      }
+                    });
+                  } else {
+                    const lines = raw.split(/\n|\s{2,}/).map((x) => x.trim()).filter(Boolean);
+                    lines.forEach((line, idx) => {
+                      const m = line.match(/^(\d{1,3})\s*[.\-:]\s*(.+)$/);
+                      if (m && p.tln[parseInt(m[1], 10) - 1]) { p.tln[parseInt(m[1], 10) - 1].answer = m[2].trim(); applied++; }
+                      else if (p.tln[idx]) { p.tln[idx].answer = line; applied++; }
+                    });
+                  }
+                  close();
+                  renderStep3();
+                  App.UI.toast(applied ? `Đã điền nhanh ${applied} đáp án!` : 'Chưa nhận diện được định dạng đáp án.', applied ? 'success' : 'warning');
+                }
+              }
+            ]
+          });
+        }
+
+        // BƯỚC 3: Soát câu hỏi & Nhập nhanh đáp án
+        function renderStep3() {
           const esc = App.UI.escapeHtml;
           const p = draft.parts;
           const active = draft.activePart;
+          const warnCount = auditWarnings();
+          const rawPreview = App.Parser.getLastRawText();
 
           let matrixHtml = '';
           if (active === 'tn' && p.tn.length) {
@@ -3085,10 +3200,7 @@
                     ${q.warning ? `<span class="warn-badge">⚠ ${esc(q.warning)}</span>` : ''}
                   </div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
-                    <label class="btn btn-secondary btn-sm" style="cursor:pointer">
-                      🖼 Ảnh
-                      <input type="file" accept="image/*" hidden data-img-part="tn" data-img-idx="${i}" />
-                    </label>
+                    <label class="btn btn-secondary btn-sm" style="cursor:pointer">🖼 Ảnh<input type="file" accept="image/*" hidden data-img-part="tn" data-img-idx="${i}" /></label>
                     ${q.image ? `<button class="btn btn-ghost btn-sm" data-del-img="tn:${i}">Gỡ ảnh</button>` : ''}
                     <button class="btn btn-danger btn-sm" data-del-q="tn:${i}">Xóa</button>
                   </div>
@@ -3115,12 +3227,9 @@
                     ${q.warning ? `<span class="warn-badge">⚠ ${esc(q.warning)}</span>` : ''}
                   </div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
-                    <button class="btn btn-secondary btn-sm" data-ds-split="${i}" title="Tách 4 dòng cuối của đề thành ý a-d">⤓ Tách 4 dòng cuối</button>
-                    <button class="btn btn-secondary btn-sm" data-ds-merge="${i}" title="Gộp 4 ý a-d trở lại vào đề">⤒ Gộp lại</button>
-                    <label class="btn btn-secondary btn-sm" style="cursor:pointer">
-                      🖼 Ảnh
-                      <input type="file" accept="image/*" hidden data-img-part="ds" data-img-idx="${i}" />
-                    </label>
+                    <button class="btn btn-secondary btn-sm" data-ds-split="${i}">⤓ Tách 4 dòng cuối</button>
+                    <button class="btn btn-secondary btn-sm" data-ds-merge="${i}">⤒ Gộp lại</button>
+                    <label class="btn btn-secondary btn-sm" style="cursor:pointer">🖼 Ảnh<input type="file" accept="image/*" hidden data-img-part="ds" data-img-idx="${i}" /></label>
                     ${q.image ? `<button class="btn btn-ghost btn-sm" data-del-img="ds:${i}">Gỡ ảnh</button>` : ''}
                     <button class="btn btn-danger btn-sm" data-del-q="ds:${i}">Xóa</button>
                   </div>
@@ -3139,12 +3248,12 @@
             listHtml = p.tln.map((q, i) => `
               <div class="q-editor-card">
                 <div class="q-editor-head">
-                  <strong>Câu ${i + 1} (Phần III — Trả lời ngắn)</strong>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                    <strong>Câu ${i + 1} (Phần III — Trả lời ngắn)</strong>
+                    ${q.warning ? `<span class="warn-badge">⚠ ${esc(q.warning)}</span>` : ''}
+                  </div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
-                    <label class="btn btn-secondary btn-sm" style="cursor:pointer">
-                      🖼 Ảnh
-                      <input type="file" accept="image/*" hidden data-img-part="tln" data-img-idx="${i}" />
-                    </label>
+                    <label class="btn btn-secondary btn-sm" style="cursor:pointer">🖼 Ảnh<input type="file" accept="image/*" hidden data-img-part="tln" data-img-idx="${i}" /></label>
                     ${q.image ? `<button class="btn btn-ghost btn-sm" data-del-img="tln:${i}">Gỡ ảnh</button>` : ''}
                     <button class="btn btn-danger btn-sm" data-del-q="tln:${i}">Xóa</button>
                   </div>
@@ -3159,8 +3268,6 @@
             `).join('');
           }
 
-          const warnCount = [...p.tn, ...p.ds, ...p.tln].filter((x) => x.warning).length;
-          const rawPreview = App.Parser.getLastRawText();
           content().innerHTML = `
             <div class="parse-log-bar">
               <div>
@@ -3170,7 +3277,10 @@
                 <strong>${p.tln.length}</strong> câu Phần III
                 ${warnCount ? `· <span class="warn-badge">⚠ ${warnCount} câu cần soát</span>` : '· <span style="color:var(--success);font-weight:700">✓ Sạch đẹp</span>'}
               </div>
-              ${rawPreview ? `<button class="btn btn-secondary btn-sm" id="w-toggle-raw">Xem văn bản thô từ file</button>` : ''}
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-primary btn-sm" id="w-quick-ans">⚡ Nhập đáp án siêu tốc</button>
+                ${rawPreview ? `<button class="btn btn-secondary btn-sm" id="w-toggle-raw">Xem văn bản thô từ file</button>` : ''}
+              </div>
               ${rawPreview ? `<pre class="parse-raw-box" id="w-raw-box" style="display:none">${esc(rawPreview)}</pre>` : ''}
             </div>
             <div class="wizard-card glass">
@@ -3187,7 +3297,7 @@
             <div style="display:flex;flex-direction:column;gap:12px">${listHtml || `<div class="empty-state glass"><p>Chưa có câu hỏi trong phần này. Bấm <strong>+ Thêm câu thủ công</strong> để bổ sung.</p></div>`}</div>
           `;
 
-          // Bindings
+          document.getElementById('w-quick-ans').addEventListener('click', () => { App.Sound.click(); openQuickAnswerModal(); });
           const rawBtn = document.getElementById('w-toggle-raw');
           if (rawBtn) {
             rawBtn.addEventListener('click', () => {
@@ -3203,19 +3313,11 @@
               App.Sound.click();
               const q = p.ds[Number(btn.dataset.dsSplit)];
               const res = App.Parser.splitLastFourLines(q.text);
-              if (!res) {
-                App.UI.toast('Cần ít nhất 4 dòng văn bản thường ở cuối đề (ngoài bảng) để tách.', 'warning');
-                return;
-              }
+              if (!res) { App.UI.toast('Cần ít nhất 4 dòng văn bản thường ở cuối đề (ngoài bảng) để tách.', 'warning'); return; }
               q.text = res.stem;
-              q.statements = ['a', 'b', 'c', 'd'].map((lb, si) => ({
-                label: lb,
-                text: res.lines[si],
-                answer: q.statements[si]?.answer || false
-              }));
-              q.autoSplit = true;
-              q.warning = '';
-              renderStep2();
+              q.statements = ['a', 'b', 'c', 'd'].map((lb, si) => ({ label: lb, text: res.lines[si], answer: q.statements[si]?.answer || false }));
+              q.autoSplit = true; q.warning = '';
+              renderStep3();
               App.UI.toast('Đã tách 4 dòng cuối thành a–d!', 'success');
             });
           });
@@ -3227,74 +3329,43 @@
               if (!extra.length) return;
               q.text = (q.text ? q.text + '\n' : '') + extra.join('\n');
               q.statements = ['a', 'b', 'c', 'd'].map((lb, si) => ({ label: lb, text: '', answer: q.statements[si]?.answer || false }));
-              q.autoSplit = false;
-              q.warning = 'Đã gộp lại — bấm "Tách 4 dòng cuối" hoặc nhập tay';
-              renderStep2();
+              q.autoSplit = false; q.warning = 'Đã gộp lại — bấm "Tách 4 dòng cuối" hoặc nhập tay';
+              renderStep3();
             });
           });
           content().querySelectorAll('[data-part]').forEach((btn) => {
-            btn.addEventListener('click', () => { App.Sound.click(); draft.activePart = btn.dataset.part; renderStep2(); updateHeaderAndFooter(); });
+            btn.addEventListener('click', () => { App.Sound.click(); draft.activePart = btn.dataset.part; renderStep3(); updateHeaderAndFooter(); });
           });
           document.getElementById('w-add-q').addEventListener('click', () => {
             App.Sound.click();
             if (active === 'tn') p.tn.push({ id: App.UI.uid('tn'), text: '', image: '', options: ['', '', '', ''], answer: 0 });
             else if (active === 'ds') p.ds.push({ id: App.UI.uid('ds'), text: '', image: '', statements: ['a', 'b', 'c', 'd'].map((lb) => ({ label: lb, text: '', answer: true })) });
             else p.tln.push({ id: App.UI.uid('tln'), text: '', image: '', answer: '' });
-            renderStep2(); updateHeaderAndFooter();
+            renderStep3(); updateHeaderAndFooter();
           });
           content().querySelectorAll('[data-m-tn]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              App.Sound.click();
-              p.tn[Number(btn.dataset.mTn)].answer = Number(btn.dataset.opt);
-              renderStep2();
-            });
+            btn.addEventListener('click', () => { App.Sound.click(); p.tn[Number(btn.dataset.mTn)].answer = Number(btn.dataset.opt); renderStep3(); });
           });
           content().querySelectorAll('[data-m-ds]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              App.Sound.click();
-              const st = p.ds[Number(btn.dataset.mDs)].statements[Number(btn.dataset.si)];
-              st.answer = !st.answer;
-              renderStep2();
-            });
+            btn.addEventListener('click', () => { App.Sound.click(); const st = p.ds[Number(btn.dataset.mDs)].statements[Number(btn.dataset.si)]; st.answer = !st.answer; renderStep3(); });
           });
           content().querySelectorAll('[data-q-text]').forEach((el) => {
-            el.addEventListener('input', () => {
-              const [pt, idx] = el.dataset.qText.split(':');
-              p[pt][Number(idx)].text = el.value;
-            });
+            el.addEventListener('input', () => { const [pt, idx] = el.dataset.qText.split(':'); p[pt][Number(idx)].text = el.value; });
           });
           content().querySelectorAll('[data-tn-opt]').forEach((el) => {
-            el.addEventListener('input', () => {
-              const [qi, oi] = el.dataset.tnOpt.split(':');
-              p.tn[Number(qi)].options[Number(oi)] = el.value;
-            });
+            el.addEventListener('input', () => { const [qi, oi] = el.dataset.tnOpt.split(':'); p.tn[Number(qi)].options[Number(oi)] = el.value; });
           });
           content().querySelectorAll('[data-ds-text]').forEach((el) => {
-            el.addEventListener('input', () => {
-              const [qi, si] = el.dataset.dsText.split(':');
-              p.ds[Number(qi)].statements[Number(si)].text = el.value;
-            });
+            el.addEventListener('input', () => { const [qi, si] = el.dataset.dsText.split(':'); p.ds[Number(qi)].statements[Number(si)].text = el.value; });
           });
           content().querySelectorAll('[data-tln-ans]').forEach((el) => {
-            el.addEventListener('input', () => {
-              p.tln[Number(el.dataset.tlnAns)].answer = el.value;
-            });
+            el.addEventListener('input', () => { p.tln[Number(el.dataset.tlnAns)].answer = el.value; });
           });
           content().querySelectorAll('[data-del-q]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              App.Sound.click();
-              const [pt, idx] = btn.dataset.delQ.split(':');
-              p[pt].splice(Number(idx), 1);
-              renderStep2(); updateHeaderAndFooter();
-            });
+            btn.addEventListener('click', () => { App.Sound.click(); const [pt, idx] = btn.dataset.delQ.split(':'); p[pt].splice(Number(idx), 1); renderStep3(); updateHeaderAndFooter(); });
           });
           content().querySelectorAll('[data-del-img]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              App.Sound.click();
-              const [pt, idx] = btn.dataset.delImg.split(':');
-              p[pt][Number(idx)].image = '';
-              renderStep2();
-            });
+            btn.addEventListener('click', () => { App.Sound.click(); const [pt, idx] = btn.dataset.delImg.split(':'); p[pt][Number(idx)].image = ''; renderStep3(); });
           });
           content().querySelectorAll('[data-img-part]').forEach((inp) => {
             inp.addEventListener('change', async () => {
@@ -3302,23 +3373,21 @@
               try {
                 const compressed = await App.Parser.compressImage(inp.files[0], 1280, 0.82);
                 p[inp.dataset.imgPart][Number(inp.dataset.imgIdx)].image = compressed;
-                renderStep2();
+                renderStep3();
                 App.UI.toast('Đã nén và đính kèm ảnh!', 'success');
-              } catch (err) {
-                App.UI.toast(err.message, 'error');
-              }
+              } catch (err) { App.UI.toast(err.message, 'error'); }
             });
           });
         }
 
-        function renderStep3() {
+        // BƯỚC 4: Cấu hình thi & Xuất bản
+        function renderStep4() {
           const esc = App.UI.escapeHtml;
           const timePresets = [0, 15, 30, 45, 50, 90];
           const attemptPresets = [0, 1, 2, 3];
           content().innerHTML = `
-            <div class="wizard-card glass">
-              <h3 style="margin:0 0 14px">Cấu hình phòng thi &amp; Xuất bản</h3>
-
+            <div class="wizard-card glass" style="max-width:780px;margin:0 auto;width:100%">
+              <h3 style="margin:0 0 14px">Bước 4 · Cấu hình phòng thi &amp; Xuất bản</h3>
               <div class="field-group">
                 <label class="field-label">Thời gian làm bài</label>
                 <div class="chip-group">
@@ -3362,41 +3431,29 @@
           `;
 
           content().querySelectorAll('[data-time]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              App.Sound.click();
-              draft.timeLimitMin = Number(btn.dataset.time);
-              renderStep3(); updateHeaderAndFooter();
-            });
+            btn.addEventListener('click', () => { App.Sound.click(); draft.timeLimitMin = Number(btn.dataset.time); renderStep4(); updateHeaderAndFooter(); });
           });
           document.getElementById('w-time-custom').addEventListener('input', (e) => {
             const v = Math.max(0, Math.min(180, parseInt(e.target.value || '0', 10)));
-            draft.timeLimitMin = Number.isFinite(v) ? v : 0;
-            updateHeaderAndFooter();
+            draft.timeLimitMin = Number.isFinite(v) ? v : 0; updateHeaderAndFooter();
           });
           content().querySelectorAll('[data-att]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              App.Sound.click();
-              draft.maxAttempts = Number(btn.dataset.att);
-              renderStep3(); updateHeaderAndFooter();
-            });
+            btn.addEventListener('click', () => { App.Sound.click(); draft.maxAttempts = Number(btn.dataset.att); renderStep4(); updateHeaderAndFooter(); });
           });
           document.getElementById('w-att-custom').addEventListener('input', (e) => {
             const v = Math.max(0, Math.min(99, parseInt(e.target.value || '0', 10)));
             draft.maxAttempts = Number.isFinite(v) ? v : 0;
           });
-          document.getElementById('w-shuffle').addEventListener('change', (e) => {
-            draft.allowStudentShuffle = e.target.checked;
-          });
-          document.getElementById('w-pass').addEventListener('input', (e) => {
-            draft.password = e.target.value;
-          });
+          document.getElementById('w-shuffle').addEventListener('change', (e) => { draft.allowStudentShuffle = e.target.checked; });
+          document.getElementById('w-pass').addEventListener('input', (e) => { draft.password = e.target.value; });
         }
 
         function render() {
           updateHeaderAndFooter();
           if (draft.step === 1) renderStep1();
           else if (draft.step === 2) renderStep2();
-          else renderStep3();
+          else if (draft.step === 3) renderStep3();
+          else renderStep4();
         }
 
         async function publish() {
@@ -3429,9 +3486,7 @@
           App.UI.confetti(80);
 
           const shareInfo = await App.Router.buildShareLink(exam);
-          const displayUrl = shareInfo.mode === 'too-large'
-            ? `${App.Config.siteUrl}?de=${encodeURIComponent(exam.id)}`
-            : shareInfo.url;
+          const displayUrl = shareInfo.mode === 'too-large' ? `${App.Config.siteUrl}?de=${encodeURIComponent(exam.id)}` : shareInfo.url;
 
           App.UI.modal({
             title: '🎉 Xuất bản đề thi thành công!',
@@ -3441,8 +3496,7 @@
                 <label class="field-label">Link làm bài riêng</label>
                 <input class="field-input" value="${App.UI.escapeHtml(displayUrl)}" readonly onclick="this.select()" />
               </div>
-              ${shareInfo.mode === 'payload' ? `<p style="margin:8px 0 0;font-size:0.78rem;color:var(--success)">Đã nhúng dữ liệu nén (#payload) — gửi link cho bạn bè/học sinh ở máy khác mở làm được ngay.</p>` : ''}
-              ${shareInfo.mode === 'too-large' ? `<p style="margin:8px 0 0;font-size:0.78rem;color:var(--warning)">Đề hơi nặng để nhúng URL, hãy bấm Xuất file .json để chia sẻ.</p>` : ''}
+              ${shareInfo.mode === 'payload' ? `<p style="margin:8px 0 0;font-size:0.78rem;color:var(--success)">Đã nhúng dữ liệu nén (#payload) — gửi link cho học sinh ở máy khác mở làm được ngay.</p>` : ''}
             `,
             actions: [
               { label: '🔗 Sao chép link', className: 'btn-secondary', onClick: () => App.Router.copyShareLink(exam.id) },
@@ -3473,7 +3527,7 @@
             chip.addEventListener('click', () => {
               const target = Number(chip.dataset.step);
               if (target === draft.step) return;
-              if (draft.step === 1 && target > 1 && draft.rawText.trim()) {
+              if (draft.step === 2 && target > 2 && draft.rawText.trim()) {
                 draft.parts = App.Parser.parseText(draft.rawText);
               }
               App.Sound.click();
@@ -3487,20 +3541,20 @@
           document.getElementById('wiz-next').addEventListener('click', () => {
             App.Sound.click();
             if (draft.step === 1) {
+              draft.step = 2;
+              render();
+            } else if (draft.step === 2) {
               if (draft.rawText.trim()) {
                 draft.parts = App.Parser.parseText(draft.rawText);
                 const c = draft.parts;
                 App.UI.toast(`Đã bốc tách: ${c.tn.length} TN · ${c.ds.length} Đ/S · ${c.tln.length} TLN`, 'success');
               }
-              draft.step = 2;
-              render();
-            } else if (draft.step === 2) {
-              const total = draft.parts.tn.length + draft.parts.ds.length + draft.parts.tln.length;
-              if (!total) {
-                App.UI.toast('Hãy thêm ít nhất 1 câu hỏi trước khi xuất bản!', 'warning');
-                return;
-              }
               draft.step = 3;
+              render();
+            } else if (draft.step === 3) {
+              const total = draft.parts.tn.length + draft.parts.ds.length + draft.parts.tln.length;
+              if (!total) { App.UI.toast('Hãy thêm ít nhất 1 câu hỏi trước khi xuất bản!', 'warning'); return; }
+              draft.step = 4;
               render();
             } else {
               publish();
