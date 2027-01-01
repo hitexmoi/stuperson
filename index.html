@@ -3481,6 +3481,27 @@
           delete clean._audit;
           delete clean.audit;
           delete clean.shortEditKey;
+          // Đảm bảo tương thích kiểm tra server: giữ nguyên cấu trúc parts/sections gốc
+          // và bổ sung mảng clean.questions nếu chưa có để không bị INVALID_EXAM.
+          const hasQuestionsArr = Array.isArray(clean.questions) && clean.questions.length > 0;
+          const hasSectionsWithQ = Array.isArray(clean.sections) && clean.sections.some((sec) => Array.isArray(sec?.questions) && sec.questions.length > 0);
+          if (!hasQuestionsArr && !hasSectionsWithQ) {
+            const flat = [];
+            if (clean.parts && typeof clean.parts === 'object') {
+              (clean.parts.tn || []).forEach((q) => { if (q && (q.text || (q.options && q.options.length))) flat.push({ ...q, type: 'tn' }); });
+              (clean.parts.ds || []).forEach((q) => { if (q && (q.text || (q.statements && q.statements.length))) flat.push({ ...q, type: 'ds' }); });
+              (clean.parts.tln || []).forEach((q) => { if (q && (q.text || q.answer !== undefined)) flat.push({ ...q, type: 'tln' }); });
+            }
+            if (!flat.length && Array.isArray(clean.items)) {
+              clean.items.forEach((q) => { if (q) flat.push(q); });
+            }
+            if (!flat.length && Array.isArray(clean.sections)) {
+              clean.sections.forEach((sec) => {
+                if (Array.isArray(sec?.items)) sec.items.forEach((q) => { if (q) flat.push(q); });
+              });
+            }
+            clean.questions = flat;
+          }
           return clean;
         }
 
@@ -3492,6 +3513,14 @@
           const existingId = stored.shortId || '';
           const existingEditKey = stored.shortEditKey || '';
           const cleanExam = buildCleanExamForApi(stored);
+
+          const totalQ = (Array.isArray(cleanExam.questions) ? cleanExam.questions.length : 0)
+            + (Array.isArray(cleanExam.sections)
+              ? cleanExam.sections.reduce((sum, sec) => sum + (Array.isArray(sec?.questions) ? sec.questions.length : 0), 0)
+              : 0);
+          if (totalQ === 0) {
+            return { ok: false, error: 'EMPTY_EXAM: Đề thi chưa có câu hỏi nào nên không thể tạo link ngắn.' };
+          }
 
           try {
             const res = await fetch(apiUrl, {
@@ -3644,8 +3673,9 @@
               <div id="${uid}-status" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px">⏳ Đang tạo / cập nhật link ngắn...</div>
               <div class="field-group" style="margin-bottom:8px">
                 <label class="field-label">Link ngắn cho học sinh</label>
-                <div style="display:flex;gap:8px;align-items:center">
-                  <input class="field-input" id="${uid}-short" value="${exam.shortId ? esc(getShortUrl(exam.shortId)) : ''}" placeholder="Đang tạo link ngắn..." readonly onclick="this.select()" style="flex:1" />
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                  <input class="field-input" id="${uid}-short" value="${exam.shortId ? esc(getShortUrl(exam.shortId)) : ''}" placeholder="Đang tạo link ngắn..." readonly onclick="this.select()" style="flex:1;min-width:180px" />
+                  <button type="button" class="btn btn-secondary btn-sm" id="${uid}-retry" style="display:none">↻ Thử lại</button>
                   <button type="button" class="btn btn-primary btn-sm" id="${uid}-copy" ${exam.shortId ? '' : 'disabled'}>📋 Copy link ngắn</button>
                 </div>
               </div>
@@ -3708,19 +3738,35 @@
             return;
           }
 
-          const res = await publishShortLink(exam);
-          if (!document.getElementById(`${uid}-short`)) return; // modal closed
-          if (res.ok && res.url) {
-            shortInp.value = res.url;
-            copyBtn.disabled = false;
-            if (statusEl) statusEl.innerHTML = `<span style="color:var(--success);font-weight:600">✓ Đã lưu & tạo link ngắn thành công!</span>`;
-          } else {
-            if (statusEl) statusEl.innerHTML = `<span style="color:#d97706;font-weight:600">⚠ Chưa kết nối được API link ngắn (${esc(res.error || 'mất mạng')}). Đã mở sẵn mục dự phòng bên dưới.</span>`;
-            if (fbDetails) {
-              fbDetails.open = true;
-              loadFallback();
+          const retryBtn = document.getElementById(`${uid}-retry`);
+          const runSync = async () => {
+            if (!document.getElementById(`${uid}-short`)) return;
+            shortInp.placeholder = 'Đang tạo link ngắn...';
+            if (retryBtn) retryBtn.style.display = 'none';
+            if (statusEl) statusEl.innerHTML = '⏳ Đang tạo / cập nhật link ngắn...';
+            const res = await publishShortLink(exam);
+            if (!document.getElementById(`${uid}-short`)) return; // modal closed
+            if (res.ok && res.url) {
+              shortInp.value = res.url;
+              shortInp.placeholder = '';
+              copyBtn.disabled = false;
+              if (retryBtn) retryBtn.style.display = 'none';
+              if (fbDetails) fbDetails.open = false;
+              if (statusEl) statusEl.innerHTML = `<span style="color:var(--success);font-weight:600">✓ Đã lưu & tạo link ngắn thành công!</span>`;
+            } else {
+              shortInp.value = '';
+              shortInp.placeholder = 'Không tạo được link ngắn';
+              copyBtn.disabled = true;
+              if (retryBtn) retryBtn.style.display = '';
+              if (statusEl) statusEl.innerHTML = `<span style="color:#d97706;font-weight:600">⚠ Không tạo được link ngắn (${esc(res.error || 'mất mạng')}). Đã mở sẵn mục dự phòng bên dưới.</span>`;
+              if (fbDetails) {
+                fbDetails.open = true;
+                loadFallback();
+              }
             }
-          }
+          };
+          if (retryBtn) retryBtn.addEventListener('click', runSync);
+          await runSync();
         }
 
         async function copyShareLink(id) {
