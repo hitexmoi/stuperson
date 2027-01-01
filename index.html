@@ -746,6 +746,47 @@
       .a4-sheet { padding: 18px 14px; min-height: auto; }
     }
 
+    @media screen {
+      .print-canvas {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        align-items: center;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+      .print-canvas .a4-sheet,
+      .print-page,
+      .paper,
+      .bubble-sheet {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 297mm;
+        width: 210mm;
+        max-width: 100%;
+        position: relative;
+        box-sizing: border-box;
+        background: #fff;
+        color: #111;
+        display: flow-root;
+        overflow: visible;
+        flex-shrink: 0;
+      }
+      .print-canvas .omr-section-box,
+      .print-canvas .omr-top,
+      .print-canvas .ans-table {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .print-canvas .omr-section-box {
+        overflow-x: auto;
+      }
+      .print-canvas .a4-sheet table {
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+    }
+
     @page {
       size: A4;
       margin: 14mm 15mm;
@@ -1452,6 +1493,7 @@
         siteUrl: APP_SITE_URL,
         privacyUrl: './privacy.html',
         scopes: 'email profile https://www.googleapis.com/auth/drive.appdata',
+        EXAM_SHORTLINK_API: 'https://script.google.com/macros/s/AKfycbxtwmfz_YtEUavId6n9YSvosC3kifFmx3uqOvbRzTEbHgDcpmNHrch3URTqCr13eewshw/exec',
         driveFileName: 'stuperson_thpt_azota_db_v1.json',
         dbVersion: 2,
         cdn: {
@@ -3142,47 +3184,243 @@
          9. App.Router (Link riêng ?de=<id>, ?in=<id>, #payload=...)
          ========================================================= */
       App.Router = (() => {
+        let catalogCache = null;
+
+        function slugify(str) {
+          return String(str || 'de-thi')
+            .normalize('NFD')
+            .replace(/[̀-ͯ]/g, '')
+            .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 60) || 'de-thi';
+        }
+
         function bytesToBase64Url(bytes) {
-          let bin = '';
-          bytes.forEach((b) => { bin += String.fromCharCode(b); });
-          return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+          const CHUNK = 0x8000;
+          const parts = [];
+          for (let i = 0; i < bytes.length; i += CHUNK) {
+            parts.push(String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK)));
+          }
+          return btoa(parts.join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         }
 
         function base64UrlToBytes(str) {
-          const pad = '='.repeat((4 - (str.length % 4)) % 4);
-          const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/') + pad);
+          const clean = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+          const pad = '='.repeat((4 - (clean.length % 4)) % 4);
+          const bin = atob(clean + pad);
           const out = new Uint8Array(bin.length);
           for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
           return out;
         }
 
-        async function encodePayload(exam) {
-          const json = JSON.stringify(exam);
-          const raw = new TextEncoder().encode(json);
-          if (typeof CompressionStream === 'function') {
-            const cs = new CompressionStream('deflate-raw');
-            const writer = cs.writable.getWriter();
-            writer.write(raw);
-            writer.close();
-            const buf = await new Response(cs.readable).arrayBuffer();
-            return 'd.' + bytesToBase64Url(new Uint8Array(buf));
+        function cleanPayloadText(str) {
+          let t = String(str ?? '');
+          if (App.UI && typeof App.UI.mergeInlineTags === 'function') {
+            t = App.UI.mergeInlineTags(t);
           }
-          return 'u.' + bytesToBase64Url(raw);
+          // Collapse repeated spaces outside HTML tags without touching table structure
+          t = t.replace(/[ \t]{2,}/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+          return t;
         }
 
-        async function decodePayload(token) {
-          if (!token) return null;
-          try {
-            if (token.startsWith('d.') && typeof DecompressionStream === 'function') {
-              const bytes = base64UrlToBytes(token.slice(2));
-              const ds = new DecompressionStream('deflate-raw');
-              const writer = ds.writable.getWriter();
-              writer.write(bytes);
+        function packExamV2(exam) {
+          const norm = App.Parser.normalizeExam(JSON.parse(JSON.stringify(exam)));
+          const exSettings = norm.settings || {};
+          const sc = {};
+          const timeLimit = Number(norm.timeLimit ?? exSettings.timeLimit ?? 0);
+          if (timeLimit > 0) sc.timeLimit = timeLimit;
+          const maxAttempts = Number(norm.maxAttempts ?? exSettings.maxAttempts ?? 0);
+          if (maxAttempts > 0) sc.maxAttempts = maxAttempts;
+          const allowShuffle = norm.allowStudentShuffle !== undefined ? norm.allowStudentShuffle : exSettings.allowShuffle;
+          if (allowShuffle === false) sc.allowShuffle = false;
+          if (exSettings.allowPracticeModes === false) sc.allowPracticeModes = false;
+          const pwd = String(norm.password ?? exSettings.password ?? '').trim();
+          if (pwd) sc.password = pwd;
+
+          const sectionHeaders = Array.isArray(norm.sectionHeaders) ? norm.sectionHeaders.map(cleanPayloadText) : [];
+          const header = [
+            cleanPayloadText(norm.title || 'Đề thi THPT'),
+            String(norm.grade || '12'),
+            String(norm.subject || 'toan'),
+            cleanPayloadText(norm.examType || norm.examName || 'Đề luyện tập'),
+            sc,
+            sectionHeaders
+          ];
+
+          const items = [];
+          const pushTrailing = (arr, lv, score) => {
+            const hasLv = Boolean(lv && String(lv).trim());
+            const hasSc = score !== null && score !== undefined && score !== '' && !Number.isNaN(Number(score));
+            if (hasSc) { arr.push(hasLv ? String(lv).trim() : ''); arr.push(Number(score)); }
+            else if (hasLv) { arr.push(String(lv).trim()); }
+          };
+
+          // TN: [0, stem, optionsArray, correctIndex, sectionIdx, level?, score?]
+          (norm.parts?.tn || []).forEach((q) => {
+            const row = [
+              0,
+              cleanPayloadText(q.text || ''),
+              (q.options || []).map((o) => cleanPayloadText(o || '')),
+              Number(q.answer ?? 0),
+              Number(q.sectionIdx ?? 0)
+            ];
+            pushTrailing(row, q.level, q.points ?? q.score);
+            items.push(row);
+          });
+
+          // DS: [1, stem, [a,b,c,d], bitmask0to15 (MSB: a=8,b=4,c=2,d=1), sectionIdx, level?, score?]
+          (norm.parts?.ds || []).forEach((q) => {
+            const sts = q.statements || [];
+            const texts = sts.map((st) => cleanPayloadText(st.text || ''));
+            let mask = 0;
+            for (let i = 0; i < Math.min(4, sts.length); i++) {
+              if (sts[i].answer) mask |= (1 << (3 - i));
+            }
+            const row = [1, cleanPayloadText(q.text || ''), texts, mask, Number(q.sectionIdx ?? 1)];
+            pushTrailing(row, q.level, q.points ?? q.score);
+            items.push(row);
+          });
+
+          // TLN: [2, stem, answerStr, sectionIdx, level?, score?]
+          (norm.parts?.tln || []).forEach((q) => {
+            const row = [2, cleanPayloadText(q.text || ''), String(q.answer ?? '').trim(), Number(q.sectionIdx ?? 2)];
+            pushTrailing(row, q.level, q.points ?? q.score);
+            items.push(row);
+          });
+
+          return { tuple: [2, header, items], norm };
+        }
+
+        function unpackExamV2(parsed, fallbackId = '') {
+          if (!Array.isArray(parsed) || parsed[0] !== 2 || !Array.isArray(parsed[1]) || !Array.isArray(parsed[2])) {
+            return null;
+          }
+          const [title, grade, subject, examName, sc = {}, sectionHeaders = []] = parsed[1];
+          const tn = [];
+          const ds = [];
+          const tln = [];
+
+          parsed[2].forEach((row, idx) => {
+            if (!Array.isArray(row)) return;
+            const kind = row[0];
+            if (kind === 0) {
+              const [, stem, opts, ans, sectionIdx, lv, score] = row;
+              tn.push({
+                id: `tn_${idx + 1}`,
+                text: stem || '',
+                options: Array.isArray(opts) ? opts : ['', '', '', ''],
+                answer: Number(ans ?? 0),
+                sectionIdx: sectionIdx ?? 0,
+                level: lv || '',
+                points: score !== undefined ? Number(score) : null
+              });
+            } else if (kind === 1) {
+              const [, stem, texts, mask, sectionIdx, lv, score] = row;
+              const m = Number(mask ?? 0);
+              const statements = ['a', 'b', 'c', 'd'].map((lb, i) => ({
+                label: lb,
+                text: (Array.isArray(texts) ? texts[i] : '') || '',
+                answer: Boolean(m & (1 << (3 - i)))
+              }));
+              ds.push({
+                id: `ds_${idx + 1}`,
+                text: stem || '',
+                statements,
+                sectionIdx: sectionIdx ?? 1,
+                level: lv || '',
+                points: score !== undefined ? Number(score) : null
+              });
+            } else if (kind === 2) {
+              const [, stem, ans, sectionIdx, lv, score] = row;
+              tln.push({
+                id: `tln_${idx + 1}`,
+                text: stem || '',
+                answer: String(ans ?? ''),
+                sectionIdx: sectionIdx ?? 2,
+                level: lv || '',
+                points: score !== undefined ? Number(score) : null
+              });
+            }
+          });
+
+          const examObj = {
+            id: fallbackId || App.UI.uid('ex'),
+            title: title || 'Đề thi THPT',
+            grade: String(grade || '12'),
+            subject: String(subject || 'toan'),
+            examType: examName || 'Đề luyện tập',
+            timeLimit: Number(sc.timeLimit ?? 0),
+            maxAttempts: Number(sc.maxAttempts ?? 0),
+            allowStudentShuffle: sc.allowShuffle !== false,
+            password: sc.password || '',
+            settings: {
+              allowPracticeModes: sc.allowPracticeModes !== false
+            },
+            sectionHeaders: Array.isArray(sectionHeaders) ? sectionHeaders : [],
+            parts: { tn, ds, tln }
+          };
+          return App.Parser.normalizeExam(examObj);
+        }
+
+        async function encodeExamPayload(exam) {
+          const { tuple, norm } = packExamV2(exam);
+          const json = JSON.stringify(tuple);
+          const rawBytes = new TextEncoder().encode(json);
+          const legacyLen = JSON.stringify(norm).length;
+          let token = 'r2:' + bytesToBase64Url(rawBytes);
+
+          if (typeof CompressionStream === 'function') {
+            try {
+              const cs = new CompressionStream('deflate-raw');
+              const writer = cs.writable.getWriter();
+              writer.write(rawBytes);
               writer.close();
-              const text = await new Response(ds.readable).text();
+              const buf = await new Response(cs.readable).arrayBuffer();
+              const zToken = 'z2:' + bytesToBase64Url(new Uint8Array(buf));
+              if (zToken.length < token.length) token = zToken;
+            } catch (_) {}
+          }
+          const savedPct = legacyLen > 0 ? Math.max(0, Math.round((1 - token.length / (legacyLen * 1.33)) * 100)) : 0;
+          return { token, rawLen: legacyLen, tokenLen: token.length, savedPct };
+        }
+
+        async function encodePayload(exam) {
+          const res = await encodeExamPayload(exam);
+          return res.token;
+        }
+
+        async function inflateRawBytes(bytes) {
+          const ds = new DecompressionStream('deflate-raw');
+          const writer = ds.writable.getWriter();
+          writer.write(bytes);
+          writer.close();
+          return await new Response(ds.readable).text();
+        }
+
+        async function decodeExamPayload(token, fallbackId = '') {
+          if (!token) return null;
+          let rawTok = String(token).trim();
+          // Support both unencoded (new) and percent-encoded (legacy) hash tokens
+          if (/%[0-9A-Fa-f]{2}/.test(rawTok)) {
+            try { rawTok = decodeURIComponent(rawTok); } catch (_) {}
+          }
+          try {
+            if (rawTok.startsWith('z2:') && typeof DecompressionStream === 'function') {
+              const text = await inflateRawBytes(base64UrlToBytes(rawTok.slice(3)));
+              return unpackExamV2(JSON.parse(text), fallbackId);
+            }
+            if (rawTok.startsWith('r2:')) {
+              const text = new TextDecoder().decode(base64UrlToBytes(rawTok.slice(3)));
+              return unpackExamV2(JSON.parse(text), fallbackId);
+            }
+            // Legacy v1 compatibility (d. / u. / plain base64url JSON)
+            if (rawTok.startsWith('d.') && typeof DecompressionStream === 'function') {
+              const text = await inflateRawBytes(base64UrlToBytes(rawTok.slice(2)));
               return App.Parser.normalizeExam(JSON.parse(text));
             }
-            const clean = token.startsWith('u.') ? token.slice(2) : token;
+            const clean = rawTok.startsWith('u.') ? rawTok.slice(2) : rawTok;
             const text = new TextDecoder().decode(base64UrlToBytes(clean));
             return App.Parser.normalizeExam(JSON.parse(text));
           } catch (e) {
@@ -3191,7 +3429,23 @@
           }
         }
 
+        async function loadCatalog() {
+          if (Array.isArray(catalogCache)) return catalogCache;
+          try {
+            const res = await fetch('./exams/catalog.json', { cache: 'no-cache' });
+            if (!res.ok) { catalogCache = []; return []; }
+            const data = await res.json();
+            catalogCache = Array.isArray(data) ? data : (Array.isArray(data?.exams) ? data.exams : []);
+            return catalogCache;
+          } catch (_) {
+            catalogCache = [];
+            return [];
+          }
+        }
+
         async function checkHostExamExists(id) {
+          const catalog = await loadCatalog();
+          if (catalog.some((e) => (typeof e === 'string' ? e === id : e?.id === id))) return true;
           try {
             const res = await fetch(`./exams/${encodeURIComponent(id)}.json`, { method: 'HEAD' });
             return res.ok;
@@ -3200,82 +3454,295 @@
           }
         }
 
+        function getShortUrl(id) {
+          return `${App.Config.siteUrl}?de=${encodeURIComponent(id)}`;
+        }
+
+        function saveGuestCachedExam(id, exam) {
+          try {
+            localStorage.setItem(`az_guest_exam_${id}`, JSON.stringify(exam));
+          } catch (_) {}
+        }
+
+        function readGuestCachedExam(id) {
+          try {
+            const raw = localStorage.getItem(`az_guest_exam_${id}`);
+            if (!raw) return null;
+            return App.Parser.normalizeExam(JSON.parse(raw));
+          } catch (_) {
+            return null;
+          }
+        }
+
+        function buildCleanExamForApi(exam) {
+          const clean = App.Parser.normalizeExam(JSON.parse(JSON.stringify(exam)));
+          delete clean.rawText;
+          delete clean._editRaw;
+          delete clean._audit;
+          delete clean.audit;
+          delete clean.shortEditKey;
+          return clean;
+        }
+
+        async function publishShortLink(exam) {
+          const apiUrl = App.Config.EXAM_SHORTLINK_API;
+          if (!apiUrl) return { ok: false, error: 'Chưa cấu hình EXAM_SHORTLINK_API' };
+          const dbExams = App.Storage.getDb().exams || [];
+          const stored = dbExams.find((e) => e.id === exam.id) || exam;
+          const existingId = stored.shortId || '';
+          const existingEditKey = stored.shortEditKey || '';
+          const cleanExam = buildCleanExamForApi(stored);
+
+          try {
+            const res = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                id: existingId,
+                editKey: existingEditKey,
+                exam: cleanExam
+              })
+            });
+            if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+            const data = await res.json();
+            if (!data || !data.ok || !data.id) {
+              return { ok: false, error: (data && data.error) ? String(data.error) : 'SERVER_ERROR' };
+            }
+            stored.shortId = data.id;
+            if (data.editKey) stored.shortEditKey = data.editKey;
+            stored.shortDirty = false;
+            exam.shortId = data.id;
+            if (data.editKey) exam.shortEditKey = data.editKey;
+            exam.shortDirty = false;
+            App.Storage.save();
+            return { ok: true, id: data.id, editKey: stored.shortEditKey || '', url: getShortUrl(data.id) };
+          } catch (err) {
+            return { ok: false, error: err && err.message ? err.message : 'NETWORK_ERROR' };
+          }
+        }
+
         async function resolveExam(id) {
-          // 1) Trong kho local/Drive
+          // 1) Cache cục bộ / Drive giáo viên
           const local = App.Storage.getDb().exams.find((e) => e.id === id);
           if (local) return local;
-          // 2) Trên host ./exams/<id>.json
+          const guestCached = readGuestCachedExam(id);
+          if (guestCached) return guestCached;
+          // 2) ./exams/catalog.json -> ./exams/<id>.json
           try {
+            const catalog = await loadCatalog();
+            const inCatalog = catalog.some((e) => (typeof e === 'string' ? e === id : e?.id === id));
+            if (inCatalog) {
+              const cRes = await fetch(`./exams/${encodeURIComponent(id)}.json`);
+              if (cRes.ok) {
+                const norm = App.Parser.normalizeExam(await cRes.json());
+                saveGuestCachedExam(id, norm);
+                return norm;
+              }
+            }
             const res = await fetch(`./exams/${encodeURIComponent(id)}.json`);
             if (res.ok) {
-              const data = await res.json();
-              return App.Parser.normalizeExam(data);
+              const norm = App.Parser.normalizeExam(await res.json());
+              saveGuestCachedExam(id, norm);
+              return norm;
             }
           } catch (_) {}
-          // 3) Hash #payload=...
+          // 3) Gọi GET API link ngắn nếu chưa thấy (404)
+          if (App.Config.EXAM_SHORTLINK_API) {
+            try {
+              const apiRes = await fetch(`${App.Config.EXAM_SHORTLINK_API}?id=${encodeURIComponent(id)}`);
+              if (apiRes.ok) {
+                const data = await apiRes.json();
+                if (data && data.ok === true && data.exam) {
+                  const norm = App.Parser.normalizeExam(data.exam);
+                  norm.shortId = data.id || id;
+                  saveGuestCachedExam(id, norm);
+                  return norm;
+                }
+              }
+            } catch (_) {}
+          }
+          // 4) Hash #payload=...
           const hashMatch = window.location.hash.match(/payload=([^&]+)/);
           if (hashMatch) {
-            const decoded = await decodePayload(decodeURIComponent(hashMatch[1]));
+            const decoded = await decodeExamPayload(hashMatch[1], id);
             if (decoded) return decoded;
           }
           return null;
         }
 
+        function downloadHostJson(exam) {
+          const slug = slugify(exam.title || exam.id);
+          const clean = App.Parser.normalizeExam(JSON.parse(JSON.stringify(exam)));
+          delete clean.rawText;
+          const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${slug}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          App.UI.toast(`Đã tải ${slug}.json — hãy đưa vào ./exams/ để lấy link ngắn ?de=...!`, 'success');
+        }
+
         async function buildShareLink(exam) {
           const base = `${App.Config.siteUrl}?de=${encodeURIComponent(exam.id)}`;
           const onHost = await checkHostExamExists(exam.id);
-          if (onHost) return { url: base, mode: 'host' };
+          if (onHost) return { url: base, mode: 'host', length: base.length, savedPct: 0, slug: slugify(exam.title || exam.id) };
 
           try {
-            const payload = await encodePayload(exam);
-            const fullUrl = `${base}#payload=${encodeURIComponent(payload)}`;
-            if (fullUrl.length > 24000) {
-              return { url: base, mode: 'too-large', length: fullUrl.length };
-            }
-            return { url: fullUrl, mode: 'payload' };
+            const enc = await encodeExamPayload(exam);
+            const fullUrl = `${base}#payload=${enc.token}`;
+            return {
+              url: fullUrl,
+              mode: fullUrl.length > 8000 ? 'payload-long' : 'payload',
+              length: fullUrl.length,
+              savedPct: enc.savedPct,
+              slug: slugify(exam.title || exam.id)
+            };
           } catch (_) {
-            return { url: base, mode: 'fallback' };
+            return { url: base, mode: 'fallback', length: base.length, savedPct: 0, slug: slugify(exam.title || exam.id) };
+          }
+        }
+
+        function renderShareWarningHtml(info) {
+          const fmtLen = info.length.toLocaleString('vi-VN');
+          const pctText = info.savedPct > 0 ? ` · đã rút gọn ~${info.savedPct}%` : '';
+          if (info.mode === 'host') {
+            return `<div style="margin-top:6px;font-size:0.78rem;color:var(--success);font-weight:600">✓ Link ngắn GitHub Pages (${fmtLen} ký tự)</div>`;
+          }
+          let out = `<div style="margin-top:6px;font-size:0.78rem;color:var(--text-muted)">Độ dài link: <strong>${fmtLen} ký tự</strong>${pctText}</div>`;
+          if (info.length > 8000) {
+            out += `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #f59e0b;background:rgba(245,158,11,0.1);font-size:0.8rem;line-height:1.45">
+              ⚠️ Link khá dài (trên 8.000 ký tự), dễ bị Zalo/Messenger cắt khi gửi. Khuyên dùng: tải file <code>${App.UI.escapeHtml(info.slug)}.json</code> đưa lên thư mục <code>./exams/</code> của repo để có link ngắn gọn.
+            </div>`;
+          }
+          return out;
+        }
+
+        async function openShareModal(examOrId, opts = {}) {
+          const exam = typeof examOrId === 'string'
+            ? App.Storage.getDb().exams.find((e) => e.id === examOrId)
+            : examOrId;
+          if (!exam) return;
+          const esc = App.UI.escapeHtml;
+          const modalTitle = opts.title || '🔗 Chia sẻ đề thi';
+          const uid = 'sh_' + Math.random().toString(36).slice(2, 7);
+
+          const actions = [];
+          if (opts.showPrintBtn) {
+            actions.push({ label: '🖨️ In đề / Tạo mã đề', className: 'btn-secondary', onClick: (c) => { c(); App.Print.open(exam.id); } });
+          }
+          actions.push({ label: '▶ Mở thử đề', className: 'btn-primary', onClick: (c) => { c(); App.Exam.open(exam.id, exam); } });
+          actions.push({ label: 'Đóng', className: 'btn-ghost' });
+
+          App.UI.modal({
+            title: modalTitle,
+            html: `
+              <p style="margin:0 0 10px;font-size:0.9rem">Đề: <strong>${esc(exam.title)}</strong></p>
+              <div id="${uid}-status" style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px">⏳ Đang tạo / cập nhật link ngắn...</div>
+              <div class="field-group" style="margin-bottom:8px">
+                <label class="field-label">Link ngắn cho học sinh</label>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <input class="field-input" id="${uid}-short" value="${exam.shortId ? esc(getShortUrl(exam.shortId)) : ''}" placeholder="Đang tạo link ngắn..." readonly onclick="this.select()" style="flex:1" />
+                  <button type="button" class="btn btn-primary btn-sm" id="${uid}-copy" ${exam.shortId ? '' : 'disabled'}>📋 Copy link ngắn</button>
+                </div>
+              </div>
+              <details id="${uid}-fallback" style="margin-top:10px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface-muted)">
+                <summary style="cursor:pointer;font-size:0.81rem;font-weight:600;color:var(--text-muted)">Dự phòng (khi mất mạng API): Hiện link đầy đủ / Tải file JSON</summary>
+                <div id="${uid}-fb-body" style="margin-top:8px;font-size:0.8rem;color:var(--text-muted)">Bấm mở để tạo link đầy đủ...</div>
+              </details>
+            `,
+            actions
+          });
+
+          const statusEl = document.getElementById(`${uid}-status`);
+          const shortInp = document.getElementById(`${uid}-short`);
+          const copyBtn = document.getElementById(`${uid}-copy`);
+          const fbDetails = document.getElementById(`${uid}-fallback`);
+          const fbBody = document.getElementById(`${uid}-fb-body`);
+          let fbLoaded = false;
+
+          const loadFallback = async () => {
+            if (fbLoaded || !fbBody) return;
+            fbLoaded = true;
+            const info = await buildShareLink(exam);
+            fbBody.innerHTML = `
+              <div style="margin-bottom:6px">
+                <input class="field-input" value="${esc(info.url)}" readonly onclick="this.select()" style="font-size:0.78rem" />
+                ${renderShareWarningHtml(info)}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                <button type="button" class="btn btn-secondary btn-sm" id="${uid}-fb-copy">Sao chép link đầy đủ</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="${uid}-fb-dl">⬇️ Tải ${esc(info.slug)}.json</button>
+              </div>
+            `;
+            const fbc = document.getElementById(`${uid}-fb-copy`);
+            if (fbc) fbc.addEventListener('click', async () => {
+              const ok = await App.UI.copyText(info.url);
+              if (ok) App.UI.toast('Đã copy link đầy đủ dự phòng!', 'success');
+            });
+            const fbd = document.getElementById(`${uid}-fb-dl`);
+            if (fbd) fbd.addEventListener('click', () => downloadHostJson(exam));
+          };
+
+          if (fbDetails) {
+            fbDetails.addEventListener('toggle', () => {
+              if (fbDetails.open) loadFallback();
+            });
+          }
+
+          if (copyBtn) {
+            copyBtn.addEventListener('click', async () => {
+              const u = shortInp ? shortInp.value : '';
+              if (!u) return;
+              const ok = await App.UI.copyText(u);
+              if (ok) App.UI.toast('Đã copy link ngắn!', 'success');
+            });
+          }
+
+          const needSync = opts.forceSync || !exam.shortId || exam.shortDirty;
+          if (!needSync && exam.shortId) {
+            if (statusEl) statusEl.innerHTML = `<span style="color:var(--success);font-weight:600">✓ Link ngắn đã sẵn sàng (không trùng lặp)</span>`;
+            return;
+          }
+
+          const res = await publishShortLink(exam);
+          if (!document.getElementById(`${uid}-short`)) return; // modal closed
+          if (res.ok && res.url) {
+            shortInp.value = res.url;
+            copyBtn.disabled = false;
+            if (statusEl) statusEl.innerHTML = `<span style="color:var(--success);font-weight:600">✓ Đã lưu & tạo link ngắn thành công!</span>`;
+          } else {
+            if (statusEl) statusEl.innerHTML = `<span style="color:#d97706;font-weight:600">⚠ Chưa kết nối được API link ngắn (${esc(res.error || 'mất mạng')}). Đã mở sẵn mục dự phòng bên dưới.</span>`;
+            if (fbDetails) {
+              fbDetails.open = true;
+              loadFallback();
+            }
           }
         }
 
         async function copyShareLink(id) {
-          const exam = App.Storage.getDb().exams.find((e) => e.id === id);
-          if (!exam) return;
-          const info = await buildShareLink(exam);
-          if (info.mode === 'too-large') {
-            App.UI.modal({
-              title: 'Đề quá dài để nén vào URL',
-              html: `<p style="margin:0;line-height:1.55">Đề này có dung lượng lớn (thường do chứa nhiều ảnh). Bạn nên bấm <strong>Xuất file .json</strong> rồi gửi file hoặc đưa lên thư mục <code>./exams/</code> trên GitHub Pages để có link gọn.</p>`,
-              actions: [
-                { label: 'Xuất file .json', className: 'btn-primary', onClick: (close) => { close(); App.Creator.exportJson(exam); } },
-                { label: 'Đóng', className: 'btn-secondary' }
-              ]
-            });
-            return;
-          }
-          const ok = await App.UI.copyText(info.url);
-          if (ok) {
-            App.UI.toast(
-              info.mode === 'host' ? 'Đã copy link gọn từ host!' : 'Đã copy link chia sẻ kèm dữ liệu nén (#payload)!',
-              'success'
-            );
-          } else {
-            App.UI.modal({
-              title: 'Sao chép link làm bài',
-              html: `<input class="field-input" value="${App.UI.escapeHtml(info.url)}" readonly onclick="this.select()" />`,
-              actions: [{ label: 'Đóng', className: 'btn-primary' }]
-            });
-          }
+          return openShareModal(id);
         }
 
         function showNotFound(id) {
           App.UI.modal({
             title: 'Không tìm thấy đề thi',
-            html: `<p style="margin:0;line-height:1.55">Đề thi với mã <code>${App.UI.escapeHtml(id)}</code> hiện không có trên máy này, chưa được đăng lên <code>./exams/</code>, hoặc link chia sẻ đã bị cắt thiếu.</p>`,
+            html: `<p style="margin:0;line-height:1.55">Đề thi với mã <code>${App.UI.escapeHtml(id)}</code> hiện không tải được từ máy này, <code>./exams/</code> hoặc máy chủ link ngắn.</p>`,
             actions: [
               {
-                label: 'Quay về trang chủ',
+                label: '↻ Thử lại',
                 className: 'btn-primary',
+                onClick: async (close) => {
+                  close();
+                  await loadExamByIdWithUi(id);
+                }
+              },
+              {
+                label: 'Quay về trang chủ',
+                className: 'btn-secondary',
                 onClick: (close) => {
                   close();
                   history.replaceState({}, '', window.location.pathname);
@@ -3285,22 +3752,60 @@
           });
         }
 
+        async function loadExamByIdWithUi(deId) {
+          const lid = 'ld_' + Math.random().toString(36).slice(2, 7);
+          App.UI.modal({
+            title: 'Đang tải đề thi...',
+            html: `<div id="${lid}" style="font-size:0.9rem;color:var(--text-muted);padding:4px 0">⏳ Đang kết nối lấy đề mã <code>${App.UI.escapeHtml(deId)}</code>...</div>`,
+            actions: []
+          });
+          const exam = await resolveExam(deId);
+          const backdrop = document.querySelector('.modal-backdrop');
+          if (backdrop && document.getElementById(lid)) backdrop.remove();
+          if (exam) App.Exam.open(exam.id, exam);
+          else showNotFound(deId);
+        }
+
         async function init() {
           const params = new URLSearchParams(window.location.search);
           const deId = params.get('de');
           const inId = params.get('in');
           if (deId) {
-            const exam = await resolveExam(deId);
-            if (exam) App.Exam.open(exam.id, exam);
-            else showNotFound(deId);
-          } else if (inId) {
+            await loadExamByIdWithUi(deId);
+            return;
+          }
+          if (inId) {
             const exam = await resolveExam(inId);
             if (exam) App.Print.open(exam.id, exam);
             else showNotFound(inId);
+            return;
+          }
+          if (window.location.hash.includes('payload=')) {
+            const match = window.location.hash.match(/payload=([^&]+)/);
+            if (match) {
+              const exam = await decodeExamPayload(match[1]);
+              if (exam) App.Exam.open(exam.id, exam);
+              else App.UI.toast('Link #payload không hợp lệ hoặc đã bị cắt!', 'error');
+            }
           }
         }
 
-        return { init, resolveExam, buildShareLink, copyShareLink, encodePayload, decodePayload };
+        return {
+          init,
+          publishShortLink,
+          openShareModal,
+          buildShareLink,
+          copyShareLink,
+          encodePayload,
+          encodeExamPayload,
+          decodePayload: decodeExamPayload,
+          decodeExamPayload,
+          resolveExam,
+          renderShareWarningHtml,
+          downloadHostJson,
+          getShortUrl,
+          slugify
+        };
       })();
 
       /* =========================================================
@@ -4099,37 +4604,186 @@
           });
         }
 
+        function parseQuickAnswerInput(rawText, totalTn, uiFrom, uiTo) {
+          const raw = String(rawText || '').trim();
+          const lettersOf = (str) => str.toUpperCase().replace(/[^A-D]/g, '').split('');
+          if (!raw) return { entries: [], start: uiFrom || 1, end: uiTo || null, expected: null, mode: 'empty', error: '' };
+
+          // 1) Range prefix: "6-23 ABCD...", "6-23: ABCD...", "6 -> 23 ABCD...", "6→23 ABCD..."
+          const rangeMatch = raw.match(/^(\d{1,3})\s*(?:-|–|—|->|→)\s*(\d{1,3})\s*[:.)\s]+([\s\S]*)$/);
+          if (rangeMatch) {
+            const start = parseInt(rangeMatch[1], 10);
+            const end = parseInt(rangeMatch[2], 10);
+            const bodyLetters = lettersOf(rangeMatch[3]);
+            const expected = end - start + 1;
+            if (start < 1 || end < start || end > totalTn) {
+              return { entries: [], start, end, expected: expected > 0 ? expected : null, got: bodyLetters.length, mode: 'range', error: `Khoảng câu ${start}–${end} không hợp lệ (tổng ${totalTn} câu TN).` };
+            }
+            const entries = bodyLetters.slice(0, expected).map((ch, i) => ({ num: start + i, ch }));
+            return { entries, start, end, expected, got: bodyLetters.length, mode: 'range', error: '' };
+          }
+
+          // 2) Start-from-one prefix: "6: ABCD..." or "6+ ABCD..."
+          const fromMatch = raw.match(/^(\d{1,3})\s*[:+]\s*([\s\S]*)$/);
+          if (fromMatch) {
+            const start = parseInt(fromMatch[1], 10);
+            const bodyLetters = lettersOf(fromMatch[2]);
+            if (start < 1 || start > totalTn) {
+              return { entries: [], start, end: null, expected: null, got: bodyLetters.length, mode: 'from', error: `Câu bắt đầu ${start} vượt quá tổng ${totalTn} câu TN.` };
+            }
+            const end = start + bodyLetters.length - 1;
+            const entries = bodyLetters.filter((_, i) => start + i <= totalTn).map((ch, i) => ({ num: start + i, ch }));
+            return { entries, start, end: bodyLetters.length ? Math.min(end, totalTn) : null, expected: null, got: bodyLetters.length, mode: 'from', error: end > totalTn ? `Dư ký tự: vượt quá Câu ${totalTn}.` : '' };
+          }
+
+          // 3) Per-question numbered pairs: "6A 7B 8C..." or "6.A 7.B 8.C..."
+          const strippedCheck = raw.replace(/\s+/g, ' ');
+          const numbered = [...strippedCheck.matchAll(/(?:^|[\s,;])(\d{1,3})\s*[.\-:)]?\s*([A-Da-d])(?=$|[\s,;])/g)];
+          if (numbered.length >= 2) {
+            const entries = [];
+            let bad = '';
+            numbered.forEach((m) => {
+              const num = parseInt(m[1], 10);
+              const ch = m[2].toUpperCase();
+              if (num < 1 || num > totalTn) bad = `Câu ${num} vượt quá tổng ${totalTn} câu TN.`;
+              else entries.push({ num, ch });
+            });
+            const nums = entries.map((e) => e.num);
+            return {
+              entries,
+              start: nums.length ? Math.min(...nums) : uiFrom || 1,
+              end: nums.length ? Math.max(...nums) : null,
+              expected: null,
+              got: entries.length,
+              mode: 'numbered',
+              error: bad
+            };
+          }
+
+          // 4) Pure sequence using UI "Từ câu" / "Đến câu"
+          const start = parseInt(uiFrom, 10) || 1;
+          const end = uiTo ? parseInt(uiTo, 10) : null;
+          if (start < 1 || start > totalTn) {
+            return { entries: [], start, end, expected: null, got: 0, mode: 'seq', error: `Từ câu ${start} vượt quá tổng ${totalTn} câu TN.` };
+          }
+          if (end !== null && (end < start || end > totalTn)) {
+            return { entries: [], start, end, expected: null, got: 0, mode: 'seq', error: `Khoảng Câu ${start} → ${end} không hợp lệ (tổng ${totalTn} câu TN).` };
+          }
+          const bodyLetters = lettersOf(raw);
+          const expected = end !== null ? (end - start + 1) : null;
+          const maxLen = expected !== null ? expected : Math.max(0, totalTn - start + 1);
+          const entries = bodyLetters.slice(0, maxLen).map((ch, i) => ({ num: start + i, ch }));
+          return { entries, start, end: end !== null ? end : (bodyLetters.length ? Math.min(start + bodyLetters.length - 1, totalTn) : null), expected, got: bodyLetters.length, mode: 'seq', error: '' };
+        }
+
         function openQuickAnswerModal() {
+          const totalTn = draft.parts.tn.length;
+          if (!totalTn) {
+            App.UI.toast('Chưa có câu hỏi Phần I (TN) để nhập nhanh đáp án!', 'warning');
+            return;
+          }
+          let latestParsed = { entries: [], start: 1, end: null, error: '' };
           App.UI.modal({
             title: '⚡ Nhập nhanh đáp án (Phần I: TN)',
-            html: `<p style="margin:0 0 8px;font-size:0.84rem">Dán chuỗi <code>ABCDDCBA...</code> hoặc <code>1A 2B 3C...</code>:</p><textarea class="field-textarea" id="az-qa-txt" style="min-height:110px" placeholder="ABCDDCBA..."></textarea>`,
+            html: `
+              <div style="display:flex;gap:10px;align-items:end;margin-bottom:8px;flex-wrap:wrap">
+                <div style="width:110px">
+                  <label class="field-label" style="font-size:0.78rem;margin-bottom:3px">Từ câu</label>
+                  <input type="number" class="field-input" id="az-qa-from" min="1" max="${totalTn}" value="1" />
+                </div>
+                <div style="width:110px">
+                  <label class="field-label" style="font-size:0.78rem;margin-bottom:3px">Đến câu</label>
+                  <input type="number" class="field-input" id="az-qa-to" min="1" max="${totalTn}" placeholder="Tự động" />
+                </div>
+                <div style="font-size:0.76rem;color:var(--text-muted);padding-bottom:8px">Tổng: <strong>${totalTn}</strong> câu TN</div>
+              </div>
+              <p style="margin:0 0 6px;font-size:0.78rem;color:var(--text-muted)">Hỗ trợ: <code>ABCD...</code>, <code>6-23 ABCD...</code>, <code>6: ABCD...</code>, hoặc <code>6A 7B 8C...</code></p>
+              <textarea class="field-textarea" id="az-qa-txt" style="min-height:110px" placeholder="VD: 6-23 ABCDDCBA... hoặc 6A 7B 8C..."></textarea>
+              <div id="az-qa-status" style="margin-top:8px;font-size:0.82rem;font-weight:600;color:var(--text-muted)">Nhập đáp án để xem trước...</div>
+              <div id="az-qa-preview" style="margin-top:4px;font-size:0.78rem;font-family:monospace;color:var(--text-muted);word-break:break-word"></div>
+            `,
             actions: [
               { label: 'Hủy', className: 'btn-secondary' },
               {
                 label: 'Áp dụng',
                 className: 'btn-primary',
                 onClick: (c) => {
-                  const raw = (document.getElementById('az-qa-txt')?.value || '').trim();
-                  let count = 0;
-                  const numbered = [...raw.matchAll(/(\d{1,3})\s*[.\-:)]?\s*([A-Da-d])/g)];
-                  if (numbered.length >= 2) {
-                    numbered.forEach((m) => {
-                      const qi = parseInt(m[1], 10) - 1;
-                      const oi = ['A', 'B', 'C', 'D'].indexOf(m[2].toUpperCase());
-                      if (draft.parts.tn[qi] && oi >= 0) { draft.parts.tn[qi].answer = oi; count++; }
-                    });
-                  } else {
-                    raw.toUpperCase().replace(/[^A-D]/g, '').split('').forEach((ch, idx) => {
-                      if (draft.parts.tn[idx]) { draft.parts.tn[idx].answer = ['A', 'B', 'C', 'D'].indexOf(ch); count++; }
-                    });
+                  if (latestParsed.error || !latestParsed.entries.length) {
+                    App.UI.toast(latestParsed.error || 'Chưa có đáp án hợp lệ để áp dụng!', 'warning');
+                    return;
                   }
-                  syncCardsToCode(); renderCardPaneOnly();
-                  App.UI.toast(`Đã điền nhanh ${count} đáp án!`, 'success');
+                  latestParsed.entries.forEach(({ num, ch }) => {
+                    const qi = num - 1;
+                    const oi = ['A', 'B', 'C', 'D'].indexOf(ch);
+                    if (draft.parts.tn[qi] && oi >= 0) draft.parts.tn[qi].answer = oi;
+                  });
+                  syncCardsToCode();
+                  renderCardPaneOnly();
+                  const nums = latestParsed.entries.map((e) => e.num);
+                  const minN = Math.min(...nums);
+                  const maxN = Math.max(...nums);
+                  App.UI.toast(`Đã cập nhật đáp án từ Câu ${minN} đến Câu ${maxN} (${latestParsed.entries.length} câu)`, 'success');
                   c();
                 }
               }
             ]
           });
+
+          const fromInp = document.getElementById('az-qa-from');
+          const toInp = document.getElementById('az-qa-to');
+          const txtInp = document.getElementById('az-qa-txt');
+          const statusEl = document.getElementById('az-qa-status');
+          const prevEl = document.getElementById('az-qa-preview');
+          const applyBtn = [...document.querySelectorAll('.modal-backdrop button')].find((b) => b.textContent.trim() === 'Áp dụng');
+
+          const refreshQa = () => {
+            const pRes = parseQuickAnswerInput(txtInp.value, totalTn, fromInp.value, toInp.value);
+            latestParsed = pRes;
+            if (pRes.mode === 'range') {
+              fromInp.value = String(pRes.start);
+              toInp.value = pRes.end !== null ? String(pRes.end) : '';
+            } else if (pRes.mode === 'from') {
+              fromInp.value = String(pRes.start);
+              toInp.value = '';
+            }
+
+            if (pRes.error) {
+              statusEl.style.color = 'var(--danger, #dc2626)';
+              statusEl.textContent = `⚠ ${pRes.error}`;
+              prevEl.textContent = '';
+              if (applyBtn) applyBtn.disabled = true;
+              return;
+            }
+            if (!pRes.entries.length) {
+              statusEl.style.color = 'var(--text-muted)';
+              statusEl.textContent = 'Nhập đáp án để xem trước...';
+              prevEl.textContent = '';
+              if (applyBtn) applyBtn.disabled = true;
+              return;
+            }
+
+            const rangeLabel = pRes.mode === 'numbered'
+              ? `${pRes.entries.length} câu rời`
+              : `Câu ${pRes.start} → ${pRes.end || pRes.start + pRes.entries.length - 1} (${pRes.expected ?? pRes.entries.length} câu)`;
+            if (pRes.expected !== null) {
+              const exact = pRes.got === pRes.expected;
+              statusEl.style.color = exact ? 'var(--success, #16a34a)' : '#d97706';
+              statusEl.textContent = `Áp dụng: ${rangeLabel} · Đã nhập: ${pRes.got}/${pRes.expected} ký tự${exact ? ' ✓' : ''}`;
+            } else {
+              const over = pRes.mode !== 'numbered' && (pRes.start + (pRes.got || 0) - 1 > totalTn);
+              statusEl.style.color = over ? '#d97706' : 'var(--success, #16a34a)';
+              statusEl.textContent = `Áp dụng: ${rangeLabel} · Đã nhập: ${pRes.got} ký tự${over ? ' (vượt tổng câu TN, sẽ cắt)' : ' ✓'}`;
+            }
+
+            const items = pRes.entries.map((e) => `${e.num}:${e.ch}`);
+            prevEl.textContent = items.length > 16
+              ? `${items.slice(0, 6).join('  ')}  ...  ${items.slice(-4).join('  ')}`
+              : items.join('  ');
+            if (applyBtn) applyBtn.disabled = false;
+          };
+
+          [fromInp, toInp, txtInp].forEach((el) => el && el.addEventListener('input', refreshQa));
+          refreshQa();
         }
 
         // BƯỚC 3: TRÌNH SỬA ĐỀ 2 CỘT LIVE-SYNC CHUẨN AZOTA
@@ -4450,24 +5104,7 @@
           close();
           App.Sound.complete();
           App.UI.confetti(80);
-          const shareInfo = await App.Router.buildShareLink(exam);
-          const displayUrl = shareInfo.mode === 'too-large' ? `${App.Config.siteUrl}?de=${encodeURIComponent(exam.id)}` : shareInfo.url;
-          App.UI.modal({
-            title: '🎉 Xuất bản đề thi thành công!',
-            html: `
-              <p style="margin:0 0 10px">Đề <strong>${App.UI.escapeHtml(exam.title)}</strong> đã được lưu.</p>
-              <div class="field-group" style="margin-bottom:0">
-                <label class="field-label">Link làm bài riêng</label>
-                <input class="field-input" value="${App.UI.escapeHtml(displayUrl)}" readonly onclick="this.select()" />
-              </div>
-            `,
-            actions: [
-              { label: '🔗 Sao chép link', className: 'btn-secondary', onClick: () => App.Router.copyShareLink(exam.id) },
-              { label: '🖨️ In đề / Tạo mã đề', className: 'btn-secondary', onClick: (c) => { c(); App.Print.open(exam.id); } },
-              { label: '⬇️ Xuất .json', className: 'btn-secondary', onClick: () => exportJson(exam) },
-              { label: '▶ Làm thử ngay', className: 'btn-primary', onClick: (c) => { c(); App.Exam.open(exam.id); } }
-            ]
-          });
+          App.Router.openShareModal(exam, { title: '🎉 Xuất bản đề thi thành công!', forceSync: true, showPrintBtn: true });
         }
 
         function open(existingId = null) {
