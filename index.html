@@ -800,6 +800,51 @@
       }
     }
 
+
+    /* Safe HTML tables from .docx & Step 2 parse log */
+    .table-scroll {
+      width: 100%; overflow-x: auto; margin: 8px 0 10px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-solid);
+    }
+    .docx-tbl {
+      width: 100%; border-collapse: collapse; font-size: 0.88rem;
+      min-width: 280px;
+    }
+    .docx-tbl th, .docx-tbl td {
+      border: 1px solid var(--border-strong); padding: 6px 9px;
+      vertical-align: top; text-align: left;
+    }
+    .docx-tbl th { background: var(--surface-muted); font-weight: 700; }
+    .a4-sheet .table-scroll {
+      border: none; overflow: visible; border-radius: 0; background: transparent;
+    }
+    .a4-sheet .docx-tbl {
+      width: 100%; border-collapse: collapse; font-size: 10.5pt; color: #000;
+    }
+    .a4-sheet .docx-tbl th, .a4-sheet .docx-tbl td {
+      border: 1px solid #000; padding: 4px 6px;
+    }
+    .parse-log-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; padding: 10px 14px;
+      border-radius: 12px; background: var(--info-soft); border: 1px solid var(--border);
+      font-size: 0.84rem; margin-bottom: 12px;
+    }
+    .parse-raw-box {
+      width: 100%; max-height: 220px; overflow: auto;
+      padding: 10px 12px; border-radius: 10px;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem; white-space: pre-wrap; margin-top: 8px;
+    }
+    .warn-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--warning-soft); color: var(--warning);
+      font-size: 0.73rem; font-weight: 700;
+    }
+
     /* Responsive <= 960px */
     @media (max-width: 960px) {
       .app-shell { grid-template-columns: 1fr; padding: 12px 12px 28px; gap: 12px; }
@@ -1012,6 +1057,7 @@
         driveFileName: 'stuperson_thpt_azota_db_v1.json',
         dbVersion: 2,
         cdn: {
+          jszip: 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
           mammoth: 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js',
           pdfjs: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
           pdfWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
@@ -1333,6 +1379,40 @@
           return Promise.resolve(false);
         }
 
+        function sanitizeRichHtml(raw) {
+          const s = String(raw ?? '');
+          if (!/<\s*(table|tr|td|th|br|b|i|u|sup|sub)\b/i.test(s)) {
+            return escapeHtml(s).replace(/\n/g, '<br>');
+          }
+          // Escape everything first, then unescape strictly whitelisted tags + colspan/rowspan
+          const allowed = new Set(['table', 'thead', 'tbody', 'tr', 'th', 'td', 'br', 'b', 'i', 'u', 'sup', 'sub']);
+          const tokens = s.split(/(<[^>]+>)/g);
+          let out = tokens.map((tok) => {
+            if (!tok.startsWith('<') || !tok.endsWith('>')) {
+              return escapeHtml(tok);
+            }
+            const m = tok.match(/^<\s*(\/?)\s*([a-zA-Z0-9]+)([^>]*)>$/);
+            if (!m) return escapeHtml(tok);
+            const close = m[1];
+            const tag = m[2].toLowerCase();
+            if (!allowed.has(tag)) return escapeHtml(tok);
+            if (close) return `</${tag}>`;
+            let attrs = '';
+            if (tag === 'table') attrs = ' class="docx-tbl"';
+            if (tag === 'td' || tag === 'th') {
+              const cs = m[3].match(/\bcolspan\s*=\s*["']?(\d{1,2})["']?/i);
+              const rs = m[3].match(/\browspan\s*=\s*["']?(\d{1,2})["']?/i);
+              if (cs) attrs += ` colspan="${cs[1]}"`;
+              if (rs) attrs += ` rowspan="${rs[1]}"`;
+            }
+            return tag === 'br' ? '<br>' : `<${tag}${attrs}>`;
+          }).join('');
+          // Wrap tables in horizontal scroll container & convert newlines outside tables to <br>
+          out = out.replace(/<table\b[\s\S]*?<\/table>/gi, (tbl) => `<div class="table-scroll">${tbl.replace(/\n/g, '')}</div>`);
+          // Convert remaining bare newlines outside tags cleanly
+          return out.replace(/\n/g, '<br>');
+        }
+
         return {
           init() {
             const closeBtn = document.getElementById('modal-close');
@@ -1344,6 +1424,7 @@
             });
           },
           escapeHtml,
+          renderRichText: sanitizeRichHtml,
           toast,
           modal,
           closeModal,
@@ -1356,10 +1437,11 @@
       })();
 
       /* =========================================================
-         5. App.Parser (G2, G3 — Đọc .docx/.pdf/.json/text + Regex THPT)
+         5. App.Parser (JSZip XML .docx + numbering.xml + table + Strict Regex + DS Smart Fallback)
          ========================================================= */
       App.Parser = (() => {
         const scriptCache = new Map();
+        let lastRawText = '';
 
         function loadScript(src) {
           if (scriptCache.has(src)) return scriptCache.get(src);
@@ -1386,20 +1468,13 @@
               img.onload = () => {
                 let { width, height } = img;
                 if (width > maxSide || height > maxSide) {
-                  if (width >= height) {
-                    height = Math.round((height * maxSide) / width);
-                    width = maxSide;
-                  } else {
-                    width = Math.round((width * maxSide) / height);
-                    height = maxSide;
-                  }
+                  if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; }
+                  else { width = Math.round((width * maxSide) / height); height = maxSide; }
                 }
                 const canvas = document.createElement('canvas');
-                canvas.width = width;
-                canvas.height = height;
+                canvas.width = width; canvas.height = height;
                 const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, width, height);
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height);
                 ctx.drawImage(img, 0, 0, width, height);
                 resolve(canvas.toDataURL('image/jpeg', quality));
               };
@@ -1411,28 +1486,317 @@
           });
         }
 
-        function htmlToMarkedText(html) {
-          const doc = new DOMParser().parseFromString(html, 'text/html');
-          // Đánh dấu * cho phương án được in đậm / gạch chân / tô đỏ
-          doc.querySelectorAll('strong, b, u').forEach((el) => {
-            const t = el.textContent.trim();
-            if (/^[A-Da-d][.)]/.test(t) && !t.startsWith('*')) {
-              el.textContent = '*' + t;
+        // Helpers cho Word numbering.xml
+        function toRoman(num, lower = false) {
+          const pairs = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+          let n = Math.max(1, num), out = '';
+          for (const [v, sym] of pairs) { while (n >= v) { out += sym; n -= v; } }
+          return lower ? out.toLowerCase() : out;
+        }
+
+        function toLetters(num, lower = false) {
+          let n = Math.max(1, num), out = '';
+          while (n > 0) {
+            n--;
+            out = String.fromCharCode(65 + (n % 26)) + out;
+            n = Math.floor(n / 26);
+          }
+          return lower ? out.toLowerCase() : out;
+        }
+
+        function formatNumValue(val, fmt) {
+          switch (fmt) {
+            case 'upperLetter': return toLetters(val, false);
+            case 'lowerLetter': return toLetters(val, true);
+            case 'upperRoman': return toRoman(val, false);
+            case 'lowerRoman': return toRoman(val, true);
+            case 'bullet': return '';
+            default: return String(val);
+          }
+        }
+
+        function parseNumberingXml(xmlText) {
+          const absMap = {};
+          const numMap = {};
+          if (!xmlText) return { absMap, numMap };
+          const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+          const byTag = (el, local) => [...el.getElementsByTagName('*')].filter((n) => n.localName === local);
+
+          byTag(doc, 'abstractNum').forEach((an) => {
+            const aid = an.getAttribute('w:abstractNumId') || an.getAttribute('abstractNumId');
+            if (!aid) return;
+            absMap[aid] = {};
+            byTag(an, 'lvl').forEach((lvl) => {
+              const ilvl = lvl.getAttribute('w:ilvl') || lvl.getAttribute('ilvl') || '0';
+              const fmtEl = byTag(lvl, 'numFmt')[0];
+              const txtEl = byTag(lvl, 'lvlText')[0];
+              const startEl = byTag(lvl, 'start')[0];
+              const fmt = fmtEl ? (fmtEl.getAttribute('w:val') || fmtEl.getAttribute('val') || 'decimal') : 'decimal';
+              const lvlText = txtEl ? (txtEl.getAttribute('w:val') || txtEl.getAttribute('val') || '%1.') : '%1.';
+              const start = startEl ? parseInt(startEl.getAttribute('w:val') || startEl.getAttribute('val') || '1', 10) : 1;
+              absMap[aid][ilvl] = { fmt, lvlText, start: Number.isFinite(start) ? start : 1 };
+            });
+          });
+
+          byTag(doc, 'num').forEach((nm) => {
+            const nid = nm.getAttribute('w:numId') || nm.getAttribute('numId');
+            const ref = byTag(nm, 'abstractNumId')[0];
+            const aid = ref ? (ref.getAttribute('w:val') || ref.getAttribute('val')) : null;
+            if (!nid || !aid) return;
+            const overrides = {};
+            byTag(nm, 'lvlOverride').forEach((ov) => {
+              const ilvl = ov.getAttribute('w:ilvl') || ov.getAttribute('ilvl') || '0';
+              const stOv = byTag(ov, 'startOverride')[0];
+              if (stOv) {
+                const sv = parseInt(stOv.getAttribute('w:val') || stOv.getAttribute('val') || '1', 10);
+                if (Number.isFinite(sv)) overrides[ilvl] = sv;
+              }
+            });
+            numMap[nid] = { abstractNumId: aid, overrides };
+          });
+          return { absMap, numMap };
+        }
+
+        function isRedColor(hex) {
+          if (!hex) return false;
+          const clean = String(hex).replace(/^#/, '').trim();
+          if (!/^[0-9a-fA-F]{6}$/.test(clean)) return false;
+          const r = parseInt(clean.slice(0, 2), 16);
+          const g = parseInt(clean.slice(2, 4), 16);
+          const b = parseInt(clean.slice(4, 6), 16);
+          return r >= 150 && r > g * 1.65 && r > b * 1.65;
+        }
+
+        function escapeCellText(str) {
+          return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        }
+
+        function extractDocxFromXml(docXml, numberingXml) {
+          const { absMap, numMap } = parseNumberingXml(numberingXml);
+          const counters = {}; // numId -> { [ilvl]: currentVal }
+          const doc = new DOMParser().parseFromString(docXml, 'application/xml');
+          const body = [...doc.getElementsByTagName('*')].find((n) => n.localName === 'body');
+          if (!body) throw new Error('Không tìm thấy thẻ <w:body> trong file .docx.');
+
+          const directChildren = (el, local) => [...el.childNodes].filter((n) => n.nodeType === 1 && n.localName === local);
+          const getAttr = (el, name) => el.getAttribute('w:' + name) || el.getAttribute(name) || '';
+
+          function nextNumPrefix(numId, ilvlStr) {
+            const info = numMap[numId];
+            if (!info) return '';
+            const lvlDefs = absMap[info.abstractNumId];
+            if (!lvlDefs) return '';
+            const def = lvlDefs[ilvlStr] || lvlDefs['0'];
+            if (!def || def.fmt === 'bullet') return '';
+
+            const lvlIdx = parseInt(ilvlStr, 10) || 0;
+            if (!counters[numId]) counters[numId] = {};
+            const startVal = info.overrides[ilvlStr] !== undefined ? info.overrides[ilvlStr] : def.start;
+            if (counters[numId][ilvlStr] === undefined) counters[numId][ilvlStr] = startVal;
+            else counters[numId][ilvlStr]++;
+
+            // Reset các cấp con sâu hơn
+            Object.keys(counters[numId]).forEach((k) => {
+              if (parseInt(k, 10) > lvlIdx) delete counters[numId][k];
+            });
+
+            let prefix = def.lvlText;
+            prefix = prefix.replace(/%(\d+)/g, (_, g) => {
+              const li = String(parseInt(g, 10) - 1);
+              const lDef = lvlDefs[li] || def;
+              const lVal = counters[numId][li] !== undefined ? counters[numId][li] : (info.overrides[li] ?? lDef.start);
+              return formatNumValue(lVal, lDef.fmt);
+            });
+            return prefix ? prefix + ' ' : '';
+          }
+
+          function readParagraph(pEl, forTable = false) {
+            const pPr = directChildren(pEl, 'pPr')[0];
+            let prefix = '';
+            if (pPr) {
+              const numPr = directChildren(pPr, 'numPr')[0];
+              if (numPr) {
+                const nidEl = directChildren(numPr, 'numId')[0];
+                const ilvEl = directChildren(numPr, 'ilvl')[0];
+                const nid = nidEl ? getAttr(nidEl, 'val') : '';
+                const ilv = ilvEl ? getAttr(ilvEl, 'val') : '0';
+                if (nid && nid !== '0') prefix = nextNumPrefix(nid, ilv);
+              }
             }
-          });
-          doc.querySelectorAll('p, div, li, tr, br').forEach((el) => {
-            el.insertAdjacentText('afterend', '\n');
-          });
-          return (doc.body.textContent || '').replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+
+            const runs = [];
+            function walkRuns(node) {
+              for (const ch of node.childNodes) {
+                if (ch.nodeType !== 1) continue;
+                if (ch.localName === 'r') {
+                  const rPr = directChildren(ch, 'rPr')[0];
+                  let hasU = false, hasRed = false, hasHl = false, hasB = false, hasI = false, vert = '';
+                  if (rPr) {
+                    const uEl = directChildren(rPr, 'u')[0];
+                    if (uEl && getAttr(uEl, 'val') !== 'none') hasU = true;
+                    const cEl = directChildren(rPr, 'color')[0];
+                    if (cEl && isRedColor(getAttr(cEl, 'val'))) hasRed = true;
+                    const hEl = directChildren(rPr, 'highlight')[0];
+                    if (hEl && !['none', 'white', ''].includes(getAttr(hEl, 'val'))) hasHl = true;
+                    const bEl = directChildren(rPr, 'b')[0];
+                    if (bEl && getAttr(bEl, 'val') !== '0' && getAttr(bEl, 'val') !== 'false') hasB = true;
+                    const iEl = directChildren(rPr, 'i')[0];
+                    if (iEl && getAttr(iEl, 'val') !== '0' && getAttr(iEl, 'val') !== 'false') hasI = true;
+                    const vEl = directChildren(rPr, 'vertAlign')[0];
+                    if (vEl) vert = getAttr(vEl, 'val');
+                  }
+                  let txt = '';
+                  for (const rc of ch.childNodes) {
+                    if (rc.nodeType !== 1) continue;
+                    if (rc.localName === 't') txt += rc.textContent || '';
+                    else if (rc.localName === 'tab') txt += ' ';
+                    else if (rc.localName === 'br' || rc.localName === 'cr') txt += '\n';
+                  }
+                  txt = txt.replace(/\u00a0/g, ' ');
+                  if (txt) runs.push({ txt, marked: hasU || hasRed || hasHl, hasB, hasI, vert });
+                } else if (['hyperlink', 'ins', 'smartTag', 'fldSimple'].includes(ch.localName)) {
+                  walkRuns(ch);
+                }
+              }
+            }
+            walkRuns(pEl);
+
+            if (forTable) {
+              return runs.map((r) => {
+                let t = escapeCellText(r.txt).replace(/\n/g, '<br>');
+                if (r.vert === 'superscript') t = `<sup>${t}</sup>`;
+                else if (r.vert === 'subscript') t = `<sub>${t}</sub>`;
+                if (r.hasB) t = `<b>${t}</b>`;
+                if (r.hasI) t = `<i>${t}</i>`;
+                if (r.marked) t = `<u>${t}</u>`;
+                return t;
+              }).join('');
+            }
+
+            // Phát hiện đánh dấu đáp án đúng (*) chỉ trên nhãn A./B./C./D. hoặc a)/b)/c)/d) hoặc cả dòng đáp án
+            const plain = runs.map((r) => r.txt).join('');
+            const totalNonSpace = plain.replace(/\s+/g, '').length;
+            const markedNonSpace = runs.filter((r) => r.marked).map((r) => r.txt).join('').replace(/\s+/g, '').length;
+            const hasMarkedLabel = runs.some((r) => r.marked && /^\s*[A-Da-d][.)]\s*$/.test(r.txt));
+            const wholeLineMarked = totalNonSpace > 0 && markedNonSpace / totalNonSpace >= 0.75;
+
+            let line = '';
+            runs.forEach((r) => {
+              let seg = r.txt;
+              if (r.marked && /^\s*([A-Da-d][.)])/.test(seg) && !/^\s*\*/.test(seg)) {
+                seg = seg.replace(/^(\s*)([A-Da-d][.)])/, '$1*$2');
+              }
+              line += seg;
+            });
+
+            if (prefix) {
+              const trimPrefix = prefix.trim();
+              if (/^[A-Da-d][.)]$/.test(trimPrefix) && (hasMarkedLabel || wholeLineMarked) && !prefix.startsWith('*')) {
+                prefix = '*' + prefix;
+              }
+              line = prefix + line;
+            } else if (wholeLineMarked && /^\s*[A-Da-d][.)]/.test(line) && !/^\s*\*/.test(line)) {
+              line = line.replace(/^(\s*)([A-Da-d][.)])/, '$1*$2');
+            }
+
+            return line.replace(/[ \t]{2,}/g, ' ').trim();
+          }
+
+          function readTable(tblEl) {
+            const trEls = directChildren(tblEl, 'tr');
+            if (!trEls.length) return '';
+            const rows = trEls.map((tr) => {
+              const tcEls = directChildren(tr, 'tc');
+              return tcEls.map((tc) => {
+                const tcPr = directChildren(tc, 'tcPr')[0];
+                let colspan = 1;
+                let vMerge = null;
+                if (tcPr) {
+                  const gs = directChildren(tcPr, 'gridSpan')[0];
+                  if (gs) colspan = parseInt(getAttr(gs, 'val') || '1', 10) || 1;
+                  const vm = directChildren(tcPr, 'vMerge')[0];
+                  if (vm) vMerge = getAttr(vm, 'val') === 'restart' ? 'restart' : 'cont';
+                }
+                const cellPs = directChildren(tc, 'p').map((p) => readParagraph(p, true)).filter((x) => x !== '');
+                return { html: cellPs.join('<br>'), colspan, vMerge, rowspan: 1, skip: false };
+              });
+            });
+
+            // Tính rowspan cơ bản cho vMerge
+            for (let r = 0; r < rows.length; r++) {
+              let colCursor = 0;
+              for (let c = 0; c < rows[r].length; c++) {
+                const cell = rows[r][c];
+                if (cell.vMerge === 'cont') {
+                  cell.skip = true;
+                  for (let up = r - 1; up >= 0; up--) {
+                    const prev = rows[up].find((x, idx) => idx === c && !x.skip);
+                    if (prev && (prev.vMerge === 'restart' || !prev.vMerge)) { prev.rowspan++; break; }
+                  }
+                }
+                colCursor += cell.colspan;
+              }
+            }
+
+            const trHtml = rows.map((row) => {
+              const tds = row.filter((x) => !x.skip).map((cell) => {
+                const attrs = [];
+                if (cell.colspan > 1) attrs.push(`colspan="${cell.colspan}"`);
+                if (cell.rowspan > 1) attrs.push(`rowspan="${cell.rowspan}"`);
+                return `<td${attrs.length ? ' ' + attrs.join(' ') : ''}>${cell.html}</td>`;
+              }).join('');
+              return `<tr>${tds}</tr>`;
+            }).join('');
+
+            return `<table>${trHtml}</table>`;
+          }
+
+          const out = [];
+          for (const ch of body.childNodes) {
+            if (ch.nodeType !== 1) continue;
+            if (ch.localName === 'p') {
+              const txt = readParagraph(ch, false);
+              if (txt) out.push(txt);
+            } else if (ch.localName === 'tbl') {
+              const tbl = readTable(ch);
+              if (tbl) out.push(tbl);
+            }
+          }
+          return out.join('\n').trim();
         }
 
         async function readDocx(file) {
-          await loadScript(App.Config.cdn.mammoth);
           const buffer = await file.arrayBuffer();
-          const res = await window.mammoth.convertToHtml({ arrayBuffer: buffer });
-          const text = htmlToMarkedText(res.value || '');
-          if (!text.trim()) throw new Error('File .docx không có văn bản đọc được.');
-          return text;
+          try {
+            await loadScript(App.Config.cdn.jszip);
+            const zip = await window.JSZip.loadAsync(buffer);
+            const docFile = zip.file('word/document.xml');
+            if (!docFile) throw new Error('File .docx thiếu word/document.xml');
+            const docXml = await docFile.async('string');
+            const numFile = zip.file('word/numbering.xml');
+            const numXml = numFile ? await numFile.async('string') : '';
+            const text = extractDocxFromXml(docXml, numXml);
+            if (!text.trim()) throw new Error('File .docx không có văn bản đọc được.');
+            lastRawText = text;
+            return text;
+          } catch (zipErr) {
+            console.warn('JSZip fallback sang mammoth:', zipErr);
+            await loadScript(App.Config.cdn.mammoth);
+            const res = await window.mammoth.convertToHtml({ arrayBuffer: buffer });
+            const doc = new DOMParser().parseFromString(res.value || '', 'text/html');
+            doc.querySelectorAll('strong, b, u').forEach((el) => {
+              const t = el.textContent.trim();
+              if (/^[A-Da-d][.)]/.test(t) && !t.startsWith('*')) el.textContent = '*' + t;
+            });
+            doc.querySelectorAll('p, div, li, tr, br').forEach((el) => el.insertAdjacentText('afterend', '\n'));
+            const txt = (doc.body.textContent || '').replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+            if (!txt) throw new Error('File .docx không có văn bản đọc được.');
+            lastRawText = txt;
+            return txt;
+          }
         }
 
         async function readPdf(file) {
@@ -1446,8 +1810,7 @@
           for (let i = 1; i <= pdf.numPages; i++) {
             const page = await pdf.getPage(i);
             const content = await page.getTextContent();
-            let lastY = null;
-            let pageText = '';
+            let lastY = null, pageText = '';
             content.items.forEach((item) => {
               const y = item.transform ? Math.round(item.transform[5]) : null;
               if (lastY !== null && y !== null && Math.abs(y - lastY) > 6) pageText += '\n';
@@ -1463,6 +1826,7 @@
             err.isScannedPdf = true;
             throw err;
           }
+          lastRawText = combined;
           return combined;
         }
 
@@ -1479,29 +1843,27 @@
           return null;
         }
 
+        function stripTagsToPlain(str) {
+          return String(str || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
         function parseTrailingAnswerTable(text) {
           const tnMap = {};
           const dsMap = {};
           const tlnMap = {};
-          // Tìm vùng BẢNG ĐÁP ÁN / HƯỚNG DẪN GIẢI ở cuối văn bản
           const tableMatch = text.match(/\n\s*(?:BẢNG\s+ĐÁP\s+ÁN|ĐÁP\s+ÁN\s+THAM\s+KHẢO|ĐÁP\s+ÁN\s*:?\s*$)/i);
           if (!tableMatch) return { mainText: text, tnMap, dsMap, tlnMap };
 
           const mainText = text.slice(0, tableMatch.index).trim();
-          const tail = text.slice(tableMatch.index);
+          const tailPlain = stripTagsToPlain(text.slice(tableMatch.index));
 
-          // Bắt mẫu: 1.A  2.B  3C  hoặc  1-D
-          const tnMatches = tail.matchAll(/(?:^|[\s;,|])(\d{1,3})\s*[.\-:)]\s*([A-D])(?=$|[\s;,|])/g);
-          for (const m of tnMatches) {
-            tnMap[parseInt(m[1], 10)] = letterToIdx(m[2]);
-          }
-          // Bắt mẫu ĐS: 1: Đ-S-Đ-S hoặc 1. Đ S Đ S
-          const dsMatches = tail.matchAll(/(?:^|[\s;,|])(\d{1,3})\s*[.\-:]\s*([ĐDSđds])[\s\-,;]+([ĐDSđds])[\s\-,;]+([ĐDSđds])[\s\-,;]+([ĐDSđds])/g);
-          for (const m of dsMatches) {
-            dsMap[parseInt(m[1], 10)] = [m[2], m[3], m[4], m[5]].map((x) => parseBoolToken(x));
-          }
-          // Bắt mẫu TLN: Câu 1: 42.5
-          const tlnMatches = tail.matchAll(/Câu\s*(\d{1,3})\s*[.:]\s*([^\n\r]+)/gi);
+          const tnMatches = tailPlain.matchAll(/(?:^|[\s;,|])(\d{1,3})\s*[.\-:)]\s*([A-D])(?=$|[\s;,|])/g);
+          for (const m of tnMatches) tnMap[parseInt(m[1], 10)] = letterToIdx(m[2]);
+
+          const dsMatches = tailPlain.matchAll(/(?:^|[\s;,|])(\d{1,3})\s*[.\-:]\s*([ĐDSđds])[\s\-,;]+([ĐDSđds])[\s\-,;]+([ĐDSđds])[\s\-,;]+([ĐDSđds])/g);
+          for (const m of dsMatches) dsMap[parseInt(m[1], 10)] = [m[2], m[3], m[4], m[5]].map(parseBoolToken);
+
+          const tlnMatches = tailPlain.matchAll(/Câu\s*(\d{1,3})\s*[.:]\s*([^\n\r]+)/gi);
           for (const m of tlnMatches) {
             const val = m[2].trim();
             if (!/^[A-D]$/.test(val)) tlnMap[parseInt(m[1], 10)] = val;
@@ -1511,40 +1873,64 @@
 
         function splitQuestionBlocks(sectionText) {
           const blocks = [];
-          const regex = /(?:^|\n)\s*(?:Câu|Bài)\s*(\d{1,3})\s*[.:)\-]\s*/gi;
-          const matches = [...sectionText.matchAll(regex)];
-          for (let i = 0; i < matches.length; i++) {
-            const start = matches[i].index + matches[i][0].length;
-            const end = i + 1 < matches.length ? matches[i + 1].index : sectionText.length;
-            blocks.push({
-              num: parseInt(matches[i][1], 10),
-              raw: sectionText.slice(start, end).trim()
-            });
+          const clean = String(sectionText || '').trim();
+          if (!clean) return blocks;
+          // Không tách nhầm bên trong <table>...</table>
+          const lines = clean.split('\n');
+          const starts = [];
+          let insideTable = false;
+          const qStartRe = /^\s*(?:\*\s*)?(?:Câu|Bài)\s*(\d{1,3})\s*(?:[.:)\-]|\s+)(?:\[(?:NB|TH|VD|VDC)\]\s*)?/i;
+
+          lines.forEach((line, idx) => {
+            if (/<table\b/i.test(line)) insideTable = true;
+            if (!insideTable) {
+              const m = line.match(qStartRe);
+              if (m) {
+                starts.push({ idx, num: parseInt(m[1], 10), strippedFirst: line.slice(m[0].length).trim() });
+              }
+            }
+            if (/<\/table>/i.test(line)) insideTable = false;
+          });
+
+          for (let i = 0; i < starts.length; i++) {
+            const cur = starts[i];
+            const endIdx = i + 1 < starts.length ? starts[i + 1].idx : lines.length;
+            const bodyLines = [];
+            if (cur.strippedFirst) bodyLines.push(cur.strippedFirst);
+            for (let k = cur.idx + 1; k < endIdx; k++) bodyLines.push(lines[k]);
+            blocks.push({ num: cur.num, raw: bodyLines.join('\n').trim() });
           }
           return blocks;
         }
 
-        function parseTnBlock(block, ansMap) {
+        function parseTnBlock(block, idx, ansMap) {
           let raw = block.raw;
           let answer = ansMap[block.num] !== undefined ? ansMap[block.num] : 0;
+          let warning = '';
 
-          // Kiểm tra dòng Đáp án: A trong chính block
           const inlineAns = raw.match(/(?:^|\n)\s*(?:Đáp\s*án|Chọn|Đ\/A)\s*[:\-]?\s*([A-D])\b[^\n]*/i);
           if (inlineAns) {
             answer = letterToIdx(inlineAns[1]);
             raw = raw.replace(inlineAns[0], '').trim();
           }
 
-          // Tách 4 phương án A, B, C, D (chung 1 dòng hoặc nhiều dòng)
-          const optRegex = /(?:^|[\s\n\t])(\*?)([A-D])\s*[.)]\s*/g;
-          const matches = [...raw.matchAll(optRegex)].filter((m) => {
-            // Tránh bắt nhầm chữ A/B/C/D giữa câu khi không có dấu tách rõ
+          // Không tách phương án bên trong <table>
+          const tablePlaceholders = [];
+          const masked = raw.replace(/<table\b[\s\S]*?<\/table>/gi, (tbl) => {
+            const key = `__TBL_${tablePlaceholders.length}__`;
+            tablePlaceholders.push(tbl);
+            return key;
+          });
+          const unmask = (s) => String(s || '').replace(/__TBL_(\d+)__/g, (_, i) => tablePlaceholders[Number(i)] || '');
+
+          // Hỗ trợ *A., A.*, A., A) trên 1 dòng / 2 cột / 4 dòng
+          const optRegex = /(?:^|[\s\n\t])(\*?)([A-D])\s*[.)](\*?)\s*/g;
+          const matches = [...masked.matchAll(optRegex)].filter((m) => {
             if (m.index === 0) return true;
-            const prev = raw[m.index];
-            return prev === '\n' || prev === '\t' || prev === ' ' || m[1] === '*';
+            const ch = masked[m.index];
+            return ch === '\n' || ch === '\t' || ch === ' ' || m[1] === '*' || m[3] === '*';
           });
 
-          // Lọc chuỗi đúng 4 phương án A -> B -> C -> D theo thứ tự xuất hiện cuối
           let seq = null;
           for (let i = matches.length - 4; i >= 0; i--) {
             const slice = matches.slice(i, i + 4);
@@ -1555,37 +1941,74 @@
           }
 
           if (!seq) {
+            // Giữ lại mọi câu dù tách được < 4 phương án (tuyệt đối không xóa!)
+            warning = matches.length ? `Chỉ tìm thấy ${matches.length}/4 nhãn A-B-C-D` : 'Chưa tách được phương án A-B-C-D';
+            const opts = ['', '', '', ''];
+            const qText = matches.length ? masked.slice(0, matches[0].index).trim() : masked;
+            matches.slice(0, 4).forEach((m, k) => {
+              if (m[1] === '*' || m[3] === '*') answer = letterToIdx(m[2]);
+              const st = m.index + m[0].length;
+              const en = k + 1 < matches.length ? matches[k + 1].index : masked.length;
+              opts[letterToIdx(m[2])] = unmask(masked.slice(st, en).trim().replace(/\s+/g, ' '));
+            });
             return {
-              id: App.UI.uid('tn'),
-              text: raw,
+              id: `tn_${idx + 1}`,
+              text: unmask(qText),
               image: '',
-              options: ['', '', '', ''],
-              answer
+              options: opts,
+              answer,
+              warning
             };
           }
 
-          const qText = raw.slice(0, seq[0].index).trim();
-          const options = seq.map((m, idx) => {
-            if (m[1] === '*') answer = idx;
+          const qText = unmask(masked.slice(0, seq[0].index).trim());
+          const options = seq.map((m, k) => {
+            if (m[1] === '*' || m[3] === '*') answer = k;
             const start = m.index + m[0].length;
-            const end = idx < 3 ? seq[idx + 1].index : raw.length;
-            return raw.slice(start, end).trim().replace(/\s+/g, ' ');
+            const end = k < 3 ? seq[k + 1].index : masked.length;
+            return unmask(masked.slice(start, end).trim().replace(/\s+/g, ' '));
           });
 
+          if (options.some((o) => !o)) warning = 'Có phương án trống';
           return {
-            id: App.UI.uid('tn'),
+            id: `tn_${idx + 1}`,
             text: qText,
             image: '',
             options,
-            answer
+            answer,
+            warning
           };
         }
 
-        function parseDsBlock(block, dsMap) {
+        function splitLastFourLines(text) {
+          const lines = String(text || '').split('\n');
+          const tableIdxs = new Set();
+          let inTbl = false;
+          lines.forEach((l, i) => {
+            if (/<table\b/i.test(l)) inTbl = true;
+            if (inTbl || /<table\b/i.test(l) || /<\/table>/i.test(l)) tableIdxs.add(i);
+            if (/<\/table>/i.test(l)) inTbl = false;
+          });
+
+          const plainIdxs = [];
+          for (let i = lines.length - 1; i >= 0; i--) {
+            if (!tableIdxs.has(i) && lines[i].trim() !== '') plainIdxs.unshift(i);
+            if (plainIdxs.length === 4) break;
+          }
+          if (plainIdxs.length < 4) return null;
+
+          const picked = plainIdxs.map((i) => lines[i].trim());
+          const pickedSet = new Set(plainIdxs);
+          const remain = lines.filter((_, i) => !pickedSet.has(i)).join('\n').trim();
+          return { stem: remain, lines: picked };
+        }
+
+        function parseDsBlock(block, idx, dsMap) {
           let raw = block.raw;
           let preset = dsMap[block.num] || null;
+          let autoSplit = false;
+          let warning = '';
 
-          // Kiểm tra dòng Đáp án: Đ-S-Đ-Đ hoặc a) Đúng, b) Sai...
           const inlineAns = raw.match(/(?:^|\n)\s*(?:Đáp\s*án|Đ\/A)\s*[:\-]?\s*([^\n]+)/i);
           if (inlineAns) {
             const ansLine = inlineAns[1];
@@ -1593,9 +2016,9 @@
             if (pairMatches.length) {
               preset = [true, true, true, true];
               pairMatches.forEach((m) => {
-                const idx = ['a', 'b', 'c', 'd'].indexOf(m[1].toLowerCase());
+                const i = ['a', 'b', 'c', 'd'].indexOf(m[1].toLowerCase());
                 const val = parseBoolToken(m[2]);
-                if (idx >= 0 && val !== null) preset[idx] = val;
+                if (i >= 0 && val !== null) preset[i] = val;
               });
             } else {
               const toks = ansLine.split(/[\s,\-;|/]+/).map(parseBoolToken).filter((x) => x !== null);
@@ -1604,40 +2027,70 @@
             raw = raw.replace(inlineAns[0], '').trim();
           }
 
-          const stmtRegex = /(?:^|\n)\s*(\*?)([a-d])\s*[).]\s*/g;
-          const matches = [...raw.matchAll(stmtRegex)];
-          let qText = raw;
+          // Mask bảng <table> trước khi tách ý a–d
+          const tbls = [];
+          const masked = raw.replace(/<table\b[\s\S]*?<\/table>/gi, (t) => {
+            const k = `__TBL_${tbls.length}__`;
+            tbls.push(t);
+            return k;
+          });
+          const unmask = (s) => String(s || '').replace(/__TBL_(\d+)__/g, (_, i) => tbls[Number(i)] || '');
+
+          const stmtRegex = /(?:^|\n)\s*(\*?)([a-dA-D])\s*[).](\*?)\s*/g;
+          const matches = [...masked.matchAll(stmtRegex)];
+          let qText = masked;
           let statements = ['a', 'b', 'c', 'd'].map((label, i) => ({
             label,
             text: '',
-            answer: preset && preset[i] !== null ? preset[i] : true
+            answer: preset && preset[i] !== null ? preset[i] : false
           }));
 
           if (matches.length >= 2) {
-            qText = raw.slice(0, matches[0].index).trim();
+            qText = masked.slice(0, matches[0].index).trim();
             matches.slice(0, 4).forEach((m, i) => {
               const start = m.index + m[0].length;
-              const end = i + 1 < matches.length ? matches[i + 1].index : raw.length;
-              const label = m[2].toLowerCase();
-              const idx = ['a', 'b', 'c', 'd'].indexOf(label);
-              const target = idx >= 0 ? idx : i;
-              statements[target] = {
-                label: ['a', 'b', 'c', 'd'][target],
-                text: raw.slice(start, end).trim().replace(/\s+/g, ' '),
-                answer: m[1] === '*' ? true : (preset && preset[target] !== null ? preset[target] : false)
+              const end = i + 1 < matches.length ? matches[i + 1].index : masked.length;
+              const target = ['a', 'b', 'c', 'd'].indexOf(m[2].toLowerCase());
+              const slot = target >= 0 ? target : i;
+              statements[slot] = {
+                label: ['a', 'b', 'c', 'd'][slot],
+                text: unmask(masked.slice(start, end).trim().replace(/\s+/g, ' ')),
+                answer: (m[1] === '*' || m[3] === '*') ? true : (preset && preset[slot] !== null ? preset[slot] : false)
               };
             });
           }
 
+          // Smart Fallback: nếu 4 ý rỗng nhưng cuối đề có >= 4 dòng thường (loại trừ <table>)
+          const filledCount = statements.filter((s) => s.text.trim() !== '').length;
+          if (filledCount === 0) {
+            const unmaskedText = unmask(qText);
+            const fallback = splitLastFourLines(unmaskedText);
+            if (fallback) {
+              qText = fallback.stem;
+              statements = ['a', 'b', 'c', 'd'].map((label, i) => ({
+                label,
+                text: fallback.lines[i],
+                answer: preset && preset[i] !== null ? preset[i] : false
+              }));
+              autoSplit = true;
+            } else {
+              warning = 'Chưa tách được 4 ý a-b-c-d';
+            }
+          } else if (filledCount < 4) {
+            warning = `Mới tách được ${filledCount}/4 ý a-d`;
+          }
+
           return {
-            id: App.UI.uid('ds'),
-            text: qText,
+            id: `ds_${idx + 1}`,
+            text: unmask(qText),
             image: '',
-            statements
+            statements,
+            autoSplit,
+            warning
           };
         }
 
-        function parseTlnBlock(block, tlnMap) {
+        function parseTlnBlock(block, idx, tlnMap) {
           let raw = block.raw;
           let answer = tlnMap[block.num] !== undefined ? String(tlnMap[block.num]) : '';
           const ansMatch = raw.match(/(?:^|\n)\s*(?:Đáp\s*án|ĐS|Đ\/S|Kết\s*quả|KQ)\s*[:\-]?\s*([^\n]+)/i);
@@ -1645,49 +2098,51 @@
             answer = ansMatch[1].trim();
             raw = raw.replace(ansMatch[0], '').trim();
           }
-          return {
-            id: App.UI.uid('tln'),
-            text: raw,
-            image: '',
-            answer
-          };
+          return { id: `tln_${idx + 1}`, text: raw, image: '', answer, warning: answer ? '' : 'Chưa có đáp án' };
         }
 
         function parseText(inputText) {
-          const clean = String(inputText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+          const clean = String(inputText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\u00a0/g, ' ').trim();
+          lastRawText = clean;
           if (!clean) return { tn: [], ds: [], tln: [] };
 
           const { mainText, tnMap, dsMap, tlnMap } = parseTrailingAnswerTable(clean);
 
-          // Tách 3 PHẦN I / II / III
-          const sec1 = mainText.search(/(?:^|\n)\s*PHẦN\s+(?:I|1)\b/i);
-          const sec2 = mainText.search(/(?:^|\n)\s*PHẦN\s+(?:II|2)\b/i);
-          const sec3 = mainText.search(/(?:^|\n)\s*PHẦN\s+(?:III|3)\b/i);
+          // Khóa chặt regex tiêu đề phần — chỉ dòng tiêu đề đứng riêng biệt, không bắt nhầm chữ trong thân câu
+          const lines = mainText.split('\n');
+          const secMarks = [];
+          const reP1 = /^\s*(?:PHẦN|Phần)\s*(?:I(?!I)|1(?!\d))\b/;
+          const reP2 = /^\s*(?:PHẦN|Phần)\s*(?:II(?!I)|2(?!\d))\b/;
+          const reP3 = /^\s*(?:PHẦN|Phần)\s*(?:III|3(?!\d))\b/;
 
-          const sections = [];
-          if (sec1 >= 0) sections.push({ type: 'tn', pos: sec1 });
-          if (sec2 >= 0) sections.push({ type: 'ds', pos: sec2 });
-          if (sec3 >= 0) sections.push({ type: 'tln', pos: sec3 });
-          sections.sort((a, b) => a.pos - b.pos);
+          let inTbl = false;
+          lines.forEach((line, idx) => {
+            if (/<table\b/i.test(line)) inTbl = true;
+            if (!inTbl) {
+              if (reP3.test(line)) secMarks.push({ type: 'tln', idx });
+              else if (reP2.test(line)) secMarks.push({ type: 'ds', idx });
+              else if (reP1.test(line)) secMarks.push({ type: 'tn', idx });
+            }
+            if (/<\/table>/i.test(line)) inTbl = false;
+          });
 
           let tnText = '', dsText = '', tlnText = '';
-          if (sections.length) {
-            sections.forEach((sec, i) => {
-              const end = i + 1 < sections.length ? sections[i + 1].pos : mainText.length;
-              const body = mainText.slice(sec.pos, end).replace(/^.*?(?:\n|$)/, '').trim();
-              if (sec.type === 'tn') tnText += '\n' + body;
-              if (sec.type === 'ds') dsText += '\n' + body;
-              if (sec.type === 'tln') tlnText += '\n' + body;
+          if (secMarks.length) {
+            secMarks.forEach((m, i) => {
+              const end = i + 1 < secMarks.length ? secMarks[i + 1].idx : lines.length;
+              const body = lines.slice(m.idx + 1, end).join('\n').trim();
+              if (m.type === 'tn') tnText += '\n' + body;
+              if (m.type === 'ds') dsText += '\n' + body;
+              if (m.type === 'tln') tlnText += '\n' + body;
             });
           } else {
-            // Không ghi tiêu đề PHẦN -> mặc định tách vào Phần I
             tnText = mainText;
           }
 
           return {
-            tn: splitQuestionBlocks(tnText).map((b) => parseTnBlock(b, tnMap)),
-            ds: splitQuestionBlocks(dsText).map((b) => parseDsBlock(b, dsMap)),
-            tln: splitQuestionBlocks(tlnText).map((b) => parseTlnBlock(b, tlnMap))
+            tn: splitQuestionBlocks(tnText).map((b, i) => parseTnBlock(b, i, tnMap)),
+            ds: splitQuestionBlocks(dsText).map((b, i) => parseDsBlock(b, i, dsMap)),
+            tln: splitQuestionBlocks(tlnText).map((b, i) => parseTlnBlock(b, i, tlnMap))
           };
         }
 
@@ -1695,50 +2150,48 @@
           if (!raw || typeof raw !== 'object') return null;
           const now = new Date().toISOString();
           const parts = raw.parts || {};
-
           const tnSource = Array.isArray(parts.tn) ? parts.tn : (Array.isArray(raw.tn) ? raw.tn : []);
           const dsSource = Array.isArray(parts.ds) ? parts.ds : (Array.isArray(raw.ds) ? raw.ds : []);
           const tlnSource = Array.isArray(parts.tln) ? parts.tln : (Array.isArray(raw.tln) ? raw.tln : []);
 
-          const tn = tnSource.map((q) => {
+          const tn = tnSource.map((q, idx) => {
             let ans = q.answer;
             if (typeof ans === 'string') ans = letterToIdx(ans);
             if (typeof ans !== 'number' || ans < 0 || ans > 3) ans = 0;
             const opts = Array.isArray(q.options) ? q.options.slice(0, 4) : ['', '', '', ''];
             while (opts.length < 4) opts.push('');
             return {
-              id: q.id || App.UI.uid('tn'),
+              id: q.id || `tn_${idx + 1}`,
               text: String(q.text ?? q.q ?? '').trim(),
               image: String(q.image || ''),
               options: opts.map((x) => String(x ?? '')),
-              answer: ans
+              answer: ans,
+              warning: q.warning || ''
             };
           });
 
-          const ds = dsSource.map((q) => {
+          const ds = dsSource.map((q, idx) => {
             const src = Array.isArray(q.statements) ? q.statements : (Array.isArray(q.items) ? q.items : []);
-            const labels = ['a', 'b', 'c', 'd'];
-            const statements = labels.map((lb, idx) => {
-              const found = src[idx] || {};
-              return {
-                label: found.label || lb,
-                text: String(found.text ?? '').trim(),
-                answer: Boolean(found.answer)
-              };
+            const statements = ['a', 'b', 'c', 'd'].map((lb, si) => {
+              const found = src[si] || {};
+              return { label: found.label || lb, text: String(found.text ?? '').trim(), answer: Boolean(found.answer) };
             });
             return {
-              id: q.id || App.UI.uid('ds'),
+              id: q.id || `ds_${idx + 1}`,
               text: String(q.text ?? q.q ?? '').trim(),
               image: String(q.image || ''),
-              statements
+              statements,
+              autoSplit: Boolean(q.autoSplit),
+              warning: q.warning || ''
             };
           });
 
-          const tln = tlnSource.map((q) => ({
-            id: q.id || App.UI.uid('tln'),
+          const tln = tlnSource.map((q, idx) => ({
+            id: q.id || `tln_${idx + 1}`,
             text: String(q.text ?? q.q ?? '').trim(),
             image: String(q.image || ''),
-            answer: String(q.answer ?? '').trim()
+            answer: String(q.answer ?? '').trim(),
+            warning: q.warning || ''
           }));
 
           const subjectVal = raw.subject || raw.subjectId || 'toan';
@@ -1773,24 +2226,9 @@
             password: '',
             allowStudentShuffle: true,
             parts: {
-              tn: [
-                { id: 'tn1', text: 'Đạo hàm của hàm số y = x³ - 3x là:', options: ['y\' = 3x² - 3', 'y\' = 3x² + 3', 'y\' = x² - 3', 'y\' = 3x - 3'], answer: 0 }
-              ],
-              ds: [
-                {
-                  id: 'ds1',
-                  text: 'Cho hàm số f(x) = x² - 4x + 3. Xét các mệnh đề:',
-                  statements: [
-                    { label: 'a', text: 'f\'(x) = 2x - 4', answer: true },
-                    { label: 'b', text: 'Hàm số đạt cực đại tại x = 2', answer: false },
-                    { label: 'c', text: 'Giá trị nhỏ nhất là -1', answer: true },
-                    { label: 'd', text: 'Phương trình f(x) = 0 vô nghiệm', answer: false }
-                  ]
-                }
-              ],
-              tln: [
-                { id: 'tln1', text: 'Nghiệm dương của phương trình x² - 9 = 0 là:', answer: '3' }
-              ]
+              tn: [{ id: 'tn_1', text: 'Đạo hàm của hàm số y = x³ - 3x là:', options: ['y\' = 3x² - 3', 'y\' = 3x² + 3', 'y\' = x² - 3', 'y\' = 3x - 3'], answer: 0 }],
+              ds: [{ id: 'ds_1', text: 'Cho hàm số f(x) = x² - 4x + 3. Xét các mệnh đề:', statements: [{ label: 'a', text: 'f\'(x) = 2x - 4', answer: true }, { label: 'b', text: 'Hàm số đạt cực đại tại x = 2', answer: false }, { label: 'c', text: 'Giá trị nhỏ nhất là -1', answer: true }, { label: 'd', text: 'Phương trình f(x) = 0 vô nghiệm', answer: false }] }],
+              tln: [{ id: 'tln_1', text: 'Nghiệm dương của phương trình x² - 9 = 0 là:', answer: '3' }]
             }
           };
         }
@@ -1809,9 +2247,12 @@
           readDocx,
           readPdf,
           parseText,
+          extractDocxFromXml,
+          splitLastFourLines,
           normalizeExam,
           compressImage,
-          downloadSampleJson
+          downloadSampleJson,
+          getLastRawText: () => lastRawText
         };
       })();
 
@@ -2639,7 +3080,10 @@
             listHtml = p.tn.map((q, i) => `
               <div class="q-editor-card">
                 <div class="q-editor-head">
-                  <strong>Câu ${i + 1} (Phần I — TN)</strong>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                    <strong>Câu ${i + 1} (Phần I — TN)</strong>
+                    ${q.warning ? `<span class="warn-badge">⚠ ${esc(q.warning)}</span>` : ''}
+                  </div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
                     <label class="btn btn-secondary btn-sm" style="cursor:pointer">
                       🖼 Ảnh
@@ -2665,8 +3109,14 @@
             listHtml = p.ds.map((q, i) => `
               <div class="q-editor-card">
                 <div class="q-editor-head">
-                  <strong>Câu ${i + 1} (Phần II — Đúng/Sai)</strong>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                    <strong>Câu ${i + 1} (Phần II — Đúng/Sai)</strong>
+                    ${q.autoSplit ? `<span class="warn-badge">Tự tách 4 dòng cuối</span>` : ''}
+                    ${q.warning ? `<span class="warn-badge">⚠ ${esc(q.warning)}</span>` : ''}
+                  </div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <button class="btn btn-secondary btn-sm" data-ds-split="${i}" title="Tách 4 dòng cuối của đề thành ý a-d">⤓ Tách 4 dòng cuối</button>
+                    <button class="btn btn-secondary btn-sm" data-ds-merge="${i}" title="Gộp 4 ý a-d trở lại vào đề">⤒ Gộp lại</button>
                     <label class="btn btn-secondary btn-sm" style="cursor:pointer">
                       🖼 Ảnh
                       <input type="file" accept="image/*" hidden data-img-part="ds" data-img-idx="${i}" />
@@ -2709,7 +3159,20 @@
             `).join('');
           }
 
+          const warnCount = [...p.tn, ...p.ds, ...p.tln].filter((x) => x.warning).length;
+          const rawPreview = App.Parser.getLastRawText();
           content().innerHTML = `
+            <div class="parse-log-bar">
+              <div>
+                <strong>📋 Nhật ký bóc tách:</strong>
+                Đã đọc <strong>${p.tn.length}</strong> câu Phần I ·
+                <strong>${p.ds.length}</strong> câu Phần II ·
+                <strong>${p.tln.length}</strong> câu Phần III
+                ${warnCount ? `· <span class="warn-badge">⚠ ${warnCount} câu cần soát</span>` : '· <span style="color:var(--success);font-weight:700">✓ Sạch đẹp</span>'}
+              </div>
+              ${rawPreview ? `<button class="btn btn-secondary btn-sm" id="w-toggle-raw">Xem văn bản thô từ file</button>` : ''}
+              ${rawPreview ? `<pre class="parse-raw-box" id="w-raw-box" style="display:none">${esc(rawPreview)}</pre>` : ''}
+            </div>
             <div class="wizard-card glass">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
                 <div class="part-tabs">
@@ -2725,6 +3188,50 @@
           `;
 
           // Bindings
+          const rawBtn = document.getElementById('w-toggle-raw');
+          if (rawBtn) {
+            rawBtn.addEventListener('click', () => {
+              const box = document.getElementById('w-raw-box');
+              if (!box) return;
+              const showing = box.style.display !== 'none';
+              box.style.display = showing ? 'none' : 'block';
+              rawBtn.textContent = showing ? 'Xem văn bản thô từ file' : 'Ẩn văn bản thô';
+            });
+          }
+          content().querySelectorAll('[data-ds-split]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              App.Sound.click();
+              const q = p.ds[Number(btn.dataset.dsSplit)];
+              const res = App.Parser.splitLastFourLines(q.text);
+              if (!res) {
+                App.UI.toast('Cần ít nhất 4 dòng văn bản thường ở cuối đề (ngoài bảng) để tách.', 'warning');
+                return;
+              }
+              q.text = res.stem;
+              q.statements = ['a', 'b', 'c', 'd'].map((lb, si) => ({
+                label: lb,
+                text: res.lines[si],
+                answer: q.statements[si]?.answer || false
+              }));
+              q.autoSplit = true;
+              q.warning = '';
+              renderStep2();
+              App.UI.toast('Đã tách 4 dòng cuối thành a–d!', 'success');
+            });
+          });
+          content().querySelectorAll('[data-ds-merge]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              App.Sound.click();
+              const q = p.ds[Number(btn.dataset.dsMerge)];
+              const extra = q.statements.map((s) => s.text).filter(Boolean);
+              if (!extra.length) return;
+              q.text = (q.text ? q.text + '\n' : '') + extra.join('\n');
+              q.statements = ['a', 'b', 'c', 'd'].map((lb, si) => ({ label: lb, text: '', answer: q.statements[si]?.answer || false }));
+              q.autoSplit = false;
+              q.warning = 'Đã gộp lại — bấm "Tách 4 dòng cuối" hoặc nhập tay';
+              renderStep2();
+            });
+          });
           content().querySelectorAll('[data-part]').forEach((btn) => {
             btn.addEventListener('click', () => { App.Sound.click(); draft.activePart = btn.dataset.part; renderStep2(); updateHeaderAndFooter(); });
           });
@@ -3898,7 +4405,7 @@
 
               qHtml += `
                 <article class="q-card ${cardCls}" id="q-tn-${i}" data-rev-sound="${rev ? (rev.isCorrect ? 'ok' : 'bad') : ''}">
-                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${esc(q.text)}</div>
+                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${App.UI.renderRichText(q.text)}</div>
                   ${q.image ? `<img class="q-photo" src="${esc(q.image)}" alt="Hình minh họa" />` : ''}
                   <div class="opt-list">
                     ${['A', 'B', 'C', 'D'].map((lb, oi) => {
@@ -3935,7 +4442,7 @@
 
               qHtml += `
                 <article class="q-card ${cardCls}" id="q-ds-${i}" data-rev-sound="${rev ? (rev.isCorrect ? 'ok' : 'bad') : ''}">
-                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${esc(q.text)}</div>
+                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${App.UI.renderRichText(q.text)}</div>
                   ${q.image ? `<img class="q-photo" src="${esc(q.image)}" alt="Hình minh họa" />` : ''}
                   ${(q.statements || []).map((st, si) => {
                     const val = pMap[si];
@@ -3968,7 +4475,7 @@
 
               qHtml += `
                 <article class="q-card ${cardCls}" id="q-tln-${i}" data-rev-sound="${rev ? (rev.isCorrect ? 'ok' : 'bad') : ''}">
-                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${esc(q.text)}</div>
+                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${App.UI.renderRichText(q.text)}</div>
                   ${q.image ? `<img class="q-photo" src="${esc(q.image)}" alt="Hình minh họa" />` : ''}
                   <input class="field-input" data-tln-pick="${esc(q.id)}" value="${esc(val)}" placeholder="Nhập đáp án số hoặc từ ngắn..." ${isReview ? 'disabled' : ''} />
                   ${rev ? `<div style="margin-top:8px;font-size:0.82rem;font-weight:700;color:${rev.isCorrect ? 'var(--success)' : 'var(--danger)'}">${rev.isCorrect ? '✓ Chính xác!' : `✗ Chưa đúng — Đáp án chấp nhận: ${esc(rev.expected)}`}</div>` : ''}
@@ -4304,7 +4811,7 @@
               const cls = optionLayoutClass(q.options);
               bodyHtml += `
                 <div class="a4-q">
-                  <p class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${esc(q.text)}</p>
+                  <div class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${App.UI.renderRichText(q.text)}</div>
                   ${q.image ? `<img class="a4-q-img" src="${esc(q.image)}" alt="" />` : ''}
                   <div class="a4-opts ${cls}">
                     ${['A', 'B', 'C', 'D'].map((lb, oi) => `<div><strong>${lb}.</strong> ${esc(q.options[oi] || '')}</div>`).join('')}
@@ -4320,7 +4827,7 @@
             p.ds.forEach((q, i) => {
               bodyHtml += `
                 <div class="a4-q">
-                  <p class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${esc(q.text)}</p>
+                  <div class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${App.UI.renderRichText(q.text)}</div>
                   ${q.image ? `<img class="a4-q-img" src="${esc(q.image)}" alt="" />` : ''}
                   <ul class="a4-ds-list">
                     ${(q.statements || []).map((st) => `<li><strong>${esc(st.label)})</strong> ${esc(st.text)}</li>`).join('')}
@@ -4337,7 +4844,7 @@
             p.tln.forEach((q, i) => {
               bodyHtml += `
                 <div class="a4-q">
-                  <p class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${esc(q.text)}</p>
+                  <div class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${App.UI.renderRichText(q.text)}</div>
                   ${q.image ? `<img class="a4-q-img" src="${esc(q.image)}" alt="" />` : ''}
                   <div class="a4-tln-line">Trả lời: ..............................</div>
                 </div>
