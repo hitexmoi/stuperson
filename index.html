@@ -650,6 +650,55 @@
     }
     .print-toggle input { accent-color: var(--primary); width: 15px; height: 15px; margin: 0; }
 
+    /* [S1][S2][S3] Settings Modal & Smooth Theme Transitions */
+    html, body { transition: background-color 0.2s ease, color 0.2s ease; }
+    .btn-settings-global {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.05rem; cursor: pointer;
+    }
+    .settings-seg {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 4px; border-radius: 12px; background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .settings-seg-btn {
+      padding: 8px 6px; border: none; border-radius: 9px;
+      background: transparent; color: var(--text); font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .settings-seg-btn.active {
+      background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+    }
+    .settings-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0; border-top: 1px solid var(--border);
+    }
+    .settings-switch {
+      position: relative; width: 48px; height: 26px; flex-shrink: 0;
+      display: inline-block; cursor: pointer;
+    }
+    .settings-switch input { opacity: 0; width: 0; height: 0; }
+    .settings-slider {
+      position: absolute; inset: 0; border-radius: 999px;
+      background: #94a3b8; transition: background 0.2s ease;
+    }
+    .settings-slider::before {
+      content: ''; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px;
+      border-radius: 50%; background: #fff; transition: transform 0.2s ease;
+    }
+    .settings-switch input:checked + .settings-slider { background: var(--primary); }
+    .settings-switch input:checked + .settings-slider::before { transform: translateX(22px); }
+
+    /* [O1] Ẩn nút Cài đặt khi In & khóa nền trắng chữ đen cho A4 */
+    .print-overlay .btn-settings-global,
+    body.in-print-view .btn-settings-global {
+      display: none !important;
+    }
+    .print-page, .bubble-sheet, .a4-sheet {
+      background-color: #ffffff !important;
+      color: #111111 !important;
+    }
+
     .print-canvas {
       flex: 1; overflow-y: auto; padding: 22px 14px 42px;
       display: flex; flex-direction: column; align-items: center; gap: 20px;
@@ -808,7 +857,7 @@
         overflow: visible !important;
       }
       .topbar, .app-shell, .site-footer, #toast-root, .modal-backdrop,
-      .wizard-overlay, .exam-overlay, #confetti-canvas, .print-toolbar {
+      .wizard-overlay, .exam-overlay, #confetti-canvas, .print-toolbar, .btn-settings-global {
         display: none !important;
       }
       .print-overlay {
@@ -1186,6 +1235,178 @@
     /* =========================================================
        BẢNG HTML SẠCH (.rich-table), TEXTAREA ĐÁP ÁN & TIKTOK (Nhiệm vụ 3/3)
        ========================================================= */
+    /* [O1] Hình ảnh công thức & Lightbox phóng to */
+    .exam-img-wrap {
+      position: relative;
+      display: inline-block;
+      margin: 6px auto;
+      max-width: 100%;
+    }
+    .exam-formula-img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 6px;
+      cursor: zoom-in;
+      transition: transform 0.15s ease;
+    }
+    .exam-formula-img.inline-formula {
+      display: inline-block;
+      vertical-align: middle;
+      max-height: 42px;
+      margin: 0 4px;
+    }
+    .btn-remove-img {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.85);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+    }
+    [data-theme="dark"] .exam-formula-img {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 4px;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    }
+    /* [K1][K2][K3][K4] Pill thiếu công thức, kéo thả ảnh & PDF Cropper */
+    .missing-img-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 2px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.14);
+      color: #b45309;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .missing-img-pill {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fcd34d;
+    }
+    .missing-img-pill-rm {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .az-qcard.is-drop-over {
+      outline: 2px dashed var(--primary);
+      outline-offset: 2px;
+    }
+    .az-qcard.is-audit-highlight {
+      outline: 2px solid #f59e0b;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+    }
+    .az-qcard.is-active-q {
+      border-color: var(--primary);
+    }
+    .pdf-crop-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(15, 23, 42, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .pdf-crop-modal {
+      width: min(980px, 98vw);
+      max-height: 94vh;
+      background: var(--surface-solid);
+      color: var(--text);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+    .pdf-crop-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pdf-crop-stage {
+      flex: 1;
+      overflow: auto;
+      background: #334155;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      user-select: none;
+    }
+    .pdf-crop-canvas-wrap {
+      position: relative;
+      display: inline-block;
+      touch-action: none;
+      cursor: crosshair;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+    .pdf-crop-sel {
+      position: absolute;
+      border: 2px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.22);
+      pointer-events: none;
+    }
+    .pdf-crop-bar {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface-muted);
+    }
+
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .img-lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+      box-shadow: 0 16px 50px rgba(0,0,0,0.45);
+    }
+
     .rich-table-wrap {
       overflow-x: auto; max-width: 100%; margin: 8px 0;
       border-radius: 10px; border: 1px solid var(--border);
@@ -1308,6 +1529,111 @@
       .btn-label-mobile-hide { display: none; }
       .step-chip span.step-text { display: none; }
     }
+
+    /* [Q2] Thanh định dạng chữ nhanh PC + Mobile (chỉ trong trình sửa đề) */
+    .az-fmt-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      flex-shrink: 0;
+      z-index: 40;
+    }
+    .az-fmt-bar::-webkit-scrollbar { height: 4px; }
+    .az-fmt-bar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+    .az-fmt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 32px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .az-fmt-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .az-fmt-btn:active { transform: scale(0.95); }
+    .az-fmt-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      flex-shrink: 0;
+      margin: 0 2px;
+    }
+    .az-fmt-undo {
+      margin-left: auto;
+      font-size: 0.78rem;
+      padding: 0 10px;
+    }
+    @media (max-width: 960px) {
+      .az-fmt-bar {
+        display: none;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 6px 8px;
+        gap: 6px;
+        border-top: 1px solid var(--border-strong);
+        border-bottom: none;
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.16);
+        z-index: 950;
+      }
+      .az-fmt-bar.is-mobile-active { display: flex; }
+      .az-fmt-btn {
+        min-width: 38px;
+        height: 38px;
+        font-size: 0.95rem;
+      }
+    }
+
+    sub, sup {
+      font-size: 0.75em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.45em; }
+    sub { bottom: -0.2em; }
+    .az-opt-rich-preview {
+      flex: 1;
+      min-width: 0;
+      min-height: 24px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      cursor: text;
+      transition: background 0.12s ease;
+    }
+    .az-opt-rich-preview:hover {
+      background: var(--primary-soft);
+    }
+    .az-opt-rich-preview img { max-width: 100%; height: auto; border-radius: 6px; }
   </style>
 </head>
 <body>
@@ -1330,6 +1656,7 @@
       </div>
       <button class="btn btn-secondary btn-icon" id="btn-sound-toggle" title="Bật/tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">🔊</button>
       <button class="btn btn-secondary btn-icon" id="btn-theme-toggle" title="Chuyển sáng/tối" aria-label="Chuyển giao diện sáng tối">🌙</button>
+      <button type="button" class="btn btn-secondary btn-icon btn-settings-global" title="Cài đặt giao diện & âm thanh" aria-label="Cài đặt">⚙️</button>
       <div id="auth-area">
         <button class="btn btn-primary btn-sm" id="btn-google-login">
           <span>G</span>
@@ -1543,7 +1870,11 @@
          ========================================================= */
       App.Sound = (() => {
         let ctx = null;
-        let muted = localStorage.getItem(App.Config.keys.muted) === '1';
+        let muted = (() => {
+          const v = localStorage.getItem('stuperson_sound_enabled');
+          if (v !== null) return v === '0';
+          return localStorage.getItem(App.Config.keys.muted) === '1';
+        })();
 
         function ensureCtx() {
           if (muted) return null;
@@ -1575,10 +1906,12 @@
         }
 
         function updateButton() {
-          const btn = document.getElementById('btn-sound-toggle');
-          if (!btn) return;
-          btn.textContent = muted ? '🔇' : '🔊';
-          btn.title = muted ? 'Đang tắt âm thanh (bấm để bật)' : 'Đang bật âm thanh (bấm để tắt)';
+          ['btn-sound-toggle', 'ex-sound-sync', 'tt-sound'].forEach((id) => {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.textContent = muted ? '🔇' : '🔊';
+            btn.title = muted ? 'Đang tắt âm thanh (bấm để bật)' : 'Đang bật âm thanh (bấm để tắt)';
+          });
         }
 
         return {
@@ -1588,12 +1921,16 @@
             if (btn) btn.addEventListener('click', () => App.Sound.toggle());
           },
           isMuted: () => muted,
-          toggle() {
-            muted = !muted;
+          setMuted(nextMuted, silent = false) {
+            muted = Boolean(nextMuted);
+            localStorage.setItem('stuperson_sound_enabled', muted ? '0' : '1');
             localStorage.setItem(App.Config.keys.muted, muted ? '1' : '0');
             updateButton();
             if (!muted) this.click();
-            App.UI.toast(muted ? 'Đã tắt âm thanh' : 'Đã bật âm thanh', 'info');
+            if (!silent) App.UI.toast(muted ? 'Đã tắt âm thanh' : 'Đã bật âm thanh', 'info');
+          },
+          toggle() {
+            this.setMuted(!muted);
           },
           click() { tone(620, 0.06, 'triangle', 0.045, 0, 520); },
           correct() {
@@ -1624,24 +1961,52 @@
          3. App.Theme
          ========================================================= */
       App.Theme = (() => {
-        function apply(theme) {
+        let mode = 'auto';
+        let mq = null;
+
+        function resolveEffective(m) {
+          if (m === 'light' || m === 'dark') return m;
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          return prefersDark ? 'dark' : 'light';
+        }
+
+        function applyEffective(theme) {
           document.documentElement.setAttribute('data-theme', theme);
+          document.body && document.body.setAttribute('data-theme', theme);
           localStorage.setItem(App.Config.keys.theme, theme);
           const btn = document.getElementById('btn-theme-toggle');
           if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
           const meta = document.getElementById('meta-theme-color');
           if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1020' : '#4f46e5');
         }
+
+        function setMode(nextMode) {
+          mode = (nextMode === 'light' || nextMode === 'dark' || nextMode === 'auto') ? nextMode : 'auto';
+          localStorage.setItem('stuperson_theme_mode', mode);
+          applyEffective(resolveEffective(mode));
+        }
+
         return {
           init() {
-            const saved = localStorage.getItem(App.Config.keys.theme);
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            apply(saved || (prefersDark ? 'dark' : 'light'));
+            const savedMode = localStorage.getItem('stuperson_theme_mode');
+            const legacy = localStorage.getItem(App.Config.keys.theme);
+            mode = (savedMode === 'light' || savedMode === 'dark' || savedMode === 'auto')
+              ? savedMode
+              : (legacy === 'light' || legacy === 'dark' ? legacy : 'auto');
+            applyEffective(resolveEffective(mode));
+            if (window.matchMedia) {
+              mq = window.matchMedia('(prefers-color-scheme: dark)');
+              const onChange = () => { if (mode === 'auto') applyEffective(resolveEffective('auto')); };
+              if (mq.addEventListener) mq.addEventListener('change', onChange);
+              else if (mq.addListener) mq.addListener(onChange);
+            }
             const btn = document.getElementById('btn-theme-toggle');
             if (btn) btn.addEventListener('click', () => { App.Sound.click(); this.toggle(); });
           },
           get: () => document.documentElement.getAttribute('data-theme') || 'light',
-          toggle() { apply(this.get() === 'dark' ? 'light' : 'dark'); }
+          getMode: () => mode,
+          setMode,
+          toggle() { setMode(this.get() === 'dark' ? 'light' : 'dark'); }
         };
       })();
 
@@ -1665,20 +2030,35 @@
             .replace(/'/g, '&#39;');
         }
 
-        function toast(message, type = 'info', duration = 3000) {
+        function toast(message, type = 'info', duration = 3000, action = null) {
           const root = document.getElementById('toast-root');
           if (!root) return;
           const icons = { success: '✅', error: '⚠️', warning: '⏰', info: '💡' };
           const el = document.createElement('div');
           el.className = `toast ${type}`;
-          el.innerHTML = `<span>${icons[type] || '💡'}</span><span>${escapeHtml(message)}</span>`;
-          root.appendChild(el);
-          setTimeout(() => {
+          const dismiss = () => {
+            if (!el.parentNode) return;
             el.style.opacity = '0';
             el.style.transform = 'translateX(16px)';
             el.style.transition = 'all 0.2s ease';
             setTimeout(() => el.remove(), 220);
-          }, duration);
+          };
+          el.innerHTML = `<span>${icons[type] || '💡'}</span><span>${escapeHtml(message)}</span>`;
+          if (action && action.label && typeof action.onClick === 'function') {
+            const actBtn = document.createElement('button');
+            actBtn.type = 'button';
+            actBtn.className = 'btn btn-secondary btn-sm';
+            actBtn.style.cssText = 'margin-left:8px;padding:3px 9px;font-size:0.76rem;white-space:nowrap;flex-shrink:0';
+            actBtn.textContent = action.label;
+            actBtn.addEventListener('click', () => {
+              App.Sound.click();
+              action.onClick();
+              dismiss();
+            });
+            el.appendChild(actBtn);
+          }
+          root.appendChild(el);
+          setTimeout(dismiss, duration);
         }
 
         function closeModal() {
@@ -1846,12 +2226,12 @@
 
         function sanitizeRichHtml(raw) {
           const s = mergeInlineTags(String(raw ?? ''));
-          if (!/<\s*(table|thead|tbody|tr|td|th|br|b|strong|i|em|u|sup|sub)\b/i.test(s)) {
+          if (!/<\s*(table|thead|tbody|tr|td|th|br|b|strong|i|em|u|sup|sub|img)\b/i.test(s)) {
             return escapeHtml(s).replace(/\n/g, '<br>');
           }
           // Loại bỏ script/style/iframe hoàn toàn kèm nội dung
           const stripped = s.replace(/<\s*(script|style|iframe)[^>]*>[\s\S]*?<\/\s*\1\s*>/gi, '');
-          const allowed = new Set(['table', 'thead', 'tbody', 'tr', 'th', 'td', 'br', 'b', 'strong', 'i', 'em', 'u', 'sup', 'sub']);
+          const allowed = new Set(['table', 'thead', 'tbody', 'tr', 'th', 'td', 'br', 'b', 'strong', 'i', 'em', 'u', 'sup', 'sub', 'img']);
           const tokens = stripped.split(/(<[^>]+>)/g);
           let out = tokens.map((tok) => {
             if (!tok.startsWith('<') || !tok.endsWith('>')) return escapeHtml(tok);
@@ -1863,6 +2243,11 @@
             if (close) return `</${tag}>`;
             let attrs = '';
             if (tag === 'table') attrs = ' class="rich-table"';
+            if (tag === 'img') {
+              const sm = m[3].match(/\bsrc\s*=\s*["'](data:image\/[^"']+)["']/i);
+              if (!sm) return '';
+              return `<img class="exam-formula-img" src="${escapeHtml(sm[1])}" alt="Hình minh họa" />`;
+            }
             if (tag === 'td' || tag === 'th') {
               const cs = m[3].match(/\bcolspan\s*=\s*["']?(\d{1,2})["']?/i);
               const rs = m[3].match(/\browspan\s*=\s*["']?(\d{1,2})["']?/i);
@@ -1873,6 +2258,160 @@
           }).join('');
           out = out.replace(/<table\b[\s\S]*?<\/table>/gi, (tbl) => `<div class="rich-table-wrap">${tbl.replace(/\n/g, '')}</div>`);
           return out.replace(/\n/g, '<br>');
+        }
+
+        function showSettingsModal() {
+          const curMode = App.Theme.getMode ? App.Theme.getMode() : App.Theme.get();
+          const soundOn = !App.Sound.isMuted();
+          let autoChemOn = true;
+          try { autoChemOn = localStorage.getItem('stuperson_auto_chem_norm') !== '0'; } catch (_) {}
+          modal({
+            title: '⚙️ Cài đặt hệ thống',
+            html: `
+              <div style="margin-bottom:14px">
+                <div style="font-size:0.86rem;font-weight:700;margin-bottom:8px">Giao diện (Theme)</div>
+                <div class="settings-seg" role="group" aria-label="Chọn giao diện">
+                  <button type="button" class="settings-seg-btn ${curMode === 'light' ? 'active' : ''}" data-set-theme="light">☀️ Sáng</button>
+                  <button type="button" class="settings-seg-btn ${curMode === 'dark' ? 'active' : ''}" data-set-theme="dark">🌙 Tối</button>
+                  <button type="button" class="settings-seg-btn ${curMode === 'auto' ? 'active' : ''}" data-set-theme="auto">🖥️ Tự động</button>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div>
+                  <div style="font-size:0.86rem;font-weight:700">Âm thanh hiệu ứng</div>
+                  <div style="font-size:0.78rem;color:var(--text-muted)">Âm thanh chọn đáp án, đúng/sai và hoàn thành bài thi</div>
+                </div>
+                <label class="settings-switch" title="Bật/tắt âm thanh">
+                  <input type="checkbox" id="settings-sound-chk" ${soundOn ? 'checked' : ''} />
+                  <span class="settings-slider"></span>
+                </label>
+              </div>
+              <div id="settings-sound-label" style="text-align:right;font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-top:-6px;margin-bottom:12px">${soundOn ? 'BẬT (🔊)' : 'TẮT (🔇)'}</div>
+              <div class="settings-row">
+                <div>
+                  <div style="font-size:0.86rem;font-weight:700">Tự hạ chỉ số Hóa/Toán</div>
+                  <div style="font-size:0.78rem;color:var(--text-muted)">Tự chuẩn hóa H₂O, Ca(OH)₂, →, ⇌ khi nạp/dán đề Hóa, Lý, Sinh, Toán</div>
+                </div>
+                <label class="settings-switch" title="Bật/tắt tự hạ chỉ số Hóa/Toán">
+                  <input type="checkbox" id="settings-autochem-chk" ${autoChemOn ? 'checked' : ''} />
+                  <span class="settings-slider"></span>
+                </label>
+              </div>
+              <div id="settings-autochem-label" style="text-align:right;font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-top:-6px">${autoChemOn ? 'BẬT' : 'TẮT'}</div>
+            `,
+            actions: [{ label: 'Đóng', className: 'btn-primary' }]
+          });
+
+          document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const m = btn.dataset.setTheme;
+              App.Theme.setMode(m);
+              document.querySelectorAll('[data-set-theme]').forEach((b) => b.classList.toggle('active', b === btn));
+              App.Sound.click();
+            });
+          });
+          const chk = document.getElementById('settings-sound-chk');
+          const lbl = document.getElementById('settings-sound-label');
+          if (chk) {
+            chk.addEventListener('change', () => {
+              App.Sound.setMuted(!chk.checked, true);
+              if (lbl) lbl.textContent = chk.checked ? 'BẬT (🔊)' : 'TẮT (🔇)';
+            });
+          }
+          const chemChk = document.getElementById('settings-autochem-chk');
+          const chemLbl = document.getElementById('settings-autochem-label');
+          if (chemChk) {
+            chemChk.addEventListener('change', () => {
+              try { localStorage.setItem('stuperson_auto_chem_norm', chemChk.checked ? '1' : '0'); } catch (_) {}
+              if (chemLbl) chemLbl.textContent = chemChk.checked ? 'BẬT' : 'TẮT';
+            });
+          }
+        }
+
+        document.addEventListener('click', (e) => {
+          const btn = e.target && e.target.closest && e.target.closest('.btn-settings-global');
+          if (btn) {
+            e.preventDefault();
+            e.stopPropagation();
+            App.Sound.click();
+            showSettingsModal();
+          }
+        });
+
+        function openLightbox(src) {
+          if (!src) return;
+          const old = document.querySelector('.img-lightbox');
+          if (old) old.remove();
+          const ov = document.createElement('div');
+          ov.className = 'img-lightbox';
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = 'Xem ảnh phóng to';
+          ov.appendChild(img);
+          const closeLb = () => { ov.remove(); document.removeEventListener('keydown', onEsc); };
+          const onEsc = (e) => { if (e.key === 'Escape') closeLb(); };
+          ov.addEventListener('click', closeLb);
+          document.addEventListener('keydown', onEsc);
+          document.body.appendChild(ov);
+        }
+
+        document.addEventListener('click', (e) => {
+          const img = e.target && e.target.closest && e.target.closest('img.exam-formula-img');
+          if (img && img.src) {
+            e.stopPropagation();
+            openLightbox(img.src);
+          }
+        });
+
+        function renderMediaTokens(raw, mediaStore = null, editable = false) {
+          const store = mediaStore || {};
+          let text = String(raw ?? '')
+            .replace(/\[!sub:\$([^\$]+)\$\]/gi, '<sub>$1</sub>')
+            .replace(/\[!sup:\$([^\$]+)\$\]/gi, '<sup>$1</sup>');
+          const placeholders = [];
+          text = text.replace(/(?:\[img:\$?(img_\w+)\$?\]|<img\s+[^>]*src="([^"]+)"[^>]*>)/gi, (_, key, directSrc) => {
+            const cleanKey = key ? String(key).replace(/^\$|\$$/g, '') : '';
+            const src = key
+              ? (store[cleanKey] || store[key] || store['$' + cleanKey] || store['$' + cleanKey + '$'] || '')
+              : (directSrc || '');
+            if (!src) {
+              if (!key) return '';
+              const ph = `@@IMGPH_${placeholders.length}@@`;
+              placeholders.push(`<span class="missing-img-pill">⚠ Thiếu ảnh [${escapeHtml(key)}]</span>`);
+              return ph;
+            }
+            const safeSrc = escapeHtml(src);
+            const safeKey = escapeHtml(key || '');
+            const rmBtn = editable && key ? `<button type="button" class="btn-remove-img" data-rm-img="${safeKey}" title="Xóa ảnh">×</button>` : '';
+            const html = `<div class="exam-img-wrap" data-img-key="${safeKey}"><img class="exam-formula-img" src="${safeSrc}" alt="Hình câu hỏi">${rmBtn}</div>`;
+            const ph = `@@IMGPH_${placeholders.length}@@`;
+            placeholders.push(html);
+            return ph;
+          });
+          text = text.replace(/\[THIEU_ANH_CONG_THUC\]/g, () => {
+            const pillHtml = editable
+              ? `<span class="missing-img-pill" data-open-pdf-crop="1" title="Bấm để mở Cắt từ PDF hoặc nhấn Ctrl+V dán ảnh">⚠ Thiếu công thức/hình Word — bấm chọn rồi Ctrl+V dán ảnh hoặc Cắt từ PDF<button type="button" class="missing-img-pill-rm" data-rm-missing="1" title="Xóa cảnh báo">×</button></span>`
+              : `<span class="missing-img-pill">⚠ Thiếu công thức/hình</span>`;
+            const ph = `@@IMGPH_${placeholders.length}@@`;
+            placeholders.push(pillHtml);
+            return ph;
+          });
+          let out = sanitizeRichHtml(text);
+          placeholders.forEach((h, i) => {
+            out = out.replace(`@@IMGPH_${i}@@`, h);
+          });
+          return out;
+        }
+
+        function renderRichContent(raw, mediaStore = null, editable = false) {
+          const s = String(raw ?? '');
+          if (/(?:\[img:\$?|\[!sub:\$|\[!sup:\$|\[THIEU_ANH_CONG_THUC\]|<img\s+)/i.test(s)) {
+            return renderMediaTokens(s, mediaStore, editable);
+          }
+          return sanitizeRichHtml(s);
+        }
+        function renderRichText(raw, mediaStore = null, editable = false) {
+          return renderRichContent(raw, mediaStore, editable);
         }
 
         return {
@@ -1889,7 +2428,11 @@
           mergeInlineTags,
           stripHtml,
           sanitizeRichHtml,
-          renderRichText: sanitizeRichHtml,
+          renderRichContent,
+          renderRichText,
+          renderMediaTokens,
+          openLightbox,
+          showSettingsModal,
           toast,
           modal,
           closeModal,
@@ -1907,6 +2450,20 @@
       App.Parser = (() => {
         const scriptCache = new Map();
         let lastRawText = '';
+        let lastMediaStore = {};
+
+        function extractMediaToStore(htmlOrText, store = {}) {
+          let nextIdx = Object.keys(store).reduce((mx, k) => {
+            const m = k.match(/^img_(\d+)$/);
+            return m ? Math.max(mx, parseInt(m[1], 10)) : mx;
+          }, 0);
+          return String(htmlOrText ?? '').replace(/<img\s+[^>]*src="(data:image\/[^"]+)"[^>]*>/gi, (_, dataUrl) => {
+            nextIdx++;
+            const key = `img_${nextIdx}`;
+            store[key] = dataUrl;
+            return `\n[img:$${key}$]\n`;
+          });
+        }
 
         function loadScript(src) {
           if (scriptCache.has(src)) return scriptCache.get(src);
@@ -1925,29 +2482,33 @@
           return p;
         }
 
-        function compressImage(file, maxSide = 1280, quality = 0.82) {
+        function compressImage(fileOrUrl, maxSide = 1280, quality = 0.82) {
+          const fromDataUrl = (src) => new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+              let { width, height } = img;
+              if (width > maxSide || height > maxSide) {
+                if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; }
+                else { width = Math.round((width * maxSide) / height); height = maxSide; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width; canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height);
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = () => reject(new Error('File ảnh không hợp lệ'));
+            img.src = src;
+          });
+          if (typeof fileOrUrl === 'string') {
+            return fromDataUrl(fileOrUrl).catch(() => fileOrUrl);
+          }
           return new Promise((resolve, reject) => {
             const reader = new FileReader();
-            reader.onload = () => {
-              const img = new Image();
-              img.onload = () => {
-                let { width, height } = img;
-                if (width > maxSide || height > maxSide) {
-                  if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; }
-                  else { width = Math.round((width * maxSide) / height); height = maxSide; }
-                }
-                const canvas = document.createElement('canvas');
-                canvas.width = width; canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height);
-                ctx.drawImage(img, 0, 0, width, height);
-                resolve(canvas.toDataURL('image/jpeg', quality));
-              };
-              img.onerror = () => reject(new Error('File ảnh không hợp lệ'));
-              img.src = reader.result;
-            };
+            reader.onload = () => fromDataUrl(reader.result).then(resolve, reject);
             reader.onerror = () => reject(new Error('Không đọc được file ảnh'));
-            reader.readAsDataURL(file);
+            reader.readAsDataURL(fileOrUrl);
           });
         }
 
@@ -2233,25 +2794,143 @@
           return out.join('\n').trim();
         }
 
+        function oMathChildren(node) {
+          if (!node || !node.childNodes) return '';
+          return Array.from(node.childNodes).map(oMathNodeToText).join('');
+        }
+
+        function oMathNodeToText(node) {
+          if (!node) return '';
+          if (node.nodeType === 3) return node.nodeValue || '';
+          const tag = (node.localName || node.nodeName || '').replace(/^.*:/, '').toLowerCase();
+          if (tag === 't') return node.textContent || '';
+          if (tag === 'f') {
+            const num = Array.from(node.childNodes).find((c) => (c.localName || '').toLowerCase() === 'num');
+            const den = Array.from(node.childNodes).find((c) => (c.localName || '').toLowerCase() === 'den');
+            return `(${oMathChildren(num)})/(${oMathChildren(den)})`;
+          }
+          if (tag === 'rad') {
+            const eNode = Array.from(node.childNodes).find((c) => (c.localName || '').toLowerCase() === 'e');
+            return `√(${oMathChildren(eNode)})`;
+          }
+          if (tag === 'ssub') {
+            const eNode = Array.from(node.childNodes).find((c) => (c.localName || '').toLowerCase() === 'e');
+            const sNode = Array.from(node.childNodes).find((c) => (c.localName || '').toLowerCase() === 'sub');
+            return `${oMathChildren(eNode)}<sub>${oMathChildren(sNode)}</sub>`;
+          }
+          if (tag === 'ssup') {
+            const eNode = Array.from(node.childNodes).find((c) => (c.localName || '').toLowerCase() === 'e');
+            const sNode = Array.from(node.childNodes).find((c) => (c.localName || '').toLowerCase() === 'sup');
+            return `${oMathChildren(eNode)}<sup>${oMathChildren(sNode)}</sup>`;
+          }
+          if (tag === 'ssubsup') {
+            const eNode = Array.from(node.childNodes).find((c) => (c.localName || '').toLowerCase() === 'e');
+            const subN = Array.from(node.childNodes).find((c) => (c.localName || '').toLowerCase() === 'sub');
+            const supN = Array.from(node.childNodes).find((c) => (c.localName || '').toLowerCase() === 'sup');
+            return `${oMathChildren(eNode)}<sub>${oMathChildren(subN)}</sub><sup>${oMathChildren(supN)}</sup>`;
+          }
+          return oMathChildren(node);
+        }
+
+        function preprocessDocxXml(docXml, relsXml = '') {
+          try {
+            const dp = new DOMParser();
+            const doc = dp.parseFromString(docXml, 'application/xml');
+            if (doc.getElementsByTagName('parsererror').length) return docXml;
+
+            const badRids = new Set();
+            if (relsXml) {
+              const rDoc = dp.parseFromString(relsXml, 'application/xml');
+              Array.from(rDoc.getElementsByTagName('Relationship')).forEach((rel) => {
+                const target = (rel.getAttribute('Target') || '').toLowerCase();
+                if (/\.(wmf|emf|bin)$/i.test(target)) {
+                  const id = rel.getAttribute('Id');
+                  if (id) badRids.add(id);
+                }
+              });
+            }
+
+            const W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+            const makeRun = (text) => {
+              const r = doc.createElementNS(W_NS, 'w:r');
+              const t = doc.createElementNS(W_NS, 'w:t');
+              t.setAttribute('xml:space', 'preserve');
+              t.textContent = text;
+              r.appendChild(t);
+              return r;
+            };
+
+            Array.from(doc.getElementsByTagName('*')).forEach((el) => {
+              const ln = (el.localName || el.nodeName || '').replace(/^.*:/, '').toLowerCase();
+              if (ln === 'omath' && el.parentNode) {
+                const expr = oMathNodeToText(el).trim() || el.textContent || '';
+                if (expr) el.parentNode.replaceChild(makeRun(expr), el);
+              }
+            });
+
+            Array.from(doc.getElementsByTagName('*')).forEach((el) => {
+              if (!el.parentNode) return;
+              const ln = (el.localName || el.nodeName || '').replace(/^.*:/, '').toLowerCase();
+              if (ln === 'object') {
+                el.parentNode.replaceChild(makeRun(' [THIEU_ANH_CONG_THUC] '), el);
+              } else if ((ln === 'blip' || ln === 'imagedata') && badRids.size) {
+                const rid = el.getAttribute('r:embed') || el.getAttribute('r:id') || el.getAttribute('id') || '';
+                if (rid && badRids.has(rid)) {
+                  el.parentNode.replaceChild(makeRun(' [THIEU_ANH_CONG_THUC] '), el);
+                }
+              }
+            });
+
+            return new XMLSerializer().serializeToString(doc);
+          } catch (_) {
+            return docXml;
+          }
+        }
+
         async function readDocx(file) {
           const buffer = await file.arrayBuffer();
+          let processedBuffer = buffer;
           try {
-            await loadScript(App.Config.cdn.jszip);
+            if (!window.JSZip) await loadScript(App.Config.cdn.jszip);
             const zip = await window.JSZip.loadAsync(buffer);
             const docFile = zip.file('word/document.xml');
             if (!docFile) throw new Error('File .docx thiếu word/document.xml');
-            const docXml = await docFile.async('string');
+            const rawDocXml = await docFile.async('string');
+            const relsFile = zip.file('word/_rels/document.xml.rels');
+            const relsXml = relsFile ? await relsFile.async('string') : '';
+            const cleanDocXml = preprocessDocxXml(rawDocXml, relsXml);
+            zip.file('word/document.xml', cleanDocXml);
+            try {
+              processedBuffer = await zip.generateAsync({ type: 'arraybuffer' });
+            } catch (_) {
+              processedBuffer = buffer;
+            }
             const numFile = zip.file('word/numbering.xml');
             const numXml = numFile ? await numFile.async('string') : '';
-            const text = extractDocxFromXml(docXml, numXml);
+            const text = extractDocxFromXml(cleanDocXml, numXml);
             if (!text.trim()) throw new Error('File .docx không có văn bản đọc được.');
             lastRawText = text;
             return text;
           } catch (zipErr) {
             console.warn('JSZip fallback sang mammoth:', zipErr);
             await loadScript(App.Config.cdn.mammoth);
-            const res = await window.mammoth.convertToHtml({ arrayBuffer: buffer });
-            const doc = new DOMParser().parseFromString(res.value || '', 'text/html');
+            const mammothOptions = {
+              convertImage: window.mammoth.images.imgElement((image) => {
+                const mime = image.contentType || 'image/png';
+                if (/wmf|emf/i.test(mime)) {
+                  return Promise.resolve({ src: '', alt: '[THIEU_ANH_CONG_THUC]' });
+                }
+                return image.read('base64').then(async (imageBuffer) => {
+                  const rawDataUrl = 'data:' + mime + ';base64,' + imageBuffer;
+                  const optimizedUrl = await compressImage(rawDataUrl, 800, 0.85);
+                  return { src: optimizedUrl };
+                });
+              })
+            };
+            const res = await window.mammoth.convertToHtml({ arrayBuffer: processedBuffer }, mammothOptions);
+            lastMediaStore = {};
+            const cleanedVal = extractMediaToStore(res.value || '', lastMediaStore);
+            const doc = new DOMParser().parseFromString(cleanedVal, 'text/html');
             doc.querySelectorAll('strong, b, u, span').forEach((el) => {
               const st = (el.getAttribute('style') || '').toLowerCase();
               const isCol = /color\s*:\s*(red|#ff|rgb\(\s*2\d\d)/.test(st);
@@ -2579,7 +3258,10 @@
         }
 
         function parseText(inputText) {
-          const clean = App.UI.mergeInlineTags(String(inputText || '')).replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\u00a0/g, ' ').trim();
+          const clean = App.UI.mergeInlineTags(String(inputText || ''))
+            .replace(/\[!sub:\$([^\$]+)\$\]/gi, '<sub>$1</sub>')
+            .replace(/\[!sup:\$([^\$]+)\$\]/gi, '<sup>$1</sup>')
+            .replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\u00a0/g, ' ').trim();
           lastRawText = clean;
           if (!clean) return { tn: [], ds: [], tln: [] };
 
@@ -2703,6 +3385,7 @@
             settings: {
               allowPracticeModes: raw.settings?.allowPracticeModes !== false
             },
+            mediaStore: (raw.mediaStore && typeof raw.mediaStore === 'object') ? raw.mediaStore : {},
             isDemo: Boolean(raw.isDemo),
             createdAt: raw.createdAt || now,
             updatedAt: raw.updatedAt || now,
@@ -2751,14 +3434,19 @@
           questionsToRawText(parts, sectionTitles = {}) {
             const p = parts || { tn: [], ds: [], tln: [] };
             const out = [];
+            const serTxt = (val) => String(val || '')
+              .replace(/<div[^>]*data-img-key="(img_\w+)"[^>]*>[\s\S]*?<\/div>/gi, (_, k) => `[img:$${k}$]`)
+              .replace(/<sub>([\s\S]*?)<\/sub>/gi, (_, v) => `[!sub:$${v}$]`)
+              .replace(/<sup>([\s\S]*?)<\/sup>/gi, (_, v) => `[!sup:$${v}$]`)
+              .trim();
             const fmtHead = (num, lv) => lv ? `Câu ${num} [!b:$(${lv}): $]` : `Câu ${num}.`;
             if (p.tn && p.tn.length) {
               out.push(sectionTitles.tn || 'PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn');
               p.tn.forEach((q, i) => {
-                out.push(`${fmtHead(i + 1, q.level)} ${String(q.text || '').trim()}`);
+                out.push(`${fmtHead(i + 1, q.level)} ${serTxt(q.text)}`);
                 const opts = q.options || ['', '', '', ''];
                 const isShort = opts.every((o) => String(o || '').length <= 36);
-                const fmtOpt = (idx) => `${q.answer === idx ? '*' : ''}${['A', 'B', 'C', 'D'][idx]}. ${String(opts[idx] || '').trim()}`;
+                const fmtOpt = (idx) => `${q.answer === idx ? '*' : ''}${['A', 'B', 'C', 'D'][idx]}. ${serTxt(opts[idx])}`;
                 if (isShort) {
                   out.push(`${fmtOpt(0)}    ${fmtOpt(1)}`);
                   out.push(`${fmtOpt(2)}    ${fmtOpt(3)}`);
@@ -2771,9 +3459,9 @@
             if (p.ds && p.ds.length) {
               out.push(sectionTitles.ds || 'PHẦN II. Câu trắc nghiệm đúng sai');
               p.ds.forEach((q, i) => {
-                out.push(`${fmtHead(i + 1, q.level)} ${String(q.text || '').trim()}`);
+                out.push(`${fmtHead(i + 1, q.level)} ${serTxt(q.text)}`);
                 (q.statements || []).forEach((st) => {
-                  out.push(`${st.answer ? '*' : ''}${st.label}) ${String(st.text || '').trim()}`);
+                  out.push(`${st.answer ? '*' : ''}${st.label}) ${serTxt(st.text)}`);
                 });
               });
               out.push('');
@@ -2781,13 +3469,15 @@
             if (p.tln && p.tln.length) {
               out.push(sectionTitles.tln || 'PHẦN III. Câu trắc nghiệm trả lời ngắn');
               p.tln.forEach((q, i) => {
-                out.push(`${fmtHead(i + 1, q.level)} ${String(q.text || '').trim()}`);
+                out.push(`${fmtHead(i + 1, q.level)} ${serTxt(q.text)}`);
                 if (q.answer) out.push(`Đáp án: ${String(q.answer).trim()}`);
               });
             }
             return out.join('\n').trim();
           },
-          getLastRawText: () => lastRawText
+          getLastRawText: () => lastRawText,
+          getLastMediaStore: () => ({ ...lastMediaStore }),
+          extractMediaToStore
         };
       })();
 
@@ -3178,6 +3868,7 @@
           return {
             examId: exam.id,
             examCode: String(examCode),
+            mediaStore: (exam.mediaStore && typeof exam.mediaStore === 'object') ? { ...exam.mediaStore } : {},
             parts: { tn, ds, tln },
             answerKey
           };
@@ -3296,7 +3987,9 @@
             items.push(row);
           });
 
-          return { tuple: [2, header, items], norm };
+          const media = (norm.mediaStore && typeof norm.mediaStore === 'object') ? norm.mediaStore : {};
+          const tuple = Object.keys(media).length > 0 ? [2, header, items, media] : [2, header, items];
+          return { tuple, norm };
         }
 
         function unpackExamV2(parsed, fallbackId = '') {
@@ -3365,6 +4058,7 @@
               allowPracticeModes: sc.allowPracticeModes !== false
             },
             sectionHeaders: Array.isArray(sectionHeaders) ? sectionHeaders : [],
+            mediaStore: (parsed[3] && typeof parsed[3] === 'object' && !Array.isArray(parsed[3])) ? parsed[3] : {},
             parts: { tn, ds, tln }
           };
           return App.Parser.normalizeExam(examObj);
@@ -3487,6 +4181,9 @@
           if (!Array.isArray(clean.questions) && Array.isArray(rawCopy.questions)) clean.questions = rawCopy.questions;
           if (!Array.isArray(clean.sections) && Array.isArray(rawCopy.sections)) clean.sections = rawCopy.sections;
           if (!Array.isArray(clean.items) && Array.isArray(rawCopy.items)) clean.items = rawCopy.items;
+          if (rawCopy.mediaStore && typeof rawCopy.mediaStore === 'object' && Object.keys(rawCopy.mediaStore).length > 0) {
+            clean.mediaStore = { ...rawCopy.mediaStore };
+          }
           delete clean.rawText;
           delete clean._editRaw;
           delete clean._audit;
@@ -3539,11 +4236,26 @@
               editKey: existingEditKey,
               exam: cleanExam
             };
-            console.log('[ShortLink payload check]', Object.keys(payload.exam || {}), (payload.exam.questions || []).length);
+            let bodyStr = JSON.stringify(payload);
+            if (bodyStr.length > 1500000 && cleanExam.mediaStore && typeof cleanExam.mediaStore === 'object' && App.Parser && typeof App.Parser.compressImage === 'function') {
+              const shrunk = {};
+              for (const [k, v] of Object.entries(cleanExam.mediaStore)) {
+                if (typeof v === 'string' && v.startsWith('data:image/')) {
+                  try { shrunk[k] = await App.Parser.compressImage(v, 600, 0.72); }
+                  catch (_) { shrunk[k] = v; }
+                } else {
+                  shrunk[k] = v;
+                }
+              }
+              cleanExam.mediaStore = shrunk;
+              payload.exam = cleanExam;
+              bodyStr = JSON.stringify(payload);
+            }
+            console.log('[ShortLink payload check]', Object.keys(payload.exam || {}), (payload.exam.questions || []).length, 'mediaKeys:', Object.keys(payload.exam?.mediaStore || {}).length, 'bytes:', bodyStr.length);
             const res = await fetch(apiUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(payload)
+              body: bodyStr
             });
             if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
             const data = await res.json();
@@ -3937,7 +4649,8 @@
                 ds: 'Phần 2: Câu hỏi trắc nghiệm Đúng / Sai',
                 tln: 'Phần 3: Câu hỏi trắc nghiệm trả lời ngắn'
               },
-              parts: copy.parts || { tn: [], ds: [], tln: [] }
+              parts: copy.parts || { tn: [], ds: [], tln: [] },
+              mediaStore: (copy.mediaStore && typeof copy.mediaStore === 'object') ? { ...copy.mediaStore } : {}
             });
           } else {
             Object.assign(draft, {
@@ -3959,7 +4672,8 @@
                 ds: 'Phần 2: Câu hỏi trắc nghiệm Đúng / Sai',
                 tln: 'Phần 3: Câu hỏi trắc nghiệm trả lời ngắn'
               },
-              parts: { tn: [], ds: [], tln: [] }
+              parts: { tn: [], ds: [], tln: [] },
+              mediaStore: {}
             });
           }
         }
@@ -3974,21 +4688,449 @@
           App.UI.toast('Đã xuất file .json!', 'success');
         }
 
+        const undoStack = [];
+        let lastActiveEditor = null;
+        let vvBound = false;
+
+        function pushUndoSnapshot() {
+          undoStack.push({
+            parts: JSON.parse(JSON.stringify(draft.parts || { tn: [], ds: [], tln: [] })),
+            rawText: draft.rawText || ''
+          });
+          if (undoStack.length > 20) undoStack.shift();
+          const undoBtn = document.getElementById('az-fmt-undo-btn');
+          if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+        }
+
+        function undoLastChange() {
+          if (!undoStack.length) {
+            App.UI.toast('Không có thao tác nào để hoàn tác.', 'info');
+            return false;
+          }
+          const snap = undoStack.pop();
+          draft.parts = snap.parts;
+          draft.rawText = snap.rawText;
+          draft.dirty = true;
+          const ta = document.getElementById('az-code-ta');
+          if (ta) {
+            ta.value = draft.rawText;
+            updateCodeEditorUi(draft.rawText);
+          }
+          renderCardPaneOnly();
+          const undoBtn = document.getElementById('az-fmt-undo-btn');
+          if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+          App.UI.toast('Đã hoàn tác!', 'success');
+          return true;
+        }
+
+        const CHEM_ELEM_RE_SRC = 'He|Li|Be|Na|Mg|Al|Si|Cl|Ar|Ca|Sc|Ti|Cr|Mn|Fe|Co|Ni|Cu|Zn|Ga|Ge|As|Se|Br|Kr|Rb|Sr|Ag|Cd|In|Sn|Sb|Te|Xe|Cs|Ba|Pt|Au|Hg|Tl|Pb|Bi|H|B|C|N|O|F|P|S|K|V|Y|I|W';
+        const CHEM_SINGLE_WHITELIST = new Set(['H2', 'O2', 'N2', 'F2', 'Cl2', 'Br2', 'I2', 'O3', 'P4', 'S8', 'C2', 'C3', 'C4', 'C5', 'C6']);
+        const CHEM_UNIT_RE = new RegExp(`(?:(?:${CHEM_ELEM_RE_SRC}|\\)|\\])\\d{0,2}|\\(|\\[|=|≡|-)`, 'g');
+        const CHEM_ELEM_MATCH = new RegExp(CHEM_ELEM_RE_SRC, 'g');
+        const CHEM_PROTECT_RE = /(<\/?(?:table|thead|tbody|tr|th|td|b|strong|i|em|u|sub|sup|br|img|div|span)\b[^>]*>|\[img:\$?img_\w+\$?\]|\[!(?:sub|sup):\$[^$]*\$\]|\[THIEU_ANH_CONG_THUC\])/gi;
+        const CHEM_CANDIDATE_RE = new RegExp(
+          `(^|[\\s,;:+→⇌()\\[{'"“”])(\\d{0,2})((?:(?:${CHEM_ELEM_RE_SRC}|\\)|\\])\\d{0,2}|[([=≡-])+)(?=$|[\\s,;:+→⇌\\]}'"“”.!?])`,
+          'g'
+        );
+
+        function isValidChemFormulaBody(body) {
+          if (!body || !/\d/.test(body)) return false;
+          // Exclude pure digits/punctuation or unmatched leading/trailing hyphens
+          const stripped = body.replace(/^-+|-+$/g, '');
+          if (!stripped || /^\d+$/.test(stripped)) return false;
+          // Must decompose cleanly into allowed element/bracket/bond tokens
+          const joined = (stripped.match(CHEM_UNIT_RE) || []).join('');
+          if (joined !== stripped) return false;
+          // Reject tags like MH2, QG.25, A1, B2, NB, TH, VD, VDC
+          if (/^(?:NB|TH|VD|VDC|MH\d*|QG\d*|[ABCD]\d)$/i.test(stripped)) return false;
+          // Must have at least 1 digit right after an element symbol or ) or ]
+          const elemSubCheck = new RegExp(`(?:${CHEM_ELEM_RE_SRC}|\\)|\\])\\d{1,2}`);
+          if (!elemSubCheck.test(stripped)) return false;
+          const elems = stripped.match(CHEM_ELEM_MATCH) || [];
+          if (!elems.length) return false;
+          const uniqueElems = new Set(elems);
+          if (uniqueElems.size >= 2 || elems.length >= 2) {
+            // Double-check it isn't just repeated invalid letters or a word
+            return true;
+          }
+          // Single element allowed only for common gases/allotropes whitelist
+          return CHEM_SINGLE_WHITELIST.has(stripped);
+        }
+
+        function normalizeChemMathText(input) {
+          const raw = String(input ?? '');
+          if (!raw) return { text: raw, count: 0 };
+          let count = 0;
+          const chunks = raw.split(CHEM_PROTECT_RE);
+          for (let i = 0; i < chunks.length; i++) {
+            // Odd indices are protected tokens (<...>, [img:...], [!sub:$...$], [!sup:$...$], [THIEU_ANH_CONG_THUC])
+            if (i % 2 === 1) continue;
+            let seg = chunks[i];
+            if (!seg) continue;
+
+            // 1. Arrows & comparison symbols
+            seg = seg.replace(/<=>|<->/g, () => { count++; return '⇌'; });
+            seg = seg.replace(/->/g, () => { count++; return '→'; });
+            seg = seg.replace(/!=/g, () => { count++; return '≠'; });
+            seg = seg.replace(/>=/g, () => { count++; return '≥'; });
+            seg = seg.replace(/<=/g, () => { count++; return '≤'; });
+
+            // 2. Explicit exponents (^) -> <sup>
+            seg = seg.replace(/([A-Za-z0-9)\]])\^([+\-]?[A-Za-z0-9]+(?:\+|\-)?)/g, (_, base, exp) => {
+              count++;
+              return `${base}<sup>${exp}</sup>`;
+            });
+
+            // 3. Safe chemical formulas -> <sub> (avoid touching content already inside <sup>...</sup>)
+            const subChunks = seg.split(/(<sup>[^<]*<\/sup>)/gi);
+            for (let j = 0; j < subChunks.length; j++) {
+              if (j % 2 === 1) continue;
+              subChunks[j] = subChunks[j].replace(CHEM_CANDIDATE_RE, (full, prefix, coeff, body) => {
+                // Skip if preceded by letter/digit (part of another word/code like QG.25 or Câu12)
+                if (/^[A-Za-zÀ-ỹ\.]/.test(prefix)) return full;
+                // Keep leading coefficient (e.g. "3" in "3NaOH" or "3C15H31COONa") intact at normal size
+                const cleanBody = body.replace(/^(-+)|(-+)$/g, '');
+                const leadDash = body.startsWith('-') ? '-' : '';
+                const trailDash = body.endsWith('-') ? '-' : '';
+                if (!isValidChemFormulaBody(cleanBody)) return full;
+                const converted = cleanBody.replace(
+                  new RegExp(`(${CHEM_ELEM_RE_SRC}|\\)|\\])(\\d{1,2})`, 'g'),
+                  (_, atom, num) => `${atom}<sub>${num}</sub>`
+                );
+                if (converted === cleanBody) return full;
+                count++;
+                return `${prefix}${coeff}${leadDash}${converted}${trailDash}`;
+              });
+            }
+            chunks[i] = subChunks.join('');
+          }
+          return { text: chunks.join(''), count };
+        }
+
+        function isAutoChemEnabled() {
+          try { return localStorage.getItem('stuperson_auto_chem_norm') !== '0'; }
+          catch (_) { return true; }
+        }
+
+        function countChemFormulaHits(plainText) {
+          const raw = String(plainText ?? '');
+          if (!raw) return 0;
+          let hits = 0;
+          const chunks = raw.split(CHEM_PROTECT_RE);
+          for (let i = 0; i < chunks.length; i++) {
+            if (i % 2 === 1) continue;
+            const seg = chunks[i];
+            if (!seg) continue;
+            CHEM_CANDIDATE_RE.lastIndex = 0;
+            let m;
+            while ((m = CHEM_CANDIDATE_RE.exec(seg)) !== null) {
+              const prefix = m[1] || '';
+              const body = (m[3] || '').replace(/^(-+)|(-+)$/g, '');
+              if (/^[A-Za-zÀ-ỹ\.]/.test(prefix)) continue;
+              if (isValidChemFormulaBody(body)) hits++;
+            }
+          }
+          return hits;
+        }
+
+        function shouldAutoNormalizeChem(examDraft, plainText) {
+          if (!isAutoChemEnabled()) return false;
+          const subRaw = String((examDraft && examDraft.subject) || '');
+          let subName = '';
+          try {
+            const found = (App.Storage.getDb().subjects || []).find((s) => s.id === subRaw);
+            subName = found ? String(found.name || '') : '';
+          } catch (_) {}
+          const subCombined = `${subRaw} ${subName}`;
+          // Điều kiện A: Môn thuộc nhóm tự nhiên (Hóa / Lý / Sinh / Toán)
+          const isGeoOrSocial = /(?:địa\s*l[ýí]|dia\s*l[yi]|^dia$|lịch\s*sử|lich\s*su|^su$|ngữ\s*văn|ngu\s*van|^van$|tiếng\s*anh|tieng\s*anh|^anh$)/i.test(subCombined.trim());
+          if (!isGeoOrSocial && /(?:^|[\s_\-/])(?:hóa|hoá|hoa|vật\s*l[ýí]|vat\s*l[yi]|l[ýí]|ly|sinh|toán|toan)(?:$|[\s_\-/])/i.test(subCombined)) return true;
+          // Điều kiện B: Chống quên chọn môn — có >= 2 công thức hóa học đặc trưng
+          return countChemFormulaHits(plainText) >= 2;
+        }
+
+        function collectDraftPlainText() {
+          const arr = [draft.rawText || ''];
+          const p = draft.parts || {};
+          (p.tn || []).forEach((q) => { if (q) { arr.push(q.text || ''); (q.options || []).forEach((o) => arr.push(o || '')); } });
+          (p.ds || []).forEach((q) => { if (q) { arr.push(q.text || ''); (q.statements || []).forEach((s) => arr.push(s?.text || '')); } });
+          (p.tln || []).forEach((q) => { if (q) arr.push(q.text || ''); });
+          return arr.join('\n');
+        }
+
+        function runChemMathNormalizeAll(isAuto = false) {
+          pushUndoSnapshot();
+          let totalChanges = 0;
+          const p = draft.parts || { tn: [], ds: [], tln: [] };
+          (p.tn || []).forEach((q) => {
+            if (!q) return;
+            const r1 = normalizeChemMathText(q.text);
+            q.text = r1.text; totalChanges += r1.count;
+            if (Array.isArray(q.options)) {
+              q.options = q.options.map((opt) => {
+                const ro = normalizeChemMathText(opt);
+                totalChanges += ro.count;
+                return ro.text;
+              });
+            }
+          });
+          (p.ds || []).forEach((q) => {
+            if (!q) return;
+            const r1 = normalizeChemMathText(q.text);
+            q.text = r1.text; totalChanges += r1.count;
+            if (Array.isArray(q.statements)) {
+              q.statements.forEach((st) => {
+                if (!st) return;
+                const rs = normalizeChemMathText(st.text);
+                st.text = rs.text; totalChanges += rs.count;
+              });
+            }
+          });
+          (p.tln || []).forEach((q) => {
+            if (!q) return;
+            const r1 = normalizeChemMathText(q.text);
+            q.text = r1.text; totalChanges += r1.count;
+          });
+          if (totalChanges === 0) {
+            undoStack.pop();
+            if (!isAuto) App.UI.toast('Không tìm thấy công thức Hóa/Toán nào cần chuẩn hóa.', 'info');
+            return 0;
+          }
+          draft._editOptRaw = {};
+          syncCardsToCode();
+          renderCardPaneOnly();
+          const undoBtn = document.getElementById('az-fmt-undo-btn');
+          if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+          const msg = isAuto
+            ? `Đã tự chuẩn hóa ${totalChanges} công thức`
+            : `Đã chuẩn hóa ${totalChanges} công thức (có thể bấm Hoàn tác)`;
+          App.UI.toast(msg, 'success', 4800, { label: 'Hoàn tác', onClick: () => undoLastChange() });
+          return totalChanges;
+        }
+
+        function maybeAutoNormalizeChem(plainTextHint = '') {
+          const textToCheck = plainTextHint || collectDraftPlainText();
+          if (!shouldAutoNormalizeChem(draft, textToCheck)) return 0;
+          return runChemMathNormalizeAll(true);
+        }
+
+        function isEditableInCreator(el) {
+          if (!el || !el.closest || !el.closest('#az-workspace')) return false;
+          if (el.id === 'az-code-ta') return true;
+          if (el.tagName === 'TEXTAREA') return true;
+          if (el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'search' || !el.type)) return true;
+          if (el.isContentEditable) return true;
+          return false;
+        }
+
+        function applyQuickFormat(cmd) {
+          const el = (document.activeElement && isEditableInCreator(document.activeElement))
+            ? document.activeElement
+            : (lastActiveEditor && document.contains(lastActiveEditor) ? lastActiveEditor : document.getElementById('az-code-ta'));
+          if (!el) return;
+
+          const symbolMap = {
+            arrow: '→', eqarrow: '⇌', deg: '°', delta: 'Δ', pm: '±', sqrt: '√', le: '≤', ge: '≥'
+          };
+          const tagMap = { b: 'b', i: 'i', u: 'u', sub: 'sub', sup: 'sup' };
+          const isCodePane = el.id === 'az-code-ta';
+
+          if (el.isContentEditable && !['TEXTAREA', 'INPUT'].includes(el.tagName)) {
+            el.focus();
+            const sel = window.getSelection();
+            if (!sel || !sel.rangeCount) return;
+            const range = sel.getRangeAt(0);
+            if (!el.contains(range.commonAncestorContainer)) return;
+            if (symbolMap[cmd]) {
+              const node = document.createTextNode(symbolMap[cmd]);
+              range.deleteContents();
+              range.insertNode(node);
+              range.setStartAfter(node);
+              range.collapse(true);
+              sel.removeAllRanges();
+              sel.addRange(range);
+            } else if (tagMap[cmd]) {
+              const wrap = document.createElement(tagMap[cmd]);
+              if (range.collapsed) {
+                wrap.textContent = '​';
+                range.insertNode(wrap);
+                range.selectNodeContents(wrap);
+                range.collapse(false);
+              } else {
+                wrap.appendChild(range.extractContents());
+                range.insertNode(wrap);
+                range.selectNodeContents(wrap);
+              }
+              sel.removeAllRanges();
+              sel.addRange(range);
+            }
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            return;
+          }
+
+          // Textarea / Input (Code pane or Card pane)
+          const val = el.value || '';
+          const start = el.selectionStart ?? val.length;
+          const end = el.selectionEnd ?? val.length;
+          const selected = val.slice(start, end);
+          let insertText = '';
+          let newStart = start;
+          let newEnd = start;
+
+          if (symbolMap[cmd]) {
+            insertText = symbolMap[cmd];
+            newStart = newEnd = start + insertText.length;
+          } else if (tagMap[cmd]) {
+            if (isCodePane && (cmd === 'sub' || cmd === 'sup')) {
+              const open = cmd === 'sub' ? '[!sub:$' : '[!sup:$';
+              const close = '$]';
+              insertText = open + selected + close;
+              newStart = selected ? start + insertText.length : start + open.length;
+              newEnd = newStart;
+            } else {
+              const t = tagMap[cmd];
+              const open = `<${t}>`;
+              const close = `</${t}>`;
+              insertText = open + selected + close;
+              newStart = selected ? start + insertText.length : start + open.length;
+              newEnd = newStart;
+            }
+          } else {
+            return;
+          }
+
+          el.value = val.slice(0, start) + insertText + val.slice(end);
+          el.focus();
+          try { el.setSelectionRange(newStart, newEnd); } catch (_) {}
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          draft.dirty = true;
+          if (!isCodePane && tagMap[cmd] && selected) {
+            // Kích hoạt render Rich Preview ngay khi định dạng chữ ở Cột Thẻ (đề bài lẫn đáp án)
+            const stemCard = el.closest('.az-qcard');
+            if (stemCard) {
+              if (el.dataset.optEdit) {
+                if (draft._editOptRaw) delete draft._editOptRaw[el.dataset.optEdit];
+              } else if (el.dataset.dsEdit) {
+                if (draft._editOptRaw) delete draft._editOptRaw[`ds:${el.dataset.dsEdit}`];
+              }
+              renderCardPaneOnly();
+            }
+          }
+        }
+
+        function updateMobileFmtBarPosition() {
+          const bar = document.getElementById('az-fmt-bar');
+          if (!bar) return;
+          if (window.innerWidth > 960) {
+            bar.style.bottom = '';
+            bar.style.transform = '';
+            bar.classList.remove('is-mobile-active');
+            return;
+          }
+          const vv = window.visualViewport;
+          if (vv) {
+            const offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+            bar.style.bottom = `${offset}px`;
+          } else {
+            bar.style.bottom = '0px';
+          }
+        }
+
+        function bindQuickFormatBar() {
+          const bar = document.getElementById('az-fmt-bar');
+          if (!bar) return;
+
+          // Ngăn mất focus & mất vùng bôi đen khi chạm/click nút định dạng
+          const preventBlur = (e) => {
+            e.preventDefault();
+          };
+          bar.addEventListener('pointerdown', (e) => {
+            const btn = e.target.closest('[data-fmt]');
+            if (!btn) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const cmd = btn.dataset.fmt;
+            if (cmd === 'undo') { App.Sound.click(); undoLastChange(); }
+            else { App.Sound.click(); applyQuickFormat(cmd); }
+          });
+          bar.addEventListener('mousedown', preventBlur);
+
+          const ws = document.getElementById('az-workspace');
+          if (ws) {
+            ws.addEventListener('focusin', (e) => {
+              if (isEditableInCreator(e.target)) {
+                lastActiveEditor = e.target;
+                if (window.innerWidth <= 960) {
+                  bar.classList.add('is-mobile-active');
+                  updateMobileFmtBarPosition();
+                }
+              }
+            });
+            ws.addEventListener('focusout', () => {
+              setTimeout(() => {
+                if (window.innerWidth <= 960) {
+                  const ae = document.activeElement;
+                  if (!ae || (!isEditableInCreator(ae) && !bar.contains(ae))) {
+                    bar.classList.remove('is-mobile-active');
+                  }
+                }
+              }, 120);
+            });
+            ws.addEventListener('keydown', (e) => {
+              if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+              const k = (e.key || '').toLowerCase();
+              if (k === 'b') { e.preventDefault(); applyQuickFormat('b'); }
+              else if (k === 'i') { e.preventDefault(); applyQuickFormat('i'); }
+              else if (k === 'u') { e.preventDefault(); applyQuickFormat('u'); }
+              else if (e.key === ',') { e.preventDefault(); applyQuickFormat('sub'); }
+              else if (e.key === '.') { e.preventDefault(); applyQuickFormat('sup'); }
+            });
+          }
+
+          if (!vvBound && window.visualViewport) {
+            vvBound = true;
+            window.visualViewport.addEventListener('resize', updateMobileFmtBarPosition);
+            window.visualViewport.addEventListener('scroll', updateMobileFmtBarPosition);
+            window.addEventListener('resize', updateMobileFmtBarPosition);
+          }
+          const undoBtn = document.getElementById('az-fmt-undo-btn');
+          if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+        }
+
         function getAuditReport() {
           const p = draft.parts;
           const issues = [];
+          const danglingRe = /(?:công thức(?: là|:)?|dưới đây(?: là|:)?|hình(?: vẽ)?(?: bên| sau| dưới)?(?: là|:)?|sơ đồ(?: sau| dưới)?(?: là|:)?|đồ thị(?: sau| dưới)?(?: là|:)?|phương trình(?: hóa học)?(?: sau| dưới)?(?: là|:)?|biểu diễn(?: như sau|:)?)\s*[:?.]*$/i;
+          const checkMediaAudit = (q, part, idx, g, label) => {
+            const raw = String(q.text || '');
+            if (raw.includes('[THIEU_ANH_CONG_THUC]')) {
+              issues.push({ part, idx, global: g, kind: 'missing-formula', msg: `Câu ${idx + 1} (${label}): có công thức/ảnh Word chưa đọc được` });
+              return;
+            }
+            const hasImg = /\[img:\$img_\w+\$\]|<img\s/i.test(raw);
+            const hasTbl = /<table\b/i.test(raw);
+            if (!hasImg && !hasTbl) {
+              const plainTail = App.UI.stripHtml(raw).trim();
+              if (danglingRe.test(plainTail)) {
+                issues.push({ part, idx, global: g, kind: 'suspect-missing', msg: `Câu ${idx + 1} (${label}): nghi thiếu hình/công thức` });
+              }
+            }
+          };
           p.tn.forEach((q, i) => {
             if (!String(q.text || '').trim()) issues.push({ part: 'tn', idx: i, global: i + 1, msg: `Câu ${i + 1} (TN): Nội dung trống` });
             else if ((q.options || []).some((o) => !String(o || '').trim())) issues.push({ part: 'tn', idx: i, global: i + 1, msg: `Câu ${i + 1} (TN): Có phương án trống` });
+            checkMediaAudit(q, 'tn', i, i + 1, 'TN');
           });
           p.ds.forEach((q, i) => {
             const g = p.tn.length + i + 1;
             const filled = (q.statements || []).filter((s) => String(s.text || '').trim()).length;
             if (filled < 4) issues.push({ part: 'ds', idx: i, global: g, msg: `Câu ${i + 1} (Đ/S): Mới có ${filled}/4 ý a–d` });
+            checkMediaAudit(q, 'ds', i, g, 'Đ/S');
           });
           p.tln.forEach((q, i) => {
             const g = p.tn.length + p.ds.length + i + 1;
             if (!String(q.answer || '').trim()) issues.push({ part: 'tln', idx: i, global: g, msg: `Câu ${i + 1} (TLN): Chưa có đáp án` });
+            checkMediaAudit(q, 'tln', i, g, 'TLN');
           });
           return issues;
         }
@@ -4165,7 +5307,11 @@
             </div>
           `;
           document.getElementById('w-grade').addEventListener('change', (e) => { draft.grade = e.target.value; });
-          document.getElementById('w-subject').addEventListener('change', (e) => { draft.subject = e.target.value; });
+          document.getElementById('w-subject').addEventListener('change', (e) => {
+            draft.subject = e.target.value;
+            const hasQ = (draft.parts.tn.length + draft.parts.ds.length + draft.parts.tln.length) > 0;
+            if (hasQ) maybeAutoNormalizeChem();
+          });
           document.getElementById('w-type').addEventListener('change', (e) => { draft.examType = e.target.value; });
           document.getElementById('w-title').addEventListener('input', (e) => { draft.title = e.target.value; updateChrome(); });
           document.getElementById('w-add-sub').addEventListener('click', async () => {
@@ -4219,6 +5365,7 @@
               draft.password = parsed.password; draft.allowStudentShuffle = parsed.allowStudentShuffle;
               draft.allowPracticeModes = parsed.settings?.allowPracticeModes !== false;
               draft.parts = parsed.parts;
+              draft.mediaStore = Object.assign({}, draft.mediaStore || {}, (App.Parser.getLastMediaStore ? App.Parser.getLastMediaStore() : {}));
               draft.rawText = App.Parser.questionsToRawText(parsed.parts, draft.sectionTitles);
               draft.step = 3; render();
               App.UI.toast(`Đã nạp JSON (${parsed.parts.tn.length} TN · ${parsed.parts.ds.length} Đ/S · ${parsed.parts.tln.length} TLN)!`, 'success');
@@ -4231,6 +5378,7 @@
               draft.parts = App.Parser.parseText(draft.rawText);
               draft.step = 3; render();
               App.UI.toast(`Đã bốc tách: ${draft.parts.tn.length} TN · ${draft.parts.ds.length} Đ/S · ${draft.parts.tln.length} TLN`, 'success');
+              maybeAutoNormalizeChem(draft.rawText);
               return;
             }
             if (name.endsWith('.pdf')) {
@@ -4326,17 +5474,21 @@
                       </div>
                     </div>
                   </div>
-                  ${/<\s*(table|b|strong|i|em|u|br)\b/i.test(q.text || '') && !draft._editRaw?.[`tn:${i}`]
-                    ? `<div class="rich-preview-box">${App.UI.renderRichText(q.text)}<div style="margin-top:6px;text-align:right"><button class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:0.74rem" data-toggle-stem-raw="tn:${i}">Sửa bảng / text</button></div></div>`
+                  ${/<(?:table|b|strong|i|em|u|sub|sup|br|img)\b|\[img:\$?img_\w+\$?\]|\[!(?:sub|sup):\$|\[THIEU_ANH_CONG_THUC\]/i.test(q.text || '') && !draft._editRaw?.[`tn:${i}`]
+                    ? `<div class="rich-preview-box">${App.UI.renderRichContent(q.text, draft.mediaStore, true)}<div style="margin-top:6px;text-align:right"><button class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:0.74rem" data-toggle-stem-raw="tn:${i}">Sửa text</button></div></div>`
                     : `<textarea class="az-stem-input" rows="1" spellcheck="false" data-q-stem="tn:${i}" placeholder="Nhập nội dung câu hỏi...">${esc(q.text)}</textarea>`}
                   <div class="az-opt-grid ${isTwoCol ? 'two-col' : ''}">
                     ${opts.map((optTxt, oi) => {
                       const lb = String.fromCharCode(65 + oi);
                       const isOk = q.answer === oi;
+                      const optKey = `tn:${i}:${oi}`;
+                      const showRichOpt = /<(?:table|b|strong|i|em|u|sub|sup|br|img)\b|\[img:\$?img_\w+\$?\]|\[!(?:sub|sup):\$|\[THIEU_ANH_CONG_THUC\]/i.test(optTxt || '') && !draft._editOptRaw?.[optKey];
                       return `
                         <div class="az-opt-row ${isOk ? 'is-correct' : ''}">
                           <button class="az-opt-key" data-set-ans="tn:${i}:${oi}" title="Chọn ${lb} là đáp án đúng">${lb}</button>
-                          <textarea rows="1" class="az-opt-input" data-opt-edit="tn:${i}:${oi}" placeholder="Phương án ${lb}...">${esc(optTxt)}</textarea>
+                          ${showRichOpt
+                            ? `<div class="az-opt-rich-preview" data-opt-preview="${optKey}" title="Bấm để sửa">${App.UI.renderRichContent(optTxt, draft.mediaStore, true)}</div>`
+                            : `<textarea rows="1" class="az-opt-input" data-opt-edit="${optKey}" data-rich-blur="${optKey}" placeholder="Phương án ${lb}...">${esc(optTxt)}</textarea>`}
                           <span class="az-opt-check">✓</span>
                         </div>
                       `;
@@ -4368,17 +5520,23 @@
                       <button class="btn btn-danger btn-sm" style="padding:3px 7px;font-size:0.74rem" data-qact="del:ds:${i}">🗑</button>
                     </div>
                   </div>
-                  ${/<\s*(table|b|strong|i|em|u|br)\b/i.test(q.text || '') && !draft._editRaw?.[`ds:${i}`]
-                    ? `<div class="rich-preview-box">${App.UI.renderRichText(q.text)}<div style="margin-top:6px;text-align:right"><button class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:0.74rem" data-toggle-stem-raw="ds:${i}">Sửa bảng / text</button></div></div>`
+                  ${/<(?:table|b|strong|i|em|u|sub|sup|br|img)\b|\[img:\$?img_\w+\$?\]|\[!(?:sub|sup):\$|\[THIEU_ANH_CONG_THUC\]/i.test(q.text || '') && !draft._editRaw?.[`ds:${i}`]
+                    ? `<div class="rich-preview-box">${App.UI.renderRichContent(q.text, draft.mediaStore, true)}<div style="margin-top:6px;text-align:right"><button class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:0.74rem" data-toggle-stem-raw="ds:${i}">Sửa text</button></div></div>`
                     : `<textarea class="az-stem-input" rows="2" spellcheck="false" data-q-stem="ds:${i}" placeholder="Nội dung dẫn câu Đúng-Sai...">${esc(q.text)}</textarea>`}
                   <div style="display:flex;flex-direction:column;gap:6px">
-                    ${(q.statements || []).map((st, si) => `
+                    ${(q.statements || []).map((st, si) => {
+                      const dsKey = `ds:${i}:${si}`;
+                      const showRichDs = /<(?:table|b|strong|i|em|u|sub|sup|br|img)\b|\[img:\$?img_\w+\$?\]|\[!(?:sub|sup):\$|\[THIEU_ANH_CONG_THUC\]/i.test(st.text || '') && !draft._editOptRaw?.[dsKey];
+                      return `
                       <div class="az-opt-row ${st.answer ? 'is-correct' : ''}">
                         <span class="az-opt-key" style="width:24px;height:24px;cursor:default">${esc(st.label)})</span>
-                        <textarea rows="1" class="az-opt-input" data-ds-edit="${i}:${si}" placeholder="Mệnh đề ${st.label})...">${esc(st.text)}</textarea>
+                        ${showRichDs
+                          ? `<div class="az-opt-rich-preview" data-opt-preview="${dsKey}" title="Bấm để sửa">${App.UI.renderRichContent(st.text, draft.mediaStore, true)}</div>`
+                          : `<textarea rows="1" class="az-opt-input" data-ds-edit="${i}:${si}" data-rich-blur="${dsKey}" placeholder="Mệnh đề ${st.label})...">${esc(st.text)}</textarea>`}
                         <button class="btn btn-sm ${st.answer ? 'btn-success' : 'btn-danger'}" style="padding:3px 9px;font-size:0.74rem" data-ds-toggle="${i}:${si}">${st.answer ? 'Đúng' : 'Sai'}</button>
                       </div>
-                    `).join('')}
+                    `;
+                    }).join('')}
                   </div>
                 </article>
               `;
@@ -4417,6 +5575,27 @@
           }
 
           pane.innerHTML = html;
+          pane.querySelectorAll('.btn-remove-img[data-rm-img]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const rmKey = btn.dataset.rmImg;
+              const card = btn.closest('.az-qcard');
+              const ta = card ? card.querySelector('.az-stem-input') : null;
+              const reKey = new RegExp(`\\[img:\\$${rmKey}\\$\\]`, 'gi');
+              if (card) {
+                const pt = card.dataset.part;
+                const idx = Number(card.dataset.idx);
+                if (pt && draft.parts[pt] && draft.parts[pt][idx]) {
+                  draft.parts[pt][idx].text = String(draft.parts[pt][idx].text || '').replace(reKey, '').trim();
+                }
+              } else if (ta) {
+                ta.value = ta.value.replace(reKey, '').trim();
+              }
+              syncCardsToCode();
+              renderCardPaneOnly();
+              App.UI.toast(`Đã xóa ảnh [${rmKey}] khỏi câu hỏi`, 'info');
+            });
+          });
 
           // Toggle raw edit for HTML/table stems
           pane.querySelectorAll('[data-toggle-stem-raw]').forEach((btn) => {
@@ -4425,6 +5604,44 @@
               if (!draft._editRaw) draft._editRaw = {};
               draft._editRaw[btn.dataset.toggleStemRaw] = true;
               renderCardPaneOnly();
+            });
+          });
+          pane.querySelectorAll('[data-opt-preview]').forEach((box) => {
+            box.addEventListener('click', (e) => {
+              if (e.target.closest('img, .btn-remove-img')) return;
+              e.stopPropagation();
+              const key = box.dataset.optPreview;
+              if (!draft._editOptRaw) draft._editOptRaw = {};
+              draft._editOptRaw[key] = true;
+              renderCardPaneOnly();
+              requestAnimationFrame(() => {
+                const ta = pane.querySelector(`textarea[data-rich-blur="${key}"]`);
+                if (ta) {
+                  ta.focus();
+                  try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (_) {}
+                  ta.style.height = 'auto';
+                  ta.style.height = ta.scrollHeight + 'px';
+                }
+              });
+            });
+          });
+          pane.querySelectorAll('textarea[data-rich-blur]').forEach((ta) => {
+            ta.addEventListener('blur', () => {
+              const key = ta.dataset.richBlur;
+              if (!draft._editOptRaw || !draft._editOptRaw[key]) return;
+              const val = ta.value || '';
+              if (/<(?:table|b|strong|i|em|u|sub|sup|br|img)\b|\[img:\$?img_\w+\$?\]|\[!(?:sub|sup):\$|\[THIEU_ANH_CONG_THUC\]/i.test(val)) {
+                delete draft._editOptRaw[key];
+                renderCardPaneOnly();
+              } else {
+                delete draft._editOptRaw[key];
+              }
+            });
+            ta.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                ta.blur();
+              }
             });
           });
           // Auto-resize option textareas (no clipping!)
@@ -4451,6 +5668,13 @@
               const [pt, idx] = ta.dataset.qStem.split(':');
               p[pt][Number(idx)].text = ta.value;
               syncCardsToCode();
+            });
+            ta.addEventListener('blur', () => {
+              const key = ta.dataset.qStem;
+              if (draft._editRaw && draft._editRaw[key]) {
+                delete draft._editRaw[key];
+                renderCardPaneOnly();
+              }
             });
           });
 
@@ -4650,6 +5874,7 @@
                 className: 'btn-primary',
                 onClick: (c) => {
                   draft.title = document.getElementById('qi-title').value.trim() || draft.title;
+                  const prevSub = draft.subject;
                   draft.grade = document.getElementById('qi-grade').value;
                   draft.subject = document.getElementById('qi-sub').value;
                   draft.examType = document.getElementById('qi-type').value;
@@ -4657,6 +5882,7 @@
                   if (topInp) topInp.value = draft.title;
                   draft.dirty = true;
                   c();
+                  if (draft.subject !== prevSub) maybeAutoNormalizeChem();
                 }
               }
             ]
@@ -4882,6 +6108,7 @@
                     <button class="az-dd-item" data-ins="ds">➕ Câu Đúng-Sai</button>
                     <button class="az-dd-item" data-ins="tln">➕ Câu Trả lời ngắn</button>
                     <button class="az-dd-item" data-ins="grp">➕ Tiêu đề nhóm / Phần</button>
+                    <button class="az-dd-item" data-ins="img">🖼️ + Chèn ảnh (PNG/JPG/SVG/WebP)</button>
                   </div>
                 </div>
                 <div class="az-dd az-head-hide-mobile" id="dd-formula">
@@ -4890,10 +6117,13 @@
                     <div class="az-formula-grid">${symbols.map((s) => `<button class="az-formula-btn" data-sym="${s}">${s}</button>`).join('')}</div>
                   </div>
                 </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="az-pdf-crop-btn" title="Mở PDF để cắt vòng benzen, MathType, đồ thị">✂ Cắt từ PDF</button>
                 <div class="az-dd az-head-hide-mobile" id="dd-tools">
                   <button class="btn btn-secondary btn-sm">Công cụ ▾</button>
                   <div class="az-dd-menu">
                     <button class="az-dd-item" data-tool="qa">⚡ Nhập nhanh đáp án (ABCD...)</button>
+                    <button class="az-dd-item" data-tool="chem">H₂O Chuẩn hóa công thức Hóa/Toán</button>
+                    <button class="az-dd-item" data-tool="undo">↩ Hoàn tác (Undo)</button>
                     <button class="az-dd-item" data-tool="norm">✨ Chuẩn hóa định dạng đề</button>
                     <button class="az-dd-item" data-tool="audit">🔍 Kiểm tra lỗi đề thi</button>
                   </div>
@@ -4903,9 +6133,29 @@
                   <button class="az-mode-btn az-head-hide-mobile ${draft.viewMode === 'split' ? 'active' : ''}" data-vmode="split">Song song</button>
                   <button class="az-mode-btn ${draft.viewMode === 'code' ? 'active' : ''}" data-vmode="code">&lt;&gt; Mã</button>
                 </div>
+                <button type="button" class="btn btn-secondary btn-icon btn-settings-global" title="Cài đặt giao diện & âm thanh" aria-label="Cài đặt">⚙️</button>
                 <button class="btn btn-ghost btn-sm" id="az-cancel-btn">Hủy</button>
                 <button class="btn btn-primary btn-sm" id="az-next-btn">Tiếp tục</button>
               </div>
+            </div>
+
+            <div class="az-fmt-bar" id="az-fmt-bar" role="toolbar" aria-label="Thanh định dạng nhanh">
+              <button type="button" class="az-fmt-btn" data-fmt="b" title="In đậm (Ctrl+B)"><b>B</b></button>
+              <button type="button" class="az-fmt-btn" data-fmt="i" title="In nghiêng (Ctrl+I)"><i>I</i></button>
+              <button type="button" class="az-fmt-btn" data-fmt="u" title="Gạch chân (Ctrl+U)"><u>U</u></button>
+              <span class="az-fmt-sep"></span>
+              <button type="button" class="az-fmt-btn" data-fmt="sub" title="Chỉ số dưới (Ctrl+,)">X<sub>2</sub></button>
+              <button type="button" class="az-fmt-btn" data-fmt="sup" title="Chỉ số trên (Ctrl+.)">X<sup>2</sup></button>
+              <span class="az-fmt-sep"></span>
+              <button type="button" class="az-fmt-btn" data-fmt="arrow" title="Mũi tên phải">→</button>
+              <button type="button" class="az-fmt-btn" data-fmt="eqarrow" title="Mũi tên thuận nghịch">⇌</button>
+              <button type="button" class="az-fmt-btn" data-fmt="deg" title="Độ">°</button>
+              <button type="button" class="az-fmt-btn" data-fmt="delta" title="Delta">Δ</button>
+              <button type="button" class="az-fmt-btn" data-fmt="pm" title="Cộng trừ">±</button>
+              <button type="button" class="az-fmt-btn" data-fmt="sqrt" title="Căn bậc hai">√</button>
+              <button type="button" class="az-fmt-btn" data-fmt="le" title="Nhỏ hơn hoặc bằng">≤</button>
+              <button type="button" class="az-fmt-btn" data-fmt="ge" title="Lớn hơn hoặc bằng">≥</button>
+              <button type="button" class="az-fmt-btn az-fmt-undo" id="az-fmt-undo-btn" data-fmt="undo" title="Hoàn tác thao tác chuẩn hóa">↩ Hoàn tác</button>
             </div>
 
             <div class="az-workspace mode-${draft.viewMode}" id="az-workspace">
@@ -4933,6 +6183,7 @@
 
           renderCardPaneOnly();
           updateCodeEditorUi(draft.rawText);
+          bindQuickFormatBar();
 
           // Header events
           document.getElementById('az-back-btn').addEventListener('click', () => { App.Sound.click(); draft.step = 2; render(); });
@@ -4963,6 +6214,32 @@
               if (k === 'tn') draft.parts.tn.push({ id: App.UI.uid('tn'), level: '', points: null, text: 'Câu hỏi mới...', image: '', options: ['Phương án A', 'Phương án B', 'Phương án C', 'Phương án D'], answer: 0 });
               else if (k === 'ds') draft.parts.ds.push({ id: App.UI.uid('ds'), level: '', points: null, text: 'Nội dung câu Đúng-Sai...', image: '', statements: ['a', 'b', 'c', 'd'].map((lb) => ({ label: lb, text: '', answer: true })) });
               else if (k === 'tln') draft.parts.tln.push({ id: App.UI.uid('tln'), level: '', points: null, text: 'Câu hỏi trả lời ngắn...', image: '', answer: '' });
+              else if (k === 'img') {
+                const fi = document.createElement('input');
+                fi.type = 'file';
+                fi.accept = 'image/png,image/jpeg,image/svg+xml,image/webp';
+                fi.addEventListener('change', async () => {
+                  const file = fi.files && fi.files[0];
+                  if (!file) return;
+                  try {
+                    const dataUrl = await App.Parser.compressImage(file, 800, 0.82);
+                    if (!draft.mediaStore) draft.mediaStore = {};
+                    const next = Object.keys(draft.mediaStore).reduce((mx, key) => {
+                      const m = key.match(/^img_(\d+)$/);
+                      return m ? Math.max(mx, parseInt(m[1], 10)) : mx;
+                    }, 0) + 1;
+                    const key = `img_${next}`;
+                    draft.mediaStore[key] = dataUrl;
+                    insertAtCursor(`\n[img:$${key}$]\n`);
+                    if (typeof syncCodeToCards === 'function') syncCodeToCards();
+                    App.UI.toast(`Đã chèn ảnh [${key}]!`, 'success');
+                  } catch (err) {
+                    App.UI.toast('Không thể đọc file ảnh: ' + (err.message || err), 'error');
+                  }
+                });
+                fi.click();
+                return;
+              }
               else App.UI.toast('Đề tự chia 3 nhóm Phần I / II / III theo chuẩn THPT.', 'info');
               syncCardsToCode(); renderCardPaneOnly();
             });
@@ -4975,15 +6252,30 @@
               App.Sound.click();
               const t = btn.dataset.tool;
               if (t === 'qa') openQuickAnswerModal();
+              else if (t === 'chem') { runChemMathNormalizeAll(); }
+              else if (t === 'undo') { undoLastChange(); }
               else if (t === 'norm') { syncCardsToCode(); App.UI.toast('Đã chuẩn hóa định dạng mã đề!', 'success'); }
               else if (t === 'audit') {
                 const issues = getAuditReport();
                 App.UI.modal({
                   title: 'Kiểm tra lỗi đề thi',
                   html: issues.length
-                    ? `<ul style="margin:0;padding-left:18px;line-height:1.7">${issues.map((x) => `<li>${App.UI.escapeHtml(x.msg)}</li>`).join('')}</ul>`
+                    ? `<ul style="margin:0;padding-left:18px;line-height:1.8">${issues.map((x) => `<li><a href="#" data-audit-jump="${x.global}" style="color:${x.kind ? '#d97706' : 'inherit'};font-weight:${x.kind ? '700' : '500'};text-decoration:underline">${App.UI.escapeHtml(x.msg)}</a></li>`).join('')}</ul>`
                     : `<p style="margin:0;color:var(--success);font-weight:700">✓ Đề sạch đẹp: ${draft.parts.tn.length} TN · ${draft.parts.ds.length} Đ/S · ${draft.parts.tln.length} TLN.</p>`,
                   actions: [{ label: 'Đóng', className: 'btn-primary' }]
+                });
+                document.querySelectorAll('[data-audit-jump]').forEach((a) => {
+                  a.addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    const gNum = Number(a.dataset.auditJump);
+                    App.UI.closeModal();
+                    const card = document.querySelector(`.az-qcard[data-global="${gNum}"]`);
+                    if (card) {
+                      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                      card.classList.add('is-audit-highlight');
+                      setTimeout(() => card.classList.remove('is-audit-highlight'), 2400);
+                    }
+                  });
                 });
               }
             });
@@ -5041,6 +6333,19 @@
               renderCardPaneOnly();
               syncSource = null;
             }, 350);
+          });
+
+          ta.addEventListener('paste', (ev) => {
+            const pasted = (ev.clipboardData && ev.clipboardData.getData('text/plain')) || '';
+            if (!pasted) return;
+            const isBlock = pasted.includes('\n') || /câu\s*/i.test(pasted);
+            if (!isBlock) return;
+            setTimeout(() => {
+              draft.rawText = ta.value;
+              draft.parts = App.Parser.parseText(ta.value);
+              renderCardPaneOnly();
+              maybeAutoNormalizeChem(pasted);
+            }, 60);
           });
 
           document.getElementById('az-wand-btn').addEventListener('click', () => {
@@ -5141,6 +6446,37 @@
           else renderStep4();
         }
 
+        function pruneMediaStoreForParts(parts, rawStore) {
+          const src = (rawStore && typeof rawStore === 'object') ? rawStore : {};
+          const keys = Object.keys(src);
+          if (!keys.length) return {};
+          const blobParts = [];
+          const p = parts || {};
+          (p.tn || []).forEach((q) => {
+            if (!q) return;
+            blobParts.push(q.text || '');
+            (q.options || []).forEach((o) => blobParts.push(o || ''));
+          });
+          (p.ds || []).forEach((q) => {
+            if (!q) return;
+            blobParts.push(q.text || '');
+            (q.statements || []).forEach((s) => blobParts.push(s?.text || ''));
+          });
+          (p.tln || []).forEach((q) => {
+            if (!q) return;
+            blobParts.push(q.text || '');
+          });
+          const blob = blobParts.join('\n');
+          const out = {};
+          keys.forEach((k) => {
+            const cleanK = String(k).replace(/^\$|\$$/g, '');
+            if (cleanK && (blob.includes(`[img:$${cleanK}$]`) || blob.includes(`[img:${cleanK}]`) || blob.includes(cleanK))) {
+              out[cleanK] = src[k];
+            }
+          });
+          return out;
+        }
+
         async function publish() {
           const now = new Date().toISOString();
           const exam = App.Parser.normalizeExam({
@@ -5151,7 +6487,8 @@
             password: draft.password, allowStudentShuffle: draft.allowStudentShuffle,
             sectionFixed: draft.sectionFixed, sectionTitles: draft.sectionTitles,
             settings: { allowPracticeModes: draft.allowPracticeModes },
-            createdAt: now, updatedAt: now, parts: draft.parts
+            createdAt: now, updatedAt: now, parts: draft.parts,
+            mediaStore: pruneMediaStoreForParts(draft.parts, draft.mediaStore)
           });
           const db = App.Storage.getDb();
           const idx = db.exams.findIndex((e) => e.id === exam.id);
@@ -5203,11 +6540,59 @@
                 App.UI.toast(`Đã bốc tách: ${draft.parts.tn.length} TN · ${draft.parts.ds.length} Đ/S · ${draft.parts.tln.length} TLN`, 'success');
               }
               draft.step = 3; render();
+              if (draft.rawText.trim()) maybeAutoNormalizeChem(draft.rawText);
             } else if (draft.step === 4) { publish(); }
           });
         }
 
-        return { init, open, close, exportJson };
+        function findQuestionByGlobal(gNum) {
+          const p = draft.parts || { tn: [], ds: [], tln: [] };
+          let n = Math.max(1, Number(gNum) || 1);
+          if (n <= p.tn.length) return { part: 'tn', idx: n - 1, q: p.tn[n - 1] };
+          n -= p.tn.length;
+          if (n <= p.ds.length) return { part: 'ds', idx: n - 1, q: p.ds[n - 1] };
+          n -= p.ds.length;
+          if (n <= p.tln.length) return { part: 'tln', idx: n - 1, q: p.tln[n - 1] };
+          if (p.tn.length) return { part: 'tn', idx: 0, q: p.tn[0] };
+          return null;
+        }
+        function _insertImageToGlobal(dataUrl, globalIdx, target = 'stem') {
+          const found = findQuestionByGlobal(globalIdx);
+          if (!found || !found.q) { App.UI.toast('Chưa có câu hỏi để gắn ảnh!', 'warning'); return; }
+          if (!draft.mediaStore) draft.mediaStore = {};
+          const next = Object.keys(draft.mediaStore).reduce((mx, key) => {
+            const m = key.match(/^img_(\d+)$/);
+            return m ? Math.max(mx, parseInt(m[1], 10)) : mx;
+          }, 0) + 1;
+          const key = `img_${next}`;
+          draft.mediaStore[key] = dataUrl;
+          const token = `[img:$${key}$]`;
+          if (target === 'stem') {
+            const cur = String(found.q.text || '');
+            found.q.text = cur.includes('[THIEU_ANH_CONG_THUC]')
+              ? cur.replace('[THIEU_ANH_CONG_THUC]', token)
+              : `${cur}\n${token}`.trim();
+          } else {
+            const oi = Number(target);
+            if (found.part === 'tn' && found.q.options && found.q.options[oi] !== undefined) {
+              found.q.options[oi] = `${found.q.options[oi]} ${token}`.trim();
+            } else if (found.part === 'ds' && found.q.statements && found.q.statements[oi]) {
+              found.q.statements[oi].text = `${found.q.statements[oi].text} ${token}`.trim();
+            }
+          }
+          syncCardsToCode();
+          renderCardPaneOnly();
+          App.UI.toast(`Đã dán ảnh vào Câu ${globalIdx}!`, 'success');
+        }
+        function _removeMissingMarker(globalIdx) {
+          const found = findQuestionByGlobal(globalIdx);
+          if (!found || !found.q) return;
+          found.q.text = String(found.q.text || '').replace(/\[THIEU_ANH_CONG_THUC\]/g, '').trim();
+          syncCardsToCode();
+          renderCardPaneOnly();
+          App.UI.toast(`Đã xóa cảnh báo ở Câu ${globalIdx}`, 'info');
+        }
+        return { init, open, close, exportJson, shouldAutoNormalizeChem, _getDraft: () => draft, _insertImageToGlobal, _removeMissingMarker };
       })();
 
       /* =========================================================
@@ -6068,7 +7453,7 @@
           }
           state.variant = state.shuffleEnabled
             ? App.Shuffle.generateVariant(exam, state.examCode)
-            : { examId: exam.id, examCode: state.examCode, parts: JSON.parse(JSON.stringify(exam.parts)) };
+            : { examId: exam.id, examCode: state.examCode, mediaStore: (exam.mediaStore && typeof exam.mediaStore === 'object') ? { ...exam.mediaStore } : {}, parts: JSON.parse(JSON.stringify(exam.parts)) };
 
           if (modeKey === 'tiktok') {
             state.screen = 'tiktok';
@@ -6108,6 +7493,7 @@
               <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(exam.title)}</strong>
             </div>
             <button class="btn btn-secondary btn-icon" id="ex-sound-sync">${App.Sound.isMuted() ? '🔇' : '🔊'}</button>
+              <button type="button" class="btn btn-secondary btn-icon btn-settings-global" title="Cài đặt giao diện & âm thanh" aria-label="Cài đặt">⚙️</button>
           `;
 
           body().innerHTML = `
@@ -6209,6 +7595,7 @@
               ${isInstant ? `<div class="instant-stats">Đã làm ${prog.done}/${prog.total} · <span style="color:var(--success)">✓ ${prog.correct}</span> · <span style="color:var(--danger)">✕ ${prog.wrong}</span></div>` : ''}
               ${!isReview ? `<div class="exam-timer" id="exam-timer-pill">⏱ 00:00</div>` : `<span class="badge badge-primary">Xem lại</span>`}
               <button class="btn btn-secondary btn-icon" id="ex-sound-sync">${App.Sound.isMuted() ? '🔇' : '🔊'}</button>
+              <button type="button" class="btn btn-secondary btn-icon btn-settings-global" title="Cài đặt giao diện & âm thanh" aria-label="Cài đặt">⚙️</button>
               ${!isReview ? `<button class="btn btn-primary btn-sm ${isInstant && prog.total > 0 && prog.done === prog.total ? 'pulse-finish' : ''}" id="ex-submit-btn">${isInstant ? 'Hoàn thành & Xem điểm' : '✅ Nộp bài'}</button>` : ''}
             </div>
           `;
@@ -6232,7 +7619,7 @@
 
               qHtml += `
                 <article class="q-card ${cardCls}" id="q-tn-${i}" data-rev-status="${revStatus}" data-rev-sound="${rev ? (rev.isCorrect ? 'ok' : 'bad') : ''}">
-                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${App.UI.renderRichText(q.text)}</div>
+                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${App.UI.renderRichText(q.text, (state.variant && state.variant.mediaStore && Object.keys(state.variant.mediaStore).length ? state.variant.mediaStore : null) || (state.exam && state.exam.mediaStore) || (App.Exam && App.Exam.currentExam && App.Exam.currentExam.mediaStore) || {})}</div>
                   ${q.image ? `<img class="q-photo" src="${esc(q.image)}" alt="" />` : ''}
                   <div class="opt-list">
                     ${(q.options || []).map((optTxt, oi) => {
@@ -6242,7 +7629,7 @@
                         if (oi === q.answer) cls.push('correct');
                         else if (picked === oi) cls.push('wrong');
                       } else if (picked === oi) cls.push('selected');
-                      return `<button class="${cls.join(' ')}" data-tn-pick="${esc(q.id)}:${oi}" ${isReview || locked ? 'disabled' : ''}><span class="opt-badge">${lb}</span><span>${esc(optTxt || '')}</span></button>`;
+                      return `<button class="${cls.join(' ')}" data-tn-pick="${esc(q.id)}:${oi}" ${isReview || locked ? 'disabled' : ''}><span class="opt-badge">${lb}</span><span>${App.UI.renderRichContent(optTxt || '', (state.variant && state.variant.mediaStore && Object.keys(state.variant.mediaStore).length ? state.variant.mediaStore : null) || (state.exam && state.exam.mediaStore) || (App.Exam && App.Exam.currentExam && App.Exam.currentExam.mediaStore) || {})}</span></button>`;
                     }).join('')}
                   </div>
                   ${showKey ? `<div style="margin-top:8px;font-size:0.82rem;font-weight:700;color:${isOk ? 'var(--success)' : 'var(--danger)'}">${isOk ? '✓ Chính xác!' : `✕ Chưa đúng — Đáp án đúng: ${String.fromCharCode(65 + q.answer)}`}</div>` : ''}
@@ -6264,7 +7651,7 @@
               const revStatusDs = rev ? (rev.isCorrect ? 'ok' : 'wrong') : '';
               qHtml += `
                 <article class="q-card ${rev ? (rev.isCorrect ? 'review-ok' : 'review-bad') : ''}" id="q-ds-${i}" data-rev-status="${revStatusDs}">
-                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${App.UI.renderRichText(q.text)}</div>
+                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${App.UI.renderRichText(q.text, (state.variant && state.variant.mediaStore && Object.keys(state.variant.mediaStore).length ? state.variant.mediaStore : null) || (state.exam && state.exam.mediaStore) || (App.Exam && App.Exam.currentExam && App.Exam.currentExam.mediaStore) || {})}</div>
                   ${q.image ? `<img class="q-photo" src="${esc(q.image)}" alt="" />` : ''}
                   ${(q.statements || []).map((st, si) => {
                     const val = pMap[si];
@@ -6274,7 +7661,7 @@
                     const right = val !== undefined && Boolean(val) === Boolean(st.answer);
                     return `
                       <div class="ds-row ${showSt ? (right ? 'correct' : 'wrong') : ''}">
-                        <div class="ds-text"><strong>${esc(st.label)})</strong> ${esc(st.text)} ${showSt ? `<strong style="margin-left:6px;color:${right ? 'var(--success)' : 'var(--danger)'}">${right ? '✓ Đúng' : `✕ Đáp án: ${st.answer ? 'Đúng' : 'Sai'}`}</strong>` : ''}</div>
+                        <div class="ds-text"><strong>${esc(st.label)})</strong> ${App.UI.renderRichContent(st.text || '', (state.variant && state.variant.mediaStore && Object.keys(state.variant.mediaStore).length ? state.variant.mediaStore : null) || (state.exam && state.exam.mediaStore) || (App.Exam && App.Exam.currentExam && App.Exam.currentExam.mediaStore) || {})} ${showSt ? `<strong style="margin-left:6px;color:${right ? 'var(--success)' : 'var(--danger)'}">${right ? '✓ Đúng' : `✕ Đáp án: ${st.answer ? 'Đúng' : 'Sai'}`}</strong>` : ''}</div>
                         <div class="ds-btns">
                           <button class="ds-choice ${val === true ? 'active-true' : ''}" data-ds-pick="${esc(q.id)}:${si}:1" ${isReview || isStLocked ? 'disabled' : ''}>Đúng</button>
                           <button class="ds-choice ${val === false ? 'active-false' : ''}" data-ds-pick="${esc(q.id)}:${si}:0" ${isReview || isStLocked ? 'disabled' : ''}>Sai</button>
@@ -6301,7 +7688,7 @@
               const revStatusTln = rev ? (rev.isCorrect ? 'ok' : 'wrong') : '';
               qHtml += `
                 <article class="q-card ${showKey ? (isOk ? 'review-ok' : 'review-bad') : ''}" id="q-tln-${i}" data-rev-status="${revStatusTln}">
-                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${App.UI.renderRichText(q.text)}</div>
+                  <div class="q-stem"><span class="q-stem-num">Câu ${i + 1}.</span>${App.UI.renderRichText(q.text, (state.variant && state.variant.mediaStore && Object.keys(state.variant.mediaStore).length ? state.variant.mediaStore : null) || (state.exam && state.exam.mediaStore) || (App.Exam && App.Exam.currentExam && App.Exam.currentExam.mediaStore) || {})}</div>
                   ${q.image ? `<img class="q-photo" src="${esc(q.image)}" alt="" />` : ''}
                   <div style="display:flex;gap:8px;flex-wrap:wrap">
                     <input class="field-input" style="flex:1;min-width:160px" data-tln-inp="${esc(q.id)}" value="${esc(val)}" placeholder="Nhập đáp án..." ${isReview || locked ? 'disabled' : ''} />
@@ -6521,7 +7908,7 @@
             state.lockedMap = { tn: {}, ds: {}, tln: {} };
             state.elapsedSec = 0; state.currentIdx = 0;
             state.examCode = state.shuffleEnabled ? String(101 + Math.floor(Math.random() * 899)) : '100';
-            state.variant = state.shuffleEnabled ? App.Shuffle.generateVariant(state.exam, state.examCode) : { examId: state.exam.id, examCode: state.examCode, parts: JSON.parse(JSON.stringify(state.exam.parts)) };
+            state.variant = state.shuffleEnabled ? App.Shuffle.generateVariant(state.exam, state.examCode) : { examId: state.exam.id, examCode: state.examCode, mediaStore: (state.exam.mediaStore && typeof state.exam.mediaStore === 'object') ? { ...state.exam.mediaStore } : {}, parts: JSON.parse(JSON.stringify(state.exam.parts)) };
             if (m === 'tiktok') { state.screen = 'tiktok'; if (App.TikTokMode && App.TikTokMode.open) App.TikTokMode.open(); else renderQuestions(); }
             else { state.screen = 'taking'; App.Exam._helpers.renderQuestions(); }
             App.Exam._helpers.startTimer();
@@ -6552,6 +7939,7 @@
 
         return {
           open, close, lockQuestionAnswer,
+          get currentExam() { return state ? state.exam : null; },
           _getState: () => state,
           _helpers: { saveDraft, clearDraft, finalizeSubmit, countProgress, formatClock, updateTimerUi, startTimer, stopTimer, askSwitchMode, renderLobby, renderQuestions, renderResult, setTiktokRenderer(fn) { renderTiktokMode = fn; } }
         };
@@ -6611,6 +7999,7 @@
             state.variant = {
               examId: state.exam.id,
               examCode: 'GỐC',
+              mediaStore: (state.exam.mediaStore && typeof state.exam.mediaStore === 'object') ? { ...state.exam.mediaStore } : {},
               parts: JSON.parse(JSON.stringify(p)),
               answerKey: {
                 tn: (p.tn || []).map((q) => ['A', 'B', 'C', 'D'][q.answer] || 'A'),
@@ -6628,6 +8017,10 @@
           const v = state.variant;
           const esc = App.UI.escapeHtml;
           const p = v.parts;
+          const activeMediaStore = (v && v.mediaStore && Object.keys(v.mediaStore).length ? v.mediaStore : null)
+            || (ex && ex.mediaStore)
+            || (App.Exam && App.Exam.currentExam && App.Exam.currentExam.mediaStore)
+            || {};
           const durText = ex.timeLimitMin > 0 ? `${ex.timeLimitMin} phút` : 'Không giới hạn';
           const canTwoColTn = state.twoCol && p.tn.length >= 2 && p.tn.every(isShortQuestion);
 
@@ -6640,10 +8033,10 @@
               const cls = optionLayoutClass(q.options);
               bodyHtml += `
                 <div class="a4-q">
-                  <div class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${App.UI.renderRichText(q.text)}</div>
+                  <div class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${App.UI.renderRichText(q.text, activeMediaStore)}</div>
                   ${q.image ? `<img class="a4-q-img" src="${esc(q.image)}" alt="" />` : ''}
                   <div class="a4-opts ${cls}">
-                    ${['A', 'B', 'C', 'D'].map((lb, oi) => `<div><strong>${lb}.</strong> ${esc(q.options[oi] || '')}</div>`).join('')}
+                    ${['A', 'B', 'C', 'D'].map((lb, oi) => `<div><strong>${lb}.</strong> ${App.UI.renderRichContent(q.options[oi] || '', activeMediaStore)}</div>`).join('')}
                   </div>
                 </div>
               `;
@@ -6656,10 +8049,10 @@
             p.ds.forEach((q, i) => {
               bodyHtml += `
                 <div class="a4-q">
-                  <div class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${App.UI.renderRichText(q.text)}</div>
+                  <div class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${App.UI.renderRichText(q.text, activeMediaStore)}</div>
                   ${q.image ? `<img class="a4-q-img" src="${esc(q.image)}" alt="" />` : ''}
                   <ul class="a4-ds-list">
-                    ${(q.statements || []).map((st) => `<li><strong>${esc(st.label)})</strong> ${esc(st.text)}</li>`).join('')}
+                    ${(q.statements || []).map((st) => `<li><strong>${esc(st.label)})</strong> ${App.UI.renderRichContent(st.text || '', activeMediaStore)}</li>`).join('')}
                   </ul>
                 </div>
               `;
@@ -6673,7 +8066,7 @@
             p.tln.forEach((q, i) => {
               bodyHtml += `
                 <div class="a4-q">
-                  <div class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${App.UI.renderRichText(q.text)}</div>
+                  <div class="a4-q-stem"><strong>Câu ${i + 1}.</strong> ${App.UI.renderRichText(q.text, activeMediaStore)}</div>
                   ${q.image ? `<img class="a4-q-img" src="${esc(q.image)}" alt="" />` : ''}
                   <div class="a4-tln-line">Trả lời: ..............................</div>
                 </div>
@@ -6971,6 +8364,10 @@
           rootEl.className = 'tt-root';
           const esc = App.UI.escapeHtml;
 
+          const activeMediaStore = (state.variant && state.variant.mediaStore && Object.keys(state.variant.mediaStore).length ? state.variant.mediaStore : null)
+            || (state.exam && state.exam.mediaStore)
+            || (App.Exam && App.Exam.currentExam && App.Exam.currentExam.mediaStore)
+            || {};
           const slidesHtml = flat.map((item, idx) => {
             const { part, q, num } = item;
             let bodyHtml = '';
@@ -6987,7 +8384,7 @@
                       if (oi === q.answer) cls.push('correct');
                       else if (picked === oi) cls.push('wrong');
                     }
-                    return `<button class="${cls.join(' ')}" data-tt-tn="${esc(q.id)}:${oi}:${idx}" ${locked ? 'disabled' : ''}><span class="opt-badge">${lb}</span><span>${esc(optTxt || '')}</span></button>`;
+                    return `<button class="${cls.join(' ')}" data-tt-tn="${esc(q.id)}:${oi}:${idx}" ${locked ? 'disabled' : ''}><span class="opt-badge">${lb}</span><span>${App.UI.renderRichContent(optTxt || '', activeMediaStore)}</span></button>`;
                   }).join('')}
                 </div>
                 ${locked ? `<div style="font-size:0.86rem;font-weight:700;color:${isOk ? 'var(--success)' : 'var(--danger)'}">${isOk ? '✓ Chính xác!' : `✕ Chưa đúng — Đáp án: ${String.fromCharCode(65 + q.answer)}`}</div>` : ''}
@@ -7001,7 +8398,7 @@
                 const right = val !== undefined && Boolean(val) === Boolean(st.answer);
                 return `
                   <div class="ds-row ${isLocked ? (right ? 'correct' : 'wrong') : ''}">
-                    <div class="ds-text"><strong>${esc(st.label)})</strong> ${esc(st.text)} ${isLocked ? `<strong style="color:${right ? 'var(--success)' : 'var(--danger)'}">${right ? '✓' : `✕ ${st.answer ? 'Đúng' : 'Sai'}`}</strong>` : ''}</div>
+                    <div class="ds-text"><strong>${esc(st.label)})</strong> ${App.UI.renderRichContent(st.text || '', activeMediaStore)} ${isLocked ? `<strong style="color:${right ? 'var(--success)' : 'var(--danger)'}">${right ? '✓' : `✕ ${st.answer ? 'Đúng' : 'Sai'}`}</strong>` : ''}</div>
                     <div class="ds-btns">
                       <button class="ds-choice ${val === true ? 'active-true' : ''}" data-tt-ds="${esc(q.id)}:${si}:1:${idx}" ${isLocked ? 'disabled' : ''}>Đúng</button>
                       <button class="ds-choice ${val === false ? 'active-false' : ''}" data-tt-ds="${esc(q.id)}:${si}:0:${idx}" ${isLocked ? 'disabled' : ''}>Sai</button>
@@ -7030,7 +8427,7 @@
                     <span class="badge badge-primary">${pLabel} · Câu ${num}</span>
                     <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700">${idx + 1}/${total}</span>
                   </div>
-                  <div class="q-stem" style="margin-bottom:4px">${App.UI.renderRichText(q.text)}</div>
+                  <div class="q-stem" style="margin-bottom:4px">${App.UI.renderRichText(q.text, activeMediaStore)}</div>
                   ${q.image ? `<img class="q-photo" src="${esc(q.image)}" alt="" />` : ''}
                   ${bodyHtml}
                 </div>
@@ -7059,6 +8456,7 @@
                 <div class="exam-timer" id="exam-timer-pill" style="font-size:0.8rem;padding:4px 10px">⏱ 00:00</div>
                 <button class="btn btn-secondary btn-sm" id="tt-auto-btn">${autoScrollOn ? 'Tự lướt: BẬT' : 'Tự lướt: TẮT'}</button>
                 <button class="btn btn-secondary btn-icon" id="tt-sound" style="width:34px;height:34px">${App.Sound.isMuted() ? '🔇' : '🔊'}</button>
+                <button type="button" class="btn btn-secondary btn-icon btn-settings-global" style="width:34px;height:34px" title="Cài đặt giao diện & âm thanh" aria-label="Cài đặt">⚙️</button>
                 <button class="btn btn-primary btn-sm" id="tt-end-btn">Kết thúc</button>
               </div>
             </div>
@@ -7219,6 +8617,250 @@
       /* =========================================================
          BOOTSTRAP
          ========================================================= */
+      /* =========================================================
+         17. App.PdfCropper ([K3] Cắt ảnh trực tiếp từ PDF)
+         ========================================================= */
+      App.PdfCropper = (() => {
+        let pdfDoc = null;
+        let curPage = 1;
+        let totalPages = 0;
+        let scale = 1.8;
+        let selRect = null;
+        let backdropEl = null;
+        let activeCanvas = null;
+
+        function cleanup() {
+          if (activeCanvas) { activeCanvas.width = 0; activeCanvas.height = 0; activeCanvas = null; }
+          if (pdfDoc && typeof pdfDoc.destroy === 'function') { try { pdfDoc.destroy(); } catch (_) {} }
+          pdfDoc = null; curPage = 1; totalPages = 0; selRect = null;
+          if (backdropEl) { backdropEl.remove(); backdropEl = null; }
+        }
+
+        function open(defaultGlobalIdx = 1) {
+          cleanup();
+          backdropEl = document.createElement('div');
+          backdropEl.className = 'pdf-crop-backdrop';
+          backdropEl.innerHTML = `
+            <div class="pdf-crop-modal">
+              <div class="pdf-crop-head">
+                <div>
+                  <strong>✂ Cắt ảnh trực tiếp từ PDF</strong>
+                  <div style="font-size:0.75rem;color:var(--text-muted)">Trong Word bấm Save As → PDF rồi mở tại đây để cắt nguyên nét vòng benzen, MathType, đồ thị</div>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                  <input type="file" id="pc-file" accept="application/pdf,.pdf" style="display:none" />
+                  <button type="button" class="btn btn-primary btn-sm" id="pc-pick">📂 Chọn file PDF</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="pc-zoom-out">−</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="pc-zoom-in">+</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="pc-prev">◀</button>
+                  <span id="pc-page-lbl" style="font-size:0.8rem;font-weight:700">Trang 0/0</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="pc-next">▶</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="pc-close">✕ Đóng</button>
+                </div>
+              </div>
+              <div class="pdf-crop-stage" id="pc-stage">
+                <div id="pc-empty" style="color:#e2e8f0;padding:40px 16px;text-align:center">Chọn file PDF để bắt đầu kéo cắt vùng hình/công thức.</div>
+                <div class="pdf-crop-canvas-wrap" id="pc-wrap" style="display:none">
+                  <canvas id="pc-canvas"></canvas>
+                  <div class="pdf-crop-sel" id="pc-sel" style="display:none"></div>
+                </div>
+              </div>
+              <div class="pdf-crop-bar" id="pc-bar">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.82rem">
+                  <label>Câu: <input type="number" id="pc-qnum" min="1" value="${defaultGlobalIdx}" class="field-input" style="width:68px;padding:4px 6px;display:inline-block" /></label>
+                  <label>Vị trí:
+                    <select id="pc-target" class="field-select" style="width:110px;padding:4px 6px;display:inline-block">
+                      <option value="stem">Đề bài</option>
+                      <option value="0">A / a</option>
+                      <option value="1">B / b</option>
+                      <option value="2">C / c</option>
+                      <option value="3">D / d</option>
+                    </select>
+                  </label>
+                </div>
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="btn btn-secondary btn-sm" id="pc-reset-sel">Chọn lại</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="pc-apply" disabled>📋 Dán vào câu này</button>
+                </div>
+              </div>
+            </div>
+          `;
+          document.body.appendChild(backdropEl);
+
+          const fileInp = backdropEl.querySelector('#pc-file');
+          const canvas = backdropEl.querySelector('#pc-canvas');
+          const wrap = backdropEl.querySelector('#pc-wrap');
+          const selEl = backdropEl.querySelector('#pc-sel');
+          const emptyEl = backdropEl.querySelector('#pc-empty');
+          const pageLbl = backdropEl.querySelector('#pc-page-lbl');
+          const applyBtn = backdropEl.querySelector('#pc-apply');
+          activeCanvas = canvas;
+
+          const renderPage = async () => {
+            if (!pdfDoc) return;
+            const page = await pdfDoc.getPage(curPage);
+            const vp = page.getViewport({ scale });
+            canvas.width = vp.width;
+            canvas.height = vp.height;
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+            wrap.style.display = 'inline-block';
+            emptyEl.style.display = 'none';
+            pageLbl.textContent = `Trang ${curPage}/${totalPages}`;
+            selRect = null; selEl.style.display = 'none'; applyBtn.disabled = true;
+          };
+
+          backdropEl.querySelector('#pc-pick').addEventListener('click', () => fileInp.click());
+          backdropEl.querySelector('#pc-close').addEventListener('click', cleanup);
+          backdropEl.querySelector('#pc-zoom-in').addEventListener('click', () => { scale = Math.min(3.0, +(scale + 0.3).toFixed(1)); renderPage(); });
+          backdropEl.querySelector('#pc-zoom-out').addEventListener('click', () => { scale = Math.max(0.9, +(scale - 0.3).toFixed(1)); renderPage(); });
+          backdropEl.querySelector('#pc-prev').addEventListener('click', () => { if (curPage > 1) { curPage--; renderPage(); } });
+          backdropEl.querySelector('#pc-next').addEventListener('click', () => { if (curPage < totalPages) { curPage++; renderPage(); } });
+          backdropEl.querySelector('#pc-reset-sel').addEventListener('click', () => { selRect = null; selEl.style.display = 'none'; applyBtn.disabled = true; });
+
+          fileInp.addEventListener('change', async () => {
+            const f = fileInp.files && fileInp.files[0];
+            if (!f) return;
+            try {
+              if (!window.pdfjsLib) {
+                await new Promise((res, rej) => {
+                  const sc = document.createElement('script');
+                  sc.src = App.Config.cdn.pdfjs;
+                  sc.onload = res; sc.onerror = rej;
+                  document.head.appendChild(sc);
+                });
+                if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+                  window.pdfjsLib.GlobalWorkerOptions.workerSrc = App.Config.cdn.pdfWorker;
+                }
+              }
+              const ab = await f.arrayBuffer();
+              pdfDoc = await window.pdfjsLib.getDocument({ data: ab }).promise;
+              totalPages = pdfDoc.numPages;
+              curPage = 1;
+              await renderPage();
+            } catch (e) {
+              App.UI.toast('Không mở được PDF: ' + (e.message || e), 'error');
+            }
+          });
+
+          let dragging = false, sx = 0, sy = 0;
+          const ptOf = (ev) => {
+            const r = canvas.getBoundingClientRect();
+            return { x: Math.max(0, Math.min(r.width, ev.clientX - r.left)), y: Math.max(0, Math.min(r.height, ev.clientY - r.top)), r };
+          };
+          wrap.addEventListener('pointerdown', (ev) => {
+            if (!pdfDoc) return;
+            dragging = true;
+            const p = ptOf(ev); sx = p.x; sy = p.y;
+            wrap.setPointerCapture(ev.pointerId);
+          });
+          wrap.addEventListener('pointermove', (ev) => {
+            if (!dragging) return;
+            const p = ptOf(ev);
+            const x = Math.min(sx, p.x), y = Math.min(sy, p.y);
+            const w = Math.abs(p.x - sx), h = Math.abs(p.y - sy);
+            selRect = { x, y, w, h, cssW: p.r.width, cssH: p.r.height };
+            Object.assign(selEl.style, { display: 'block', left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+          });
+          wrap.addEventListener('pointerup', () => {
+            dragging = false;
+            applyBtn.disabled = !(selRect && selRect.w >= 10 && selRect.h >= 10);
+          });
+
+          applyBtn.addEventListener('click', async () => {
+            if (!selRect || selRect.w < 10 || selRect.h < 10) return;
+            const rx = canvas.width / selRect.cssW;
+            const ry = canvas.height / selRect.cssH;
+            const crop = document.createElement('canvas');
+            crop.width = Math.max(1, Math.round(selRect.w * rx));
+            crop.height = Math.max(1, Math.round(selRect.h * ry));
+            crop.getContext('2d').drawImage(canvas, selRect.x * rx, selRect.y * ry, crop.width, crop.height, 0, 0, crop.width, crop.height);
+            const rawUrl = crop.toDataURL('image/png');
+            const optUrl = await App.Parser.compressImage(rawUrl, 800, 0.85);
+            const qNum = Number(backdropEl.querySelector('#pc-qnum').value) || 1;
+            const tgt = backdropEl.querySelector('#pc-target').value || 'stem';
+            if (App.Creator && App.Creator._insertImageToGlobal) {
+              App.Creator._insertImageToGlobal(optUrl, qNum, tgt);
+            }
+            selRect = null; selEl.style.display = 'none'; applyBtn.disabled = true;
+          });
+        }
+
+        return { open, cleanup };
+      })();
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest && e.target.closest('#az-pdf-crop-btn')) {
+          App.PdfCropper.open(window._azActiveGlobal || 1);
+          return;
+        }
+        const rmPill = e.target.closest && e.target.closest('[data-rm-missing]');
+        if (rmPill) {
+          e.stopPropagation();
+          const card = rmPill.closest('.az-qcard');
+          if (card && App.Creator && App.Creator._removeMissingMarker) {
+            App.Creator._removeMissingMarker(Number(card.dataset.global));
+          }
+          return;
+        }
+        const openPdfPill = e.target.closest && e.target.closest('[data-open-pdf-crop]');
+        if (openPdfPill) {
+          const card = openPdfPill.closest('.az-qcard');
+          const g = card ? Number(card.dataset.global) : (window._azActiveGlobal || 1);
+          window._azActiveGlobal = g;
+          App.PdfCropper.open(g);
+          return;
+        }
+        const qCard = e.target.closest && e.target.closest('.az-qcard');
+        if (qCard && qCard.dataset.global) {
+          window._azActiveGlobal = Number(qCard.dataset.global);
+        }
+      });
+
+      document.addEventListener('paste', async (e) => {
+        const wiz = document.getElementById('wizard-overlay');
+        if (!wiz || !wiz.classList.contains('open')) return;
+        const items = (e.clipboardData && e.clipboardData.items) ? Array.from(e.clipboardData.items) : [];
+        const imgItem = items.find((it) => it.type && it.type.startsWith('image/'));
+        if (!imgItem) return;
+        e.preventDefault();
+        const blob = imgItem.getAsFile();
+        if (!blob) return;
+        try {
+          const optUrl = await App.Parser.compressImage(blob, 800, 0.85);
+          if (App.Creator && App.Creator._insertImageToGlobal) {
+            App.Creator._insertImageToGlobal(optUrl, window._azActiveGlobal || 1, 'stem');
+          }
+        } catch (err) {
+          App.UI.toast('Không dán được ảnh: ' + (err.message || err), 'error');
+        }
+      });
+
+      document.addEventListener('dragover', (e) => {
+        const card = e.target.closest && e.target.closest('.az-qcard');
+        if (card) { e.preventDefault(); card.classList.add('is-drop-over'); }
+      });
+      document.addEventListener('dragleave', (e) => {
+        const card = e.target.closest && e.target.closest('.az-qcard');
+        if (card) card.classList.remove('is-drop-over');
+      });
+      document.addEventListener('drop', async (e) => {
+        const card = e.target.closest && e.target.closest('.az-qcard');
+        if (!card) return;
+        card.classList.remove('is-drop-over');
+        const files = (e.dataTransfer && e.dataTransfer.files) ? Array.from(e.dataTransfer.files) : [];
+        const imgFile = files.find((f) => f.type && f.type.startsWith('image/'));
+        if (!imgFile) return;
+        e.preventDefault();
+        try {
+          const optUrl = await App.Parser.compressImage(imgFile, 800, 0.85);
+          if (App.Creator && App.Creator._insertImageToGlobal) {
+            App.Creator._insertImageToGlobal(optUrl, Number(card.dataset.global) || 1, 'stem');
+          }
+        } catch (err) {
+          App.UI.toast('Không thả được ảnh: ' + (err.message || err), 'error');
+        }
+      });
+
       function boot() {
         App.Theme.init();
         App.Sound.init();
